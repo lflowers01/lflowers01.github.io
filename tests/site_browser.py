@@ -61,7 +61,7 @@ async def main():
         page.on("pageerror", lambda error: errors.append(str(error)))
         await page.route("**/api/visits", lambda route: route.fulfill(json={"visits":123}))
         await page.goto(BASE + "/", wait_until="networkidle")
-        assert await page.title() == "Lucas Flowers | Machine Learning & Electrical Engineering"
+        assert await page.title() == "Lucas Flowers | Artificial Intelligence & Machine Learning"
         assert await page.locator("#visit-count").inner_text() == "000123"
         assert await page.locator(".dap iframe").count() == 0
         # OLED's pointer glow must be visibly stronger than its resting texture.
@@ -79,7 +79,7 @@ async def main():
         assert await page.evaluate("document.fonts.check('18px Kalam')")
         assert await page.locator('.note-open strong').first.evaluate("e=>getComputedStyle(e).lineHeight") == '28px'
         assert 'Kalam' in await page.locator('.note-open strong').first.evaluate("e=>getComputedStyle(e).fontFamily")
-        assert await page.locator('main > section').evaluate_all("es=>es.filter(e=>e.id).map(e=>e.id)") == ['about','projects','board-section']
+        assert await page.locator('main > section').evaluate_all("es=>es.filter(e=>e.id).map(e=>e.id)") == ['about','projects','websites','board-section']
         await page.locator('.note-open').first.hover()
         assert await page.locator('.note-open strong').first.evaluate("e=>getComputedStyle(e).textDecorationLine") == 'none'
         assert not await page.get_by_text('Elsewhere on the web').count()
@@ -138,7 +138,7 @@ async def main():
         assert (await flower.get_attribute("src")).startswith("blob:")
         await page.wait_for_function("!document.querySelector('[data-flower]').src.startsWith('blob:')")
 
-        for path in ["/notes/", "/projects/", "/projects/academic-dashboard.html", "/colophon.html", "/404.html"]:
+        for path in ["/notes/", "/projects/", "/projects/academic-dashboard.html", "/404.html"]:
             await page.goto(BASE+path, wait_until="networkidle")
             assert await page.locator("h1").count() == 1, path
         response = await page.goto(BASE+"/missing-page", wait_until="networkidle")

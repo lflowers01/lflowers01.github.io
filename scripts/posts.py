@@ -22,7 +22,7 @@ def load_posts(directory, kind):
                 text = text[match.end():].strip()
             if not isinstance(meta, dict):
                 raise ValueError('Front matter must contain field: value pairs')
-            allowed = {'title', 'date', 'summary', 'draft'} | ({'x', 'y'} if kind == 'notes' else {'status', 'role', 'repo', 'image', 'image_alt'})
+            allowed = {'title', 'date', 'summary', 'draft'} | ({'x', 'y'} if kind == 'notes' else {'status', 'role', 'repo', 'image', 'image_alt', 'tag'})
             if set(meta) - allowed:
                 raise ValueError('Unknown fields: ' + ', '.join(map(str, set(meta) - allowed)))
             if type(meta.get('draft', False)) is not bool:
@@ -57,8 +57,8 @@ def load_posts(directory, kind):
                     if entry[axis] is not None and (type(entry[axis]) not in (int, float) or not 0 <= entry[axis] <= 1):
                         raise ValueError(f'{axis} must be a number between 0 and 1')
             else:
-                entry.update(status=meta.get('status', 'In progress'), role=meta.get('role', 'Design and development'), repo=meta.get('repo', ''), image=meta.get('image', ''), imageAlt=meta.get('image_alt', title))
-                if not all(isinstance(entry[k], str) for k in ('status', 'role', 'repo', 'image', 'imageAlt')):
+                entry.update(status=meta.get('status', 'In progress'), role=meta.get('role', 'Design and development'), repo=meta.get('repo', ''), image=meta.get('image', ''), imageAlt=meta.get('image_alt', title), tag=meta.get('tag', ''))
+                if not all(isinstance(entry[k], str) for k in ('status', 'role', 'repo', 'image', 'imageAlt', 'tag')):
                     raise ValueError('Project fields must be text')
                 for key in ('repo', 'image'):
                     value = entry[key]

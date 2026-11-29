@@ -17,7 +17,7 @@ async def main():
             await page.goto('http://127.0.0.1:49280/',wait_until='networkidle')
             await page.evaluate('document.fonts.ready')
             assert await page.locator('.site-footer').evaluate('e=>{const r=e.getBoundingClientRect();return Math.abs(r.left)<1&&Math.abs(r.right-document.documentElement.clientWidth)<1}')
-            assert await page.locator('.study-about-foot a').last.inner_text() == 'Contact me about Summer 2027 opportunities'
+            assert await page.locator('.study-about-foot a').last.inner_text() == 'Email me about an internship'
             for theme in ['oled','forest']:
                 if await page.locator('body').get_attribute('data-theme')!=theme:
                     await page.locator('#theme-toggle').click()

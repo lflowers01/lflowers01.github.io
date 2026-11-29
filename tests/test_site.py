@@ -87,7 +87,8 @@ class SiteTests(unittest.TestCase):
         from urllib.robotparser import RobotFileParser
         base = 'https://www.lucasflowers.net'
         home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
-        self.assertIn('Purdue University · John Martinson Honors College', home)
+        self.assertIn('Artificial Intelligence &amp; Machine Learning', home)
+        self.assertIn('John Martinson Honors College', home)
         self.assertIn(f'<link rel="canonical" href="{base}/">', home)
         self.assertIn('sizes="96x96" href="/assets/favicon.png"', home)
         self.assertTrue((ROOT / 'dist/favicon.ico').is_file())
@@ -102,7 +103,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(person['name'], 'Lucas Flowers')
             self.assertEqual(person['url'], base + '/')
             self.assertIn('https://github.com/lflowers01', person['sameAs'])
-        for path in ('index.html', 'about.html', 'projects/index.html', 'colophon.html'):
+        for path in ('index.html', 'about.html', 'projects/index.html'):
             html = (ROOT / 'dist' / path).read_text(encoding='utf-8')
             self.assertIn('property="og:title"', html)
             self.assertIn('property="og:description"', html)

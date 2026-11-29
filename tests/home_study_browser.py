@@ -22,7 +22,7 @@ async def main():
         main_keys = {'desk.items.v1': {'ipod': {'x': .8, 'y': .7}}, 'lf.photos.layout.v1': {'0': {'x': .2, 'y': .1}}, 'desk.lf.notes.ink.v1': []}
         await page.evaluate('(keys) => { for (const [k,v] of Object.entries(keys)) localStorage.setItem(k,JSON.stringify(v)) }', main_keys)
         cards = page.locator('.study-project-list .project-card')
-        assert await cards.count() == 2
+        assert await cards.count() == 3
         await cards.nth(1).focus()
         assert 'is-selected' in (await cards.nth(1).get_attribute('class'))
         await cards.nth(0).hover()

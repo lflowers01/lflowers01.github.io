@@ -3,7 +3,7 @@
 const photoDrawer = document.querySelector('.photo-drawer');
 if (photoDrawer) {
   const pool = JSON.parse(document.getElementById('photo-data').textContent);
-  for (let i = pool.length - 1; i > 0; i--) {
+  for (let i = pool.length > 3 ? pool.length - 1 : 0; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }

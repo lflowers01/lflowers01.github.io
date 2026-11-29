@@ -1,4 +1,9 @@
 {
+  "_featured": [
+    "boiler-up.png",
+    "8FBA8837-5F12-4735-966B-7C53626D6443.jpg",
+    "browns-peak.png"
+  ],
   "4298128965779441520.jpg": {
     "caption": "Creek crossing",
     "alt": "Lucas standing beside a shallow rocky creek"
@@ -12,11 +17,11 @@
     "alt": "Working on a small assembly at a workshop bench"
   },
   "8FBA8837-5F12-4735-966B-7C53626D6443.jpg": {
-    "caption": "Welding",
+    "caption": "Welding at Bechtel",
     "alt": "Lucas wearing a welding helmet at a metalworking bench"
   },
   "IMG_1457.png": {
-    "caption": "Robotics",
+    "caption": "Team Epsilon",
     "alt": "A group standing behind a competition robot"
   },
   "IMG_1838.png": {
