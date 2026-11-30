@@ -92,7 +92,7 @@ The questions are Jessica's six, worded for a client.
   - caps the body at 16 KB and each field at 2,000 characters, and requires name, a valid email and the three radio answers;
   - returns 200 without sending when the spam trap is filled;
   - rate-limits with the existing Upstash Redis: 5 inquiries per visitor per hour, 50 site-wide per day;
-  - sends one plain-text email through Resend's HTTP API with `urllib`, from `Website inquiry <inquiries@send.lucasflowers.net>` to `lucas@lucasflowers.net`, reply-to the client, subject `Website inquiry: <name>`;
+  - sends one plain-text email through Resend's HTTP API with `urllib`, from `Website inquiry <inquiries@lucasflowers.net>` to `lucas@lucasflowers.net`, reply-to the client, subject `Website inquiry: <name>`;
   - never logs client details.
 - Environment variable: `RESEND_API_KEY`, set in Vercel only.
 - DNS: verify `send.lucasflowers.net` in Resend and add its records in Cloudflare. The root domain's MX and Email Routing stay untouched.

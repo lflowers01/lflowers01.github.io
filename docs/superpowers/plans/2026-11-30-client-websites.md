@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - No new dependencies (Python or JS). `requirements.txt` stays as is.
-- Sender: `Website inquiry <inquiries@send.lucasflowers.net>`; recipient `lucas@lucasflowers.net`; `reply_to` = the client's email; subject `Website inquiry: <name>`.
+- Sender: `Website inquiry <inquiries@lucasflowers.net>`; recipient `lucas@lucasflowers.net`; `reply_to` = the client's email; subject `Website inquiry: <name>`.
 - Environment variable `RESEND_API_KEY`; Redis variables are the same ones `api/visits.py` reads.
 - Body cap 16 KB (16384 bytes); each field cap 2,000 characters.
 - Rate limits: 5 inquiries per visitor per hour; 50 site-wide per day.
@@ -56,7 +56,7 @@ def test_valid_inquiry_sends_one_email_with_reply_to():
     payload = send.call_args.args[0]
     assert payload['to'] == ['lucas@lucasflowers.net']
     assert payload['reply_to'] == 'ada@example.com'
-    assert payload['from'] == 'Website inquiry <inquiries@send.lucasflowers.net>'
+    assert payload['from'] == 'Website inquiry <inquiries@lucasflowers.net>'
     assert payload['subject'] == 'Website inquiry: Ada'
     assert "I'd like help" in payload['text']
 

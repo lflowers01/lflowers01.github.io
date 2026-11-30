@@ -56,7 +56,7 @@ class InquiryTests(unittest.TestCase):
         payload = self.send.call_args.args[0]
         self.assertEqual(payload['to'], ['lucas@lucasflowers.net'])
         self.assertEqual(payload['reply_to'], 'ada@example.com')
-        self.assertEqual(payload['from'], 'Website inquiry <inquiries@send.lucasflowers.net>')
+        self.assertEqual(payload['from'], 'Website inquiry <inquiries@lucasflowers.net>')
         self.assertEqual(payload['subject'], 'Website inquiry: Ada')
         self.assertIn("I'd like help", payload['text'])
 
