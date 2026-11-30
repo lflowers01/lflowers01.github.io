@@ -39,7 +39,7 @@ if (photoDrawer) {
       focusedImage.src = photo.src; focusedImage.alt = photo.alt; focusedCaption.textContent = photo.caption;
       focus.showModal();
     });
-    image.alt = photo.alt; image.width = 250; image.height = 333; image.loading = 'lazy';
+    image.alt = photo.alt; image.width = 250; image.height = 333; image.decoding = 'async';
     caption.textContent = photo.caption; link.append(image); frame.append(link, caption);
     const range = () => ({ x: Math.max(1, photoDrawer.clientWidth - frame.offsetWidth - 24), y: Math.max(1, photoDrawer.clientHeight - frame.offsetHeight - 24) });
     const point = () => positions[slot] || { x: Math.max(0, Math.min(1, (frame.offsetLeft - 12) / range().x)), y: Math.max(0, Math.min(1, (frame.offsetTop - 12) / range().y)) };

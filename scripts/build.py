@@ -89,7 +89,7 @@ def build():
     pages = {}
 
     def page(path, title, description, body, home=False):
-        nav = next((f'href="/{p}"' for p in ('about.html', 'projects/', 'notes/') if path.startswith(p)), None)
+        nav = next((f'href="/{p}"' for p in ('about.html', 'projects/', 'websites.html', 'notes/') if path.startswith(p)), None)
         canonical = base + ("/" if path == "index.html" else "/" + path.replace("index.html", ""))
         profile = ''
         if path in ('index.html', 'about.html'):
@@ -137,6 +137,10 @@ def build():
     desk = fill(read('templates/desk.html'), {'notes': notes_html, 'music': music})
     home_values = {"ring-navigation": ring_navigation, "notes": notes_html, "photos": photo_html, "photo-data": data_json(photos), "note-list": "".join(f'<li><a href="/notes/{n["id"]}.html"><time>{n["date"]}</time><h3>{escape(n["title"])}</h3><p>{escape(n["excerpt"])}</p></a></li>' for n in site["notes"][:3]), "projects": "".join(map(project_card, site["projects"][:3])), "music": music}
     home_values['desk'] = desk
+    websites = json.loads(read("content/websites.json"))
+    def shot_img(w):
+        return f'<img src="{w["image"]}" width="1200" height="750" alt="{escape(w["alt"], quote=True)}" loading="lazy">'
+    home_values['site-list'] = ''.join(f'<a class="site-item" href="{w["url"]}">{shot_img(w)}<span class="site-meta">{w["domain"]} ↗</span><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p></a>' for w in websites if w["home"])
     page('index.html', 'Lucas Flowers | Artificial Intelligence & Machine Learning', 'Lucas Flowers is a Purdue University student in the John Martinson Honors College. Projects in robotics, AI, machine learning, and web development.', fill(read('templates/home.html'), home_values), True)
     pages['index.html'] = (pages['index.html']
         .replace('</head>', '<link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/home-study.css"><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
@@ -175,6 +179,12 @@ def build():
     page("projects/archive.html", "High school archive — Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
     archive_list = f'<details class="archive-list"><summary><h2>High school archive</h2><span class="archive-count">{len(archive)} projects</span></summary><p>Earlier work, kept for the record. Select a project to read about it.</p><ol class="entry-list">' + "".join(f'<li><a href="/projects/archive.html#{e["id"]}"><time>{escape(e["period"])}</time><h3>{escape(e["title"])}</h3><p>{escape(e["summary"])}</p><span class="row-arrow" aria-hidden="true">→</span></a></li>' for e in archive) + "</ol></details>"
     page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", "".join(map(project_card, site["projects"])) + archive_list))
+    site_rows = ''.join(f'<li><a class="web-row" href="{w["url"]}"><div><h2>{escape(w["title"])}</h2><p>{escape(w["text"])}</p><span class="site-meta">{w["domain"]} ↗</span></div>{shot_img(w)}</a></li>' for w in websites)
+    page("websites.html", "Websites — Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
+    pages['websites.html'] = (pages['websites.html']
+        .replace('</head>', '<link rel="stylesheet" href="/assets/home-study.css"></head>')
+        .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/plan/demo-art.js"')
+        .replace('<body data-theme=', '<body data-home-study data-theme='))
     for project in site["projects"]:
         meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''}</dl>'
         shot = f'<figure class="project-shot"><img src="{escape(project["image"],quote=True)}" alt="{escape(project["imageAlt"], quote=True)}" loading="lazy"></figure>' if project.get("image") else ""

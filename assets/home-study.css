@@ -205,11 +205,104 @@ body[data-home-study]{--study-width:1200px}
 }
 @media(pointer:coarse){[data-home-study] #touch-drawing span{font-size:11px}}
 
-[data-home-study] .site-next{margin:32px 0 0;font:12px/1.85 Verdana,sans-serif;color:var(--soft);max-width:75ch}
-[data-home-study] .site-next span{margin-right:8px;padding:1px 6px;border:1px solid currentColor;color:var(--accent);font:11px/1.6 Departure,monospace}
-[data-home-study] .site-next a{color:var(--ink)}
 /* Project previews: never taller than the mat, whatever the source shape. */
 [data-home-study] .study-project-list .project-visual img{aspect-ratio:16/10;object-fit:cover;object-position:top}
 @media(max-width:700px){[data-home-study] .site-list{grid-template-columns:1fr}}
 
 [data-home-study] .study-about-text>p.study-availability{color:var(--ink)}
+
+/* Five nav links don't fit beside the mark on phones: give them their own row. */
+@media(max-width:420px){[data-home-study] .site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;height:auto;min-height:0;padding-top:12px;padding-bottom:4px}[data-home-study] .site-header nav{order:1;width:100%;justify-content:space-between}}
+
+/* Websites page: homepage hero, then one row per site so name, text and screenshot read as one unit. */
+[data-home-study] .websites-page .hero{min-height:480px}
+[data-home-study] .websites-page .hero h1{font-size:clamp(56px,8.8vw,112px)}
+[data-home-study] .websites-page .study-intro{max-width:40ch}
+[data-home-study] .websites-page .hero .contact-button{line-height:1.6;padding-block:8px}
+[data-home-study] .web-list{list-style:none;margin:0;padding:0}
+[data-home-study] .web-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:48px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+[data-home-study] .web-row h2{font:clamp(28px,3.2vw,40px)/1.15 Arial,sans-serif;letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
+[data-home-study] .web-row p{font:13px/1.85 Verdana,sans-serif;color:var(--soft);max-width:48ch;margin:0 0 20px}
+[data-home-study] .web-row img{width:100%;height:auto;border:1px solid var(--line);box-shadow:0 15px 30px #0005;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+[data-home-study] .web-row:hover img,[data-home-study] .web-row:focus-visible img{transform:translateY(-4px)}
+[data-home-study] .web-row:hover h2,[data-home-study] .web-row:focus-visible h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--accent)}
+[data-home-study] .websites-page .site-contact{margin-top:0}
+[data-home-study] .websites-page .site-contact h2{margin:0;grid-column:1;font-size:18px}
+@media(max-width:700px){
+  [data-home-study] .websites-page .hero{min-height:0;padding-bottom:52vw}
+  [data-home-study] .web-row{grid-template-columns:1fr;gap:22px;padding:40px 0}
+  [data-home-study] .web-row p{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){[data-home-study] .web-row img{transition:none}}
+@media(min-width:701px){[data-home-study] .web-row{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}[data-home-study] .web-row img{order:-1}}
+
+/* About: copy on the left, one scrapbook on the right. The portrait and the three prints share a fixed layout. */
+[data-home-study] .study-about:has(.about-collage){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding:64px 30px 85px}
+[data-home-study] .about-collage{position:relative;height:620px}
+[data-home-study] .about-collage .photo-study{position:absolute;top:24px;left:2%;width:250px;margin:0;transform:rotate(-3deg);z-index:1}
+[data-home-study] .about-collage .photo-study:hover,[data-home-study] .about-collage .photo-study:focus-within{transform:rotate(-1deg) translateY(-4px)}
+[data-home-study] .about-collage #photo-reveal{width:250px}
+[data-home-study] .about-collage .about-photos{position:absolute;inset:0;pointer-events:none;z-index:2}
+[data-home-study] .about-collage .photo-drawer{position:relative;height:100%;padding:0;display:block}
+[data-home-study] .about-collage .photo-drawer figure{position:absolute;width:150px;max-width:none;pointer-events:auto;align-self:auto}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(1){top:0;right:3%;transform:rotate(6deg)}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:250px;right:12%;transform:rotate(-4deg)}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:370px;left:14%;transform:rotate(3deg)}
+[data-home-study] .about-collage .photo-drawer figure[data-dragging=true]{transform:rotate(0)}
+[data-home-study] .about-collage .photo-drawer figcaption{font-size:11px}
+@media(max-width:1000px) and (min-width:701px){
+  [data-home-study] .study-about:has(.about-collage){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  [data-home-study] .about-collage{height:600px}
+  [data-home-study] .about-collage .photo-study,[data-home-study] .about-collage #photo-reveal{width:210px}
+  [data-home-study] .about-collage .photo-drawer figure{width:130px}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:240px;right:2%}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:360px;left:6%}
+}
+@media(max-width:700px){
+  [data-home-study] .study-about:has(.about-collage){grid-template-columns:1fr;gap:36px;padding:46px 24px 55px}
+  [data-home-study] .about-collage{height:540px}
+  [data-home-study] .about-collage .photo-study,[data-home-study] .about-collage #photo-reveal{width:200px}
+  [data-home-study] .about-collage .photo-study{left:0;top:10px}
+  [data-home-study] .about-collage .photo-drawer figure{width:118px;padding:5px 5px 12px}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(1){top:20px;right:0}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:240px;right:4%}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:330px;left:6%}
+  [data-home-study] .about-collage .photo-drawer figcaption{font-size:11px;line-height:1.4}
+}
+
+/* Music & notes: same frame and heading scale as the Projects mat, so the two surfaces read as a pair. */
+[data-home-study] .desk-study .desk-surface{border:1px solid #52614d;border-radius:10px}
+[data-home-study][data-theme=forest] .desk-study .desk-surface{border-color:#809874}
+[data-home-study] .desk-heading{top:44px;left:38px;right:38px}
+[data-home-study] .desk-heading h2{font-size:23px;line-height:1.35}
+@media(max-width:700px){[data-home-study] .desk-heading{top:30px;left:22px;right:22px}[data-home-study] .desk-heading h2{font-size:19px}}
+
+/* The prints get their own column beside the portrait, so neither the layout nor a drag can cover it. */
+[data-home-study] .about-collage{--pw:250px}
+[data-home-study] .about-collage .about-photos{left:calc(var(--pw) + 28px)}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(1){top:0;left:auto;right:0;transform:rotate(5deg)}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:34%;left:0;right:auto;transform:rotate(-4deg)}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:auto;bottom:0;left:auto;right:4%;transform:rotate(3deg)}
+@media(max-width:1000px){
+  [data-home-study] .study-about:has(.about-collage){grid-template-columns:1fr;gap:40px}
+  [data-home-study] .about-collage{--pw:210px;height:560px;max-width:620px}
+  [data-home-study] .about-collage .photo-study,[data-home-study] .about-collage #photo-reveal{width:210px}
+  [data-home-study] .about-collage .photo-drawer figure{width:140px}
+}
+@media(max-width:700px){
+  [data-home-study] .about-collage{--pw:170px;height:560px}
+  [data-home-study] .about-collage .photo-study,[data-home-study] .about-collage #photo-reveal{width:170px}
+  [data-home-study] .about-collage .photo-drawer figure{width:min(130px,100%)}
+}
+/* Three prints step down their column without hiding each other's captions. */
+[data-home-study] .about-collage{height:650px}
+[data-home-study] .about-collage .photo-drawer figure{width:132px}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(1){top:0;bottom:auto;left:auto;right:4%}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:215px;bottom:auto;left:0;right:auto}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:430px;bottom:auto;left:auto;right:8%}
+@media(max-width:700px){
+  [data-home-study] .about-collage{height:620px}
+  [data-home-study] .about-collage .photo-drawer figure{width:min(118px,100%)}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:205px}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:410px}
+}

@@ -138,7 +138,7 @@ async def main():
         assert (await flower.get_attribute("src")).startswith("blob:")
         await page.wait_for_function("!document.querySelector('[data-flower]').src.startsWith('blob:')")
 
-        for path in ["/notes/", "/projects/", "/projects/academic-dashboard.html", "/404.html"]:
+        for path in ["/notes/", "/projects/", "/websites.html", "/projects/academic-dashboard.html", "/404.html"]:
             await page.goto(BASE+path, wait_until="networkidle")
             assert await page.locator("h1").count() == 1, path
         response = await page.goto(BASE+"/missing-page", wait_until="networkidle")

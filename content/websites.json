@@ -1,0 +1,17 @@
+[
+  {"url": "https://www.joeflowers.com/", "domain": "joeflowers.com", "title": "Joe Flowers", "home": true,
+   "image": "/assets/projects/joeflowers.jpg", "alt": "Joe Flowers's homepage: his name in large type beside a portrait",
+   "text": "A portfolio for a stage director, arts educator and actor: production photo galleries, directing, teaching and acting pages, a downloadable CV and contact details."},
+  {"url": "https://www.acreativeleap.com/", "domain": "acreativeleap.com", "title": "A Creative Leap", "home": true,
+   "image": "/assets/projects/acreativeleap.jpg", "alt": "A Creative Leap's homepage: a hand-lettered headline beside a painting of a leaping dancer",
+   "text": "A site for a creative consulting and training practice: its services, a shop for tees and digital downloads, and a clear way to start a conversation."},
+  {"url": "https://www.nvaadrama.com/", "domain": "nvaadrama.com", "title": "NVAA Theatre", "home": true,
+   "image": "/assets/projects/nvaadrama.jpg", "alt": "NVAA Theatre's homepage: a cast photo under the headline Where Passion & Industry Intersect",
+   "text": "The site for the North Valley Arts Academies theatre program at Shadow Mountain High School: auditions, past productions, the calendar and monologues."},
+  {"url": "https://www.teamepsilon.org/", "domain": "teamepsilon.org", "title": "Team Epsilon", "home": false,
+   "image": "/assets/archive/team-epsilon.jpg", "alt": "Team Epsilon's homepage: the team posing with their robot under a yellow headline",
+   "text": "The website for the robotics team I co-founded: who we are, our competitions, sponsors, and how to donate or join."},
+  {"url": "/", "domain": "lucasflowers.net", "title": "This site", "home": false,
+   "image": "/assets/projects/lucasflowers-net.jpg", "alt": "The homepage of this site: a large name beside a rotating ASCII torus",
+   "text": "Hand-built HTML, CSS and JavaScript with a small Python build script. The ASCII art, the iPod and the desk are all drawn in code."}
+]

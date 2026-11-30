@@ -61,3 +61,23 @@ for (let edge=0;edge<4;edge++) {
   const angle=edge*Math.PI/2;
   studyTube(studyForms[3].points,t=>[.58*Math.cos(angle),(t-.5)*1.34,.58*Math.sin(angle)],.013,true,90);
 }
+
+// Websites page only (index 4, never picked at random): a browser window with a cursor in front.
+studyForms.push({ name: 'browser window', points: [], sway: true });
+{
+  const pts = studyForms[4].points, W = .82, H = .56;
+  const line = (x1, y1, x2, y2, r, z = 0, steps = 70) => studyTube(pts, t => [x1 + (x2-x1)*t, y1 + (y2-y1)*t, z], r, false, steps);
+  const fill = (x1, y1, x2, y2, gap = .028) => { for (let x = x1; x <= x2; x += gap) for (let y = y1; y <= y2; y += gap) pts.push([x, y, -.02, 0, 0, 1, false]); };
+  line(-W,-H,W,-H,.03); line(W,-H,W,H,.03,0,50); line(W,H,-W,H,.03); line(-W,H,-W,-H,.03,0,50);
+  fill(-W,-H,W,-.38); line(-W,-.36,W,-.36,.014);
+  for (const x of [-.7,-.59,-.48]) for (let u = 0; u < Math.PI*2; u += .5) for (let v = .3; v < Math.PI; v += .5) {
+    const n = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
+    pts.push([x + n[0]*.045, -.46 + n[1]*.045, .03 + n[2]*.045, ...n, false]);
+  }
+  line(-.66,-.2,.08,-.2,.035);
+  for (const [y, end] of [[-.06,.04],[.04,-.04],[.14,.1]]) line(-.66,y,end,y,.014);
+  fill(.2,-.24,.66,.18); line(.2,-.24,.66,-.24,.014,.0,30); line(.66,-.24,.66,.18,.014,0,30); line(.66,.18,.2,.18,.014,0,30); line(.2,.18,.2,-.24,.014,0,30);
+  line(-.66,.36,-.3,.36,.045,0,40);
+  const arrow = [[0,0],[0,.32],[.08,.25],[.14,.37],[.19,.35],[.13,.23],[.23,.23],[0,0]].map(([x,y]) => [.28 + x, .14 + y]);
+  for (let i = 0; i < arrow.length-1; i++) line(...arrow[i], ...arrow[i+1], .02, .24, 30);
+}

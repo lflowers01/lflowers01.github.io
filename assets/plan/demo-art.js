@@ -44,7 +44,7 @@ class ArtField {
     this.music = canvas.id === 'music-art';
     this.spins = canvas.id === 'hero-art';
     this.multiForm = this.spins && canvas.hasAttribute('data-object-forms') && typeof studyForms !== 'undefined';
-    this.objectType = this.multiForm ? Math.floor(Math.random() * studyForms.length) : 0;
+    this.objectType = this.multiForm ? (canvas.dataset.objectStart ? +canvas.dataset.objectStart : Math.floor(Math.random() * 4)) : 0;
     this.objectTransition = null;
     if (this.multiForm) this.describeObject();
     this.textRegions = []; this.copyBottom = 0;
@@ -124,10 +124,12 @@ class ArtField {
   }
   point(event) { const rect = this.canvas.getBoundingClientRect(); return { x: event.clientX - rect.left, y: event.clientY - rect.top }; }
   describeObject() {
+    if (this.canvas.hasAttribute('data-object-lock')) return;
     this.canvas.dataset.objectForm = String(this.objectType);
     this.canvas.setAttribute('aria-label', `Interactive ASCII ${studyForms[this.objectType].name}. Drag or use arrow keys to rotate. Click the center or press Enter to change the object. Hover for X dithering.`);
   }
   changeObject() {
+    if (this.canvas.hasAttribute('data-object-lock')) return this.pulse(this.width * .65, this.height * .48);
     if (this.objectTransition) return;
     const next = (this.objectType + 1 + Math.floor(Math.random() * (studyForms.length-1))) % studyForms.length;
     if (reducedMotion.matches) { this.objectType = next; this.describeObject(); }
@@ -197,8 +199,9 @@ class ArtField {
     const elapsed = Math.max(0, Math.min(100, now - (this.lastSpinFrame || now)));
     this.lastSpinFrame = now;
     if (!this.objectDrag && !this.objectTransition) this.spinPhase += elapsed / (reducedMotion.matches ? 12000 : 3600);
-    const angle = this.spinPhase + this.objectRotation.yaw;
-    const ca = Math.cos(angle), sa = Math.sin(angle), tilt = .8 + this.objectRotation.pitch;
+    const sway = this.multiForm && studyForms[this.objectType].sway;
+    const angle = (sway ? Math.sin(this.spinPhase) * .55 : this.spinPhase) + this.objectRotation.yaw;
+    const ca = Math.cos(angle), sa = Math.sin(angle), tilt = (sway ? .18 : .8) + this.objectRotation.pitch;
     const project = (x, y, z, value, outer = false) => {
       const outerAngle = .6 - this.spinPhase * .45 + this.objectRotation.yaw * .18;
       const cosine = outer ? Math.cos(outerAngle) : ca, sine = outer ? Math.sin(outerAngle) : sa;
