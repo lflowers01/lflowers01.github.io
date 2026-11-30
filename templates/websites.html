@@ -2,17 +2,62 @@
   <section class="hero" aria-labelledby="hero-title">
     <canvas class="art-field" id="hero-art" tabindex="0" role="img" data-object-forms data-object-start="4" data-object-lock aria-label="Rotating ASCII browser window. Drag or use arrow keys to rotate. Click or press Enter for a ripple."></canvas>
     <div class="hero-copy">
-      <h1 id="hero-title">Websites<br>I've built</h1>
-      <p class="study-intro">I build websites for teams, school programs, clubs and small businesses, and I'm taking new clients.</p>
-      <a class="contact-button" href="{{mail}}">Email me about getting set up with a website</a>
+      <h1 id="hero-title">Web building<br>services</h1>
+      <p class="study-intro">Fast, flexible, professional. Websites for teams, school programs, clubs and small businesses.</p>
+      <p class="web-price">Most sites cost $400 to $750, depending on content and complexity.</p>
+      <a class="contact-button" href="#start">Start a project</a>
     </div>
   </section>
   <div class="study-websites">
+    <h2 class="web-list-title">Websites I've built</h2>
     <ul class="web-list">{{site-rows}}</ul>
-    <div class="site-contact">
-      <h2>Need a website?</h2>
-      <p>If you need a new site, or yours needs fixing, tell me what you have in mind and I'll get back to you.</p>
-      <a class="contact-button" href="{{mail}}">Email me about your site</a>
-    </div>
+
+    <section class="web-steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">How it works</h2>
+      <ol>
+        <li><strong>Tell me about your site.</strong> Fill out the short form below.</li>
+        <li><strong>We talk for 30 minutes</strong> on a video call about what the site needs to do.</li>
+        <li><strong>You get a scope of work</strong> listing what I'll build, what you'll provide, the price and the dates. We both sign it.</li>
+        <li><strong>I build drafts</strong> and you react to them, first to the overall look, then to the details.</li>
+        <li><strong>Launch.</strong> I show you how to update the site yourself, or I keep it up to date for you.</li>
+      </ol>
+      <p class="web-note">I take on new projects during school breaks. Help writing your content costs extra.</p>
+    </section>
+
+    <section id="start" class="web-start" aria-labelledby="start-title">
+      <h2 id="start-title">Start a project</h2>
+      <p class="web-note">A few questions so I can understand the project. Answer what you can; "not sure" is fine.</p>
+      <form id="inquiry-form" class="inquiry" hidden novalidate>
+        <div class="inquiry-grid">
+          <label><span class="q">Your name</span><input name="name" autocomplete="name" required maxlength="2000"></label>
+          <label><span class="q">Email</span><input name="email" type="email" autocomplete="email" required maxlength="2000"></label>
+          <label><span class="q">Organization or business <em>optional</em></span><input name="organization" autocomplete="organization" maxlength="2000"></label>
+          <label><span class="q">Do you have an existing site? <em>link it if so</em></span><input name="existing_site" maxlength="2000"></label>
+        </div>
+        <label><span class="q">Do you have ideas about what pages you'd like?</span><textarea name="pages" rows="3" maxlength="2000"></textarea></label>
+        <fieldset><legend>Do you need help writing the content?</legend>
+          <label><input type="radio" name="writing" value="I'll write it" required>I'll write it</label>
+          <label><input type="radio" name="writing" value="I'd like help">I'd like help</label>
+          <label><input type="radio" name="writing" value="Not sure">Not sure</label>
+        </fieldset>
+        <fieldset><legend>Do you have photos to use?</legend>
+          <label><input type="radio" name="photos" value="I have photos" required>I have photos</label>
+          <label><input type="radio" name="photos" value="I'll need stock photos">I'll need stock photos</label>
+          <label><input type="radio" name="photos" value="Some of each">Some of each</label>
+        </fieldset>
+        <fieldset><legend>After launch, who keeps the site up to date?</legend>
+          <label><input type="radio" name="maintenance" value="Teach me to edit it myself" required>Teach me to edit it myself</label>
+          <label><input type="radio" name="maintenance" value="I'd like you to maintain it">I'd like you to maintain it</label>
+          <label><input type="radio" name="maintenance" value="Not sure">Not sure</label>
+        </fieldset>
+        <div class="inquiry-grid">
+          <label><span class="q">Ideal finish date <em>optional</em></span><input name="finish_date" type="date"></label>
+        </div>
+        <label><span class="q">Anything else?</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+        <div class="inquiry-trap" aria-hidden="true"><label><span class="q">Leave this empty</span><input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="inquiry-send"><button class="contact-button" type="submit">Send</button><p id="inquiry-status" role="status"></p></div>
+      </form>
+      <noscript><p class="web-note"><a class="text-link" href="mailto:lucas@lucasflowers.net?subject=Website%20help">Email me about your site</a> and I'll send you the questions.</p></noscript>
+    </section>
   </div>
 </main>

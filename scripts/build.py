@@ -183,7 +183,7 @@ def build():
     page("websites.html", "Websites — Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
     pages['websites.html'] = (pages['websites.html']
         .replace('</head>', '<link rel="stylesheet" href="/assets/home-study.css"></head>')
-        .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/plan/demo-art.js"')
+        .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/inquiry.js" defer></script><script src="/assets/plan/demo-art.js"')
         .replace('<body data-theme=', '<body data-home-study data-theme='))
     for project in site["projects"]:
         meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''}</dl>'

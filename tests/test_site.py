@@ -119,6 +119,19 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(robots.can_fetch(bot, base + '/'))
             self.assertTrue(robots.can_fetch(bot, base + '/assets/favicon.png'))
 
+    def test_websites_page_is_the_client_page(self):
+        html = (ROOT / 'dist/websites.html').read_text(encoding='utf-8')
+        self.assertIn('Fast, flexible, professional.', html)
+        self.assertIn('Most sites cost $400 to $750, depending on content and complexity.', html)
+        self.assertIn('href="#start"', html)
+        for name in ('name', 'email', 'organization', 'existing_site', 'pages', 'writing',
+                     'photos', 'finish_date', 'maintenance', 'notes', 'website'):
+            self.assertIn(f'name="{name}"', html)
+        self.assertIn('/assets/inquiry.js', html)
+        home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
+        self.assertNotIn('$400', home)
+        self.assertIn('href="/websites.html#start"', home)
+
     def test_minimal_404_has_only_return_home(self):
         html = (ROOT / 'dist/404.html').read_text(encoding='utf-8')
         self.assertIn('<h1 class="sr-only">404</h1>', html)
