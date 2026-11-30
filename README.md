@@ -164,3 +164,16 @@ The existing notes are currently `draft: true`. With no published notes, the des
 The Purdue Hackers Previous / directory / Next strip uses the official Purdue Hackers logo and small borderless arrows directly beneath the hero’s profile links (`templates/webring.html`). Traversal links stay in the same tab and send the normal browser referrer. `ringNavigation` enables the strip; the footer keeps a directory link. Enrollment is a separate step through the Purdue Hackers #webring channel.
 
 Footer ASCII extends across the full homepage width, with copy aligned to the main content. It uses the same soft text-clearance fade as the hero, including links, the site badge and visit count. The fade refreshes when footer text changes. The site badge’s click-triggered 3D flip also plays with reduced motion enabled, as requested; other reduced-motion behavior is unchanged.
+
+## Website inquiries
+
+The interest form on `/websites.html` posts to `/api/inquiry` (`api/inquiry.py`). The function checks the answers, rate-limits through the same Upstash Redis as the counter (5 an hour per visitor, 50 a day site-wide), and emails each inquiry to lucas@lucasflowers.net through [Resend](https://resend.com), with the client as reply-to. A hidden `website` field catches bots. If sending fails for any reason, the page shows your address with the answers filled into an email, so no inquiry is lost.
+
+One-time setup:
+
+1. In Resend, add the domain `send.lucasflowers.net` and copy the DNS records it lists.
+2. Add those records in Cloudflare (DNS for lucasflowers.net is on Cloudflare). Leave the root MX records and Email Routing alone; the sending subdomain has its own.
+3. Create a Resend API key with sending access only, and add it in Vercel as `RESEND_API_KEY` (Production, Sensitive).
+4. Redeploy, send one test inquiry from the live page, and check it arrives with the right reply-to.
+
+Locally, `scripts/serve.py` has no `/api/inquiry`, so the form always shows the email fallback. `tests/test_vercel_inquiry.py` covers the function with Redis and Resend stubbed; `tests/inquiry_browser.py` covers the page.
