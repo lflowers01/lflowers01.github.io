@@ -130,7 +130,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('/assets/inquiry.js', html)
         home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
         self.assertNotIn('$400', home)
-        self.assertIn('href="/websites.html#start"', home)
+        self.assertIn('class="contact-button" href="/websites.html"', home)
+        self.assertNotIn('Website%20help', home)
 
     def test_minimal_404_has_only_return_home(self):
         html = (ROOT / 'dist/404.html').read_text(encoding='utf-8')
