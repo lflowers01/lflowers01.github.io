@@ -171,8 +171,8 @@ The interest form on `/websites.html` posts to `/api/inquiry` (`api/inquiry.py`)
 
 One-time setup:
 
-1. In Resend, connect it through the Vercel Marketplace (Resend for Vercel) with the domain `lucasflowers.net`; it lists four DNS records (`resend._domainkey`, `send`, `rsend`, `_dmarc`).
-2. Add those records in Cloudflare (DNS for lucasflowers.net is on Cloudflare). Leave the root MX records and Email Routing alone; the sending subdomain has its own.
+1. In Resend, connect it through the Vercel Marketplace (Resend for Vercel) and add the domain `lucasflowers.com` (every lucasflowers address redirects to www.lucasflowers.com). Its DNS is at IONOS; use Resend's IONOS auto-configure to add the records.
+2. Inquiries still arrive at lucas@lucasflowers.net, which forwards through Cloudflare Email Routing; nothing there changes.
 3. Create a Resend API key with sending access only, and add it in Vercel as `RESEND_API_KEY` (Production, Sensitive).
 4. Redeploy, send one test inquiry from the live page, and check it arrives with the right reply-to.
 

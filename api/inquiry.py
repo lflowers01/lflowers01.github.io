@@ -9,7 +9,7 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-SENDER = 'Website inquiry <inquiries@lucasflowers.net>'
+SENDER = 'Website inquiry <inquiries@lucasflowers.com>'
 RECIPIENT = 'lucas@lucasflowers.net'
 MAX_BODY, MAX_FIELD = 16384, 2000
 CHOICES = {
