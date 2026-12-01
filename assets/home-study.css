@@ -440,3 +440,10 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .study-about:hover .about-collage::before{animation-duration:4.8s}
 @media(min-width:1001px){[data-home-study] .about-collage .photo-drawer figure:nth-child(3){left:40%}}
 @media(min-width:701px){[data-home-study] .about-collage .photo-drawer figure:nth-child(3){left:auto;right:0}}
+/* Starting zigzag, matched to Lucas's reference: top-right, middle-left, bottom-center. */
+@media(min-width:701px){
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(1){top:2%;left:auto;right:0;bottom:auto;transform:rotate(3deg)}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:31%;left:0;right:auto;bottom:auto;transform:rotate(-2.5deg)}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:auto;bottom:0;left:37%;right:auto;transform:rotate(-1.5deg)}
+}
+@media(min-width:701px){[data-home-study] .about-collage .photo-drawer figcaption{font-size:12px;line-height:1.55;max-width:14.5ch;padding:12px 4px 2px}}
