@@ -53,6 +53,11 @@ class VercelCounterTests(unittest.TestCase):
                 error.exception.close()
             command.assert_not_called()
 
+    def test_live_dotcom_origin_counts(self):
+        with patch.dict(os.environ, {'KV_REST_API_TOKEN': 'test-only-secret'}), patch('api.visits.redis_command', return_value=5), server() as url:
+            with urlopen(Request(url, data=b'{}', headers={'Content-Type': 'application/json', 'Origin': 'https://www.lucasflowers.com'})) as response:
+                self.assertEqual(json.load(response), {'visits': 5})
+
     def test_rate_limit_is_explicit(self):
         with patch.dict(os.environ, {'KV_REST_API_TOKEN': 'test-only-secret'}), patch('api.visits.redis_command', return_value=-1), server() as url:
             with self.assertRaises(HTTPError) as error:

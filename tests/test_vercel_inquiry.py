@@ -82,6 +82,11 @@ class InquiryTests(unittest.TestCase):
             self.assertEqual(post(url, None, raw=b'not json')[0], 400)
         self.send.assert_not_called()
 
+    def test_live_dotcom_origin_is_accepted(self):
+        with server() as url:
+            for origin in ('https://www.lucasflowers.com', 'https://lucasflowers.com'):
+                self.assertEqual(post(url, VALID, origin=origin)[0], 200, origin)
+
     def test_foreign_origin_is_403(self):
         with server() as url:
             self.assertEqual(post(url, VALID, origin='https://evil.example')[0], 403)

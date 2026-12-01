@@ -71,7 +71,7 @@ class handler(BaseHTTPRequestHandler):
             self.respond(503, {'error': 'Counter temporarily unavailable'})
 
     def do_POST(self):
-        origins = {'https://lucasflowers.net', 'https://www.lucasflowers.net'}
+        origins = {'https://lucasflowers.net', 'https://www.lucasflowers.net', 'https://lucasflowers.com', 'https://www.lucasflowers.com'}
         if os.environ.get('VERCEL_URL'):
             origins.add('https://' + os.environ['VERCEL_URL'])
         if self.headers.get('Origin') not in (None, *origins) or self.headers.get('Sec-Fetch-Site') == 'cross-site':
