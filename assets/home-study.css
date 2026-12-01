@@ -476,3 +476,6 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .site-contact-links{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:24px}
 @media(max-width:1000px){[data-home-study] .site-contact-links{grid-column:1;grid-row:auto;margin-top:12px}}
 @media(max-width:700px){[data-home-study] .ai-safe{margin-bottom:48px;padding:20px}}
+/* AI page, phone pass: the two parts of the offer aren't a sequence, and the quote button stays on the first screen of a small phone. */
+[data-home-study] .ai-offer li:before{display:none}
+@media(max-width:380px){[data-home-study] .ai-page .hero h1{font-size:46px}}
