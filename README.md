@@ -177,3 +177,12 @@ One-time setup:
 4. Redeploy, send one test inquiry from the live page, and check it arrives with the right reply-to.
 
 Locally, `scripts/serve.py` has no `/api/inquiry`, so the form always shows the email fallback. `tests/test_vercel_inquiry.py` covers the function with Redis and Resend stubbed; `tests/inquiry_browser.py` covers the page.
+
+### Domains and email
+
+Every lucasflowers address redirects to `www.lucasflowers.com`, so the form and visit counter accept both domains as origins.
+
+- **lucasflowers.com** (DNS at IONOS): Vercel A/CNAME records; Resend sending records (`resend._domainkey`, `send` MX and SPF); ImprovMX forwarding (MX `mx1`/`mx2.improvmx.com`, SPF `include:spf.improvmx.com`), which sends any address @lucasflowers.com to Gmail; and DMARC `p=none`.
+- **lucasflowers.net** (DNS at Cloudflare): Cloudflare Email Routing forwards lucas@lucasflowers.net to Gmail.
+- **Resend key:** `RESEND_API_KEY` in Vercel (Production, secret) is a sending-only key for lucasflowers.com. Python's default user agent is blocked by Resend, so `api/inquiry.py` sends its own.
+- **Gmail filter:** mail from inquiries@lucasflowers.com is never marked spam, is starred and important, and gets the label "Website inquiries".
