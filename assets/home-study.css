@@ -519,10 +519,11 @@ body[data-home-study]{--study-width:1200px}
   [data-home-study] .ai-how .ai-lead{margin-top:0}
 }
 /* How it works: each step lifts slightly on hover. */
-[data-home-study] .ai-page .ai-steps ol{margin-inline:-16px;column-gap:12px}
-[data-home-study] .ai-page .ai-steps li{padding:16px 16px 18px;border-radius:0 0 3px 3px;transition:background-color .2s}
-[data-home-study] .ai-page .ai-steps li:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
-@media(prefers-reduced-motion:reduce){[data-home-study] .ai-page .ai-steps li{transition:none}}
+/* The divider line is drawn inset, so it lines up with the text while the hover tint reaches the padding. */
+[data-home-study] .ai-page .ai-hover ol{margin-inline:-16px;column-gap:12px}
+[data-home-study] .ai-page .ai-hover li{padding:16px 16px 18px;border-top:0;border-radius:0 0 3px 3px;background:linear-gradient(var(--line),var(--line)) 16px 0/calc(100% - 32px) 1px no-repeat;transition:background-color .2s}
+[data-home-study] .ai-page .ai-hover li:hover{background-color:color-mix(in srgb,var(--ink) 5%,transparent)}
+@media(prefers-reduced-motion:reduce){[data-home-study] .ai-page .ai-hover li{transition:none}}
 
 /* Measured gains: HTML bars. Hover or tap one to highlight it and read what was measured. */
 [data-home-study] .ai-bars{list-style:none;margin:0;padding:0 0 64px;position:relative;display:grid;gap:4px}
