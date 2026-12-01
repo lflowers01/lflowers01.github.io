@@ -17,7 +17,7 @@ if (inquiry) {
       sent = response.ok;
     } catch { /* Network failure: fall through to the email link. */ }
     if (sent) {
-      inquiry.replaceChildren(status); status.textContent = "Thanks, I'll reply within a few days.";
+      inquiry.replaceChildren(status); status.textContent = "Thanks! I'll email you as soon as I can to set up a Google Meet.";
       return;
     }
     button.disabled = false;
