@@ -121,6 +121,14 @@ class InquiryTests(unittest.TestCase):
 
 
 class SendEmailTests(unittest.TestCase):
+    def test_send_email_names_its_user_agent(self):
+        # Resend's edge rejects the default Python-urllib agent with 403 "error code: 1010".
+        from api.inquiry import send_email
+        with patch.dict(os.environ, {'RESEND_API_KEY': 're_test'}), patch('api.inquiry.urlopen') as opened:
+            send_email({'to': ['x']})
+        request = opened.call_args.args[0]
+        self.assertNotIn('Python-urllib', request.get_header('User-agent') or 'Python-urllib')
+
     def test_send_email_refuses_without_key(self):
         from api.inquiry import send_email
         with patch.dict(os.environ, {'RESEND_API_KEY': ''}), patch('api.inquiry.urlopen') as opened:

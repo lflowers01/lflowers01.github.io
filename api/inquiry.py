@@ -87,6 +87,7 @@ def send_email(payload):
         raise ValueError('Email is not configured')
     request = Request('https://api.resend.com/emails', data=json.dumps(payload).encode(), headers={
         'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+        'User-Agent': 'lucasflowers-inquiry/1.0',  # Resend blocks the default Python-urllib agent
     }, method='POST')
     with urlopen(request, timeout=8) as response:  # urlopen raises HTTPError (an OSError) on non-2xx
         response.read()
