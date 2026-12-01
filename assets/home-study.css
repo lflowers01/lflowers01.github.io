@@ -447,3 +447,22 @@ body[data-home-study]{--study-width:1200px}
   [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:auto;bottom:0;left:37%;right:auto;transform:rotate(-1.5deg)}
 }
 @media(min-width:701px){[data-home-study] .about-collage .photo-drawer figcaption{font-size:12px;line-height:1.55;max-width:14.5ch;padding:12px 4px 2px}}
+/* Layering as in the reference: the welding print sits behind the other two. Dragged prints come to the front (photos.js sets z-index 2+). */
+[data-home-study] .about-collage .photo-drawer figure{z-index:1}
+[data-home-study] .about-collage .photo-drawer figure:nth-child(2){z-index:0}
+/* Reference layout: Boiler up and Browns Peak stacked on the right; the welding print on the left, tucked under both. */
+@media(min-width:701px){
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(1){top:1%;right:1%;left:auto;bottom:auto}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:30%;left:9%;right:auto;bottom:auto}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:51%;right:2%;left:auto;bottom:auto}
+}
+@media(max-width:700px){
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(1){top:0;right:0;left:auto}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:30%;left:0;right:auto}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:auto;bottom:0;right:0;left:auto}
+}
+@media(min-width:1001px) and (max-width:1100px){[data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:auto;bottom:0}}
+@media(max-width:700px){
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:25%}
+  [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:55%;bottom:auto}
+}
