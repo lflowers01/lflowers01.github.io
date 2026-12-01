@@ -150,7 +150,6 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .desk-hint{margin:0;font:10px/1.6 Departure,monospace;color:var(--soft)}
 [data-home-study] .desk-study .desk-surface{--desk-height:560px}
 .board .note-open .note-read{display:inline-block;margin-top:6px;font:400 15px/28px Kalam,cursive;font-style:normal;color:#8a4b2c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-/* No transform on hover: moving the note misaligns the pixel-text filter. */
 .board .sticky{transition:box-shadow .25s;cursor:pointer}
 .board .sticky:hover,.board .sticky:focus-within{box-shadow:4px 4px 0 #0007,0 14px 28px #0008}
 .board .sticky:hover .note-read{color:#5e2c14;text-decoration-thickness:2px}

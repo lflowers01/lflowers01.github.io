@@ -1,6 +1,6 @@
 {
   "_featured": [
-    "boiler-up.png",
+    "boiler-up.webp",
     "8FBA8837-5F12-4735-966B-7C53626D6443.jpg",
     "browns-peak.png"
   ],
@@ -92,7 +92,7 @@
     "caption": "Robotics at Wentworth",
     "alt": "A workshop with a robot in the central aisle"
   },
-  "boiler-up.png": {
+  "boiler-up.webp": {
     "caption": "Boiler up",
     "alt": "Lucas standing in front of a Purdue University sign and Boilermaker locomotive sculpture"
   }

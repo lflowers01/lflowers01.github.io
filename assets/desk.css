@@ -34,11 +34,6 @@
   #touch-drawing span{font:10px/1 Departure,monospace}
 }
 
-@media(pointer:coarse){.board .note-open,.board .note-handle{filter:none}}
-
 @media(pointer:coarse){
   .desk-study .board.is-interactive .sticky{width:min(220px,calc(100% - 48px))}
-  .note-open.pixel-handwriting{position:relative}
-  .note-open.pixel-handwriting>strong,.note-open.pixel-handwriting>span,.note-open.pixel-handwriting>time,.note-open.pixel-handwriting>em{opacity:0}
-  .note-open>.handwriting-bitmap{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 }

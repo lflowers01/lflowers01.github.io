@@ -34,19 +34,17 @@ async def main():
         assert await page.locator('.profile-links + .hero-webring').is_visible()
         assert await page.locator('.hero-webring .ring-step').evaluate_all('es=>es.every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&!e.hasAttribute("target")})')
         assert await page.locator('.sticky').count()==1
-        assert await page.locator('.note-open strong').inner_text()=='More ideas soon'
+        assert await page.locator('.note-open[href] strong').inner_text()
         assert await page.locator('.note-open').evaluate('e=>getComputedStyle(e).filter')=='none'
         assert 'Kalam' in await page.locator('.note-open strong').evaluate('e=>getComputedStyle(e).fontFamily')
-        assert await page.locator('.handwriting-bitmap').count()==1
-        assert await page.locator('.handwriting-bitmap').evaluate('e=>e.width<=e.clientWidth/1.5+1&&getComputedStyle(e).imageRendering==="pixelated"')
-        assert await page.locator('.handwriting-bitmap').evaluate('''e=>{
-          const d=e.getContext('2d').getImageData(0,0,e.width,e.height).data, scale=e.clientHeight/e.height;
-          let ink=false;
-          for(let y=0;y<e.height;y++)for(let x=0;x<e.width;x++)if(d[(y*e.width+x)*4+3]){
-            ink=true;if(y*scale<1||(y+1)*scale>27)return false;
-          }
-          return ink;
-        }'''), 'Handwriting must stay between the first pair of paper rules'
+        bitmaps = page.locator('.sticky .handwriting-bitmap')
+        assert await bitmaps.count() == 2
+        assert await bitmaps.evaluate_all('''canvases=>canvases.every(canvas=>{
+          const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+          return canvas.clientWidth===canvas.width*2 && canvas.clientHeight===canvas.height*2
+            && getComputedStyle(canvas).imageRendering==='pixelated'
+            && pixels.some((value,index)=>index%4===3 && value===255);
+        })'''), 'The date and note should both contain visible 2px handwriting'
         cdp=await page.context.new_cdp_session(page)
         await page.evaluate("scrollTo({top:document.getElementById('note-board').getBoundingClientRect().top+scrollY+300,behavior:'instant'})")
         await page.wait_for_timeout(100)

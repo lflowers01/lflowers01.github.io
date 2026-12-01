@@ -76,7 +76,7 @@ The visible link opens the Purdue Hackers directory. `ringNavigation` is now tru
 | LinkedIn, email, GitHub, résumé | Same latest main; résumé copied byte-for-byte from `public/Resume.pdf` |
 | Hiking, music, digital/physical art interests | `4003915:src/index.html`; retained as broad interests, without old current-role claims |
 | Browns Peak and Himeji photos | Byte-identical to `9f715fd:assets/carousel/browns-peak.png` and `himeji-castle.jpg`; the original Kyoto image remains in source |
-| Boiler up photo | Owner-supplied Purdue photograph, replacing Kyoto on the homepage; copied unchanged into `assets/photos/boiler-up.png` |
+| Boiler up photo | Owner-supplied Purdue photograph, replacing Kyoto on the homepage; served as `assets/photos/boiler-up.webp` |
 | Initial notebook entries | Drafted from this site's design discussion, not invented outside experiences |
 | Current project | This website, accurately labeled in progress |
 | Flower | Byte-identical to `main:favicon.png` at `8b8de30`, restored for the approved design study |

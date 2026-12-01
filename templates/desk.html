@@ -4,6 +4,6 @@
 <canvas id="music-art" class="art-field" aria-hidden="true"></canvas><canvas id="note-drawing" aria-label="Pixel drawing surface" hidden></canvas>
 <div id="music" class="music-layout desk-player" data-desk-item="ipod" data-x=".04" data-y=".14"><button type="button" class="desk-grip" data-desk-handle aria-label="Move iPod. Use arrow keys.">···</button>{{music}}</div>
 {{notes}}
-</div><p id="board-status" class="sr-only" role="status"></p><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="note-pixels" x="0" y="0" width="100%" height="100%"><feFlood x="0" y="0" width="1" height="1"/><feComposite width="2" height="2"/><feTile result="grid"/><feComposite in="SourceGraphic" in2="grid" operator="in"/><feComponentTransfer result="dot"><feFuncA type="discrete" tableValues="0 1 1"/></feComponentTransfer><feOffset in="dot" dx="1" result="r"/><feOffset in="dot" dy="1" result="d"/><feOffset in="dot" dx="1" dy="1" result="rd"/><feMerge><feMergeNode in="dot"/><feMergeNode in="r"/><feMergeNode in="d"/><feMergeNode in="rd"/></feMerge></filter></svg>
+</div><p id="board-status" class="sr-only" role="status"></p>
 </section>
 <noscript><style>.desk-study .desk-surface{height:auto!important;display:flex!important;flex-wrap:wrap;padding:24px;gap:24px}.desk-study .desk-player{position:relative;max-width:100%}.desk-object,#music-art,#note-drawing,.desk-grip{display:none!important}.desk-study .sticky{position:relative!important;left:auto!important;top:auto!important}</style></noscript>

@@ -60,7 +60,7 @@ portrait.onload = () => {
   drawPhoto();
 };
 portrait.onerror = () => { if (photoContext) { photoContext.fillStyle = '#ddd'; photoContext.font = '12px sans-serif'; photoContext.fillText('Portrait unavailable', 20, 150); } };
-portrait.src = 'assets/plan/portrait-original.png';
+portrait.src = 'assets/portrait.webp';
 photoCanvas.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') photoHover = true; clearTimeout(photoHide); drawPhoto(); });
 photoCanvas.addEventListener('pointermove', event => {
   if (photoProgress > .01) return;
