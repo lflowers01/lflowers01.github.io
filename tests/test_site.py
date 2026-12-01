@@ -130,6 +130,18 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(robots.can_fetch(bot, base + '/'))
             self.assertTrue(robots.can_fetch(bot, base + '/assets/favicon.png'))
 
+    def test_credentials_under_portrait(self):
+        home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
+        self.assertIn('class="credentials"', home)
+        self.assertIn('Now at', home)
+        self.assertIn('alt="Purdue University"', home)
+        self.assertNotIn('Previously at', home)  # a group with no entries is not shown
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        from build import credentials_html
+        html = credentials_html([{'name': 'Acme Robotics', 'when': 'previously', 'url': 'https://acme.example'}])
+        self.assertIn('Previously at', html)
+        self.assertIn('>Acme Robotics<', html)  # no logo: the name stands in
+
     def test_websites_page_is_the_client_page(self):
         html = (ROOT / 'dist/websites.html').read_text(encoding='utf-8')
         self.assertIn('Fast, flexible, professional.', html)

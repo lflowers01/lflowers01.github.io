@@ -186,3 +186,7 @@ Every lucasflowers address redirects to `www.lucasflowers.com`, so the form and 
 - **lucasflowers.net** (DNS at Cloudflare): Cloudflare Email Routing forwards lucas@lucasflowers.net to Gmail.
 - **Resend key:** `RESEND_API_KEY` in Vercel (Production, secret) is a sending-only key for lucasflowers.com. Python's default user agent is blocked by Resend, so `api/inquiry.py` sends its own.
 - **Gmail filter:** mail from inquiries@lucasflowers.com is never marked spam, is starred and important, and gets the label "Website inquiries".
+
+### Credentials under the portrait
+
+`content/credentials.json` lists where Lucas is now and where he has worked; the homepage shows them under the portrait as "Now at" and "Previously at" (a group with no entries is hidden). Each entry: `name`, `when` (`now` or `previously`), optional `url` (https), and optional `logo` (a file in `assets/credentials/`, white on transparent) with its `width` and `height`. Without a logo, the name is shown in text. Purdue's logo is used with permission.

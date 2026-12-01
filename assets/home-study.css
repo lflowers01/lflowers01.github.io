@@ -379,3 +379,15 @@ body[data-home-study]{--study-width:1200px}
 @media(max-width:700px){[data-home-study] .websites-page .hero{padding-bottom:28px}[data-home-study] .websites-page #hero-art{display:none}}
 [data-home-study] .inquiry-next{margin:0;font:13px/1.7 Verdana,sans-serif;color:var(--soft);max-width:44ch;text-wrap:pretty}
 [data-home-study] #inquiry-status:empty{display:none}
+
+/* Credentials under the portrait: where Lucas is now and where he has worked. White marks, quiet labels. */
+[data-home-study] .credentials{position:absolute;left:2%;top:400px;width:var(--pw);display:grid;gap:26px;z-index:1}
+[data-home-study] .credential-group p{margin:0 0 12px;font:12px/1.6 Departure,monospace;color:var(--soft)}
+[data-home-study] .credential-group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+[data-home-study] .credential-group a{display:block;text-decoration:none;color:var(--ink)}
+[data-home-study] .credential-group img{display:block;width:auto;max-width:100%;height:32px;opacity:.88;transition:opacity .2s}
+[data-home-study] .credential-group a:hover img,[data-home-study] .credential-group a:focus-visible img{opacity:1}
+[data-home-study] .credential-group span{font:13px/1.4 Verdana,sans-serif;color:var(--ink)}
+@media(max-width:1000px){[data-home-study] .credentials{top:365px}}
+@media(max-width:700px){[data-home-study] .credentials{top:300px;gap:20px}[data-home-study] .credential-group img{height:26px}}
+@media(prefers-reduced-motion:reduce){[data-home-study] .credential-group img{transition:none}}

@@ -41,6 +41,23 @@ def clean_links(html):
     return re.sub(r'(href="/[^"#?]*?)\.html(?=[#?"])', r'\1', html)
 
 
+CREDENTIAL_GROUPS = (("now", "Now at"), ("previously", "Previously at"))
+
+
+def credentials_html(entries):
+    """Logo rows under the portrait: where Lucas is now, and where he has worked. Entries without a logo show their name."""
+    groups = []
+    for when, label in CREDENTIAL_GROUPS:
+        items = []
+        for e in (e for e in entries if e["when"] == when):
+            mark = (f'<img src="{escape(e["logo"], quote=True)}" alt="{escape(e["name"], quote=True)}" width="{int(e["width"])}" height="{int(e["height"])}" loading="lazy">'
+                    if e.get("logo") else f'<span>{escape(e["name"])}</span>')
+            items.append(f'<li><a href="{escape(e["url"], quote=True)}">{mark}</a></li>' if e.get("url") else f'<li>{mark}</li>')
+        if items:
+            groups.append(f'<div class="credential-group"><p>{label}</p><ul>{"".join(items)}</ul></div>')
+    return f'<div class="credentials">{"".join(groups)}</div>' if groups else ''
+
+
 def data_json(data):
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
@@ -147,6 +164,13 @@ def build():
     desk = fill(read('templates/desk.html'), {'notes': notes_html, 'music': music})
     home_values = {"ring-navigation": ring_navigation, "notes": notes_html, "photos": photo_html, "photo-data": data_json(photos), "note-list": "".join(f'<li><a href="/notes/{n["id"]}.html"><time>{n["date"]}</time><h3>{escape(n["title"])}</h3><p>{escape(n["excerpt"])}</p></a></li>' for n in site["notes"][:3]), "projects": "".join(map(project_card, site["projects"][:3])), "music": music}
     home_values['desk'] = desk
+    credentials = json.loads(read("content/credentials.json"))
+    for e in credentials:
+        assert e["when"] in dict(CREDENTIAL_GROUPS), e
+        assert not e.get("url") or e["url"].startswith("https://"), e
+        if e.get("logo") and not (ROOT / e["logo"].lstrip("/")).is_file():
+            raise ValueError(f"content/credentials.json: logo does not exist: {e['logo']}")
+    home_values['credentials'] = credentials_html(credentials)
     websites = json.loads(read("content/websites.json"))
     def shot_img(w):
         return f'<img src="{w["image"]}" width="1200" height="750" alt="{escape(w["alt"], quote=True)}" loading="lazy">'
