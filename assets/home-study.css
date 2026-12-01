@@ -466,3 +466,13 @@ body[data-home-study]{--study-width:1200px}
   [data-home-study] .about-collage .photo-drawer figure:nth-child(2){top:25%}
   [data-home-study] .about-collage .photo-drawer figure:nth-child(3){top:55%;bottom:auto}
 }
+
+/* AI help page: the websites page's layout, with a two-part offer, four steps and a safe-use box. */
+@media(min-width:1001px){[data-home-study] .ai-page .web-steps ol{grid-template-columns:repeat(4,minmax(0,1fr))}[data-home-study] .ai-page .ai-offer ol{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}}
+[data-home-study] .ai-page .hero h1{max-width:14ch}
+[data-home-study] .ai-safe{margin:0 0 64px;padding:24px 28px;border:1px dashed var(--line);border-left:2px solid var(--copper);border-radius:3px;max-width:70ch}
+[data-home-study] .ai-safe h2{font:15px/1.5 Departure,monospace;margin:0 0 8px;color:var(--ink)}
+[data-home-study] .ai-safe p{font:13px/1.8 Verdana,sans-serif;color:var(--soft);margin:0}
+[data-home-study] .site-contact-links{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:24px}
+@media(max-width:1000px){[data-home-study] .site-contact-links{grid-column:1;grid-row:auto;margin-top:12px}}
+@media(max-width:700px){[data-home-study] .ai-safe{margin-bottom:48px;padding:20px}}

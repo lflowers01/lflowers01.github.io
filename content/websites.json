@@ -11,7 +11,7 @@
   {"url": "https://www.teamepsilon.org/", "domain": "teamepsilon.org", "title": "Team Epsilon", "home": false,
    "image": "/assets/archive/team-epsilon.jpg", "alt": "Team Epsilon's homepage: the team posing with their robot under a yellow headline",
    "text": "The website for the robotics team I co-founded: who we are, our competitions, sponsors, and how to donate or join."},
-  {"url": "/", "domain": "lucasflowers.net", "title": "This site", "home": false,
+  {"url": "/", "domain": "lucasflowers.com", "title": "This site", "home": false,
    "image": "/assets/projects/lucasflowers-net.jpg", "alt": "The homepage of this site: a large name beside a rotating ASCII torus",
    "text": "Hand-built HTML, CSS and JavaScript with a small Python build script. The ASCII art, the iPod and the desk are all drawn in code."}
 ]

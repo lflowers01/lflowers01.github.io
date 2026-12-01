@@ -215,10 +215,12 @@ def build():
     page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", "".join(map(project_card, site["projects"])) + archive_list))
     site_rows = ''.join(f'<li><a class="web-row" href="{w["url"]}"><div><h2>{escape(w["title"])}</h2><p>{escape(w["text"])}</p><span class="site-meta">{w["domain"]} ↗</span></div>{shot_img(w)}</a></li>' for w in websites)
     page("websites.html", "Websites — Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
-    pages['websites.html'] = (pages['websites.html']
-        .replace('</head>', '<link rel="stylesheet" href="/assets/home-study.css"></head>')
-        .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/inquiry.js" defer></script><script src="/assets/plan/demo-art.js"')
-        .replace('<body data-theme=', '<body data-home-study data-theme='))
+    page("ai.html", "AI help — Lucas Flowers", "AI help for small teams and nonprofits in Phoenix: one working session on a real task, a one-page plan, and no personal data in AI tools.", read("templates/ai.html"))
+    for client_page in ('websites.html', 'ai.html'):
+        pages[client_page] = (pages[client_page]
+            .replace('</head>', '<link rel="stylesheet" href="/assets/home-study.css"></head>')
+            .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/inquiry.js" defer></script><script src="/assets/plan/demo-art.js"')
+            .replace('<body data-theme=', '<body data-home-study data-theme='))
     for project in site["projects"]:
         meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''}</dl>'
         shot = f'<figure class="project-shot"><img src="{escape(project["image"],quote=True)}" alt="{escape(project["imageAlt"], quote=True)}" loading="lazy"></figure>' if project.get("image") else ""

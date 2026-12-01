@@ -158,6 +158,18 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="contact-button" href="/websites"', home)
         self.assertNotIn('Website%20help', home)
 
+    def test_ai_page_is_its_own_client_page(self):
+        html = (ROOT / 'dist/ai.html').read_text(encoding='utf-8')
+        self.assertIn('AI help for small teams and nonprofits', html)
+        self.assertIn("No children's or clients' personal data goes into AI tools.", html)
+        self.assertIn('Request a quote', html)
+        self.assertIn('name="service" value="ai"', html)
+        self.assertNotIn('$', html.split('<main', 1)[1].split('</main>')[0])  # no prices yet
+        home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
+        self.assertIn('href="/ai"', home)
+        self.assertIn('Summer 2027 internships', home)
+        self.assertIn('href="/ai"', (ROOT / 'dist/websites.html').read_text(encoding='utf-8'))
+
     def test_minimal_404_has_only_return_home(self):
         html = (ROOT / 'dist/404.html').read_text(encoding='utf-8')
         self.assertIn('<h1 class="sr-only">404</h1>', html)

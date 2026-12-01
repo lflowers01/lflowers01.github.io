@@ -23,7 +23,7 @@ if (inquiry) {
     button.disabled = false;
     const link = document.createElement('a');
     link.className = 'text-link';
-    link.href = 'mailto:lucas@lucasflowers.net?subject=' + encodeURIComponent('Website inquiry') + '&body=' + encodeURIComponent(summary());
+    link.href = 'mailto:lucas@lucasflowers.net?subject=' + encodeURIComponent(inquiry.dataset.subject || 'Website inquiry') + '&body=' + encodeURIComponent(summary());
     link.textContent = 'lucas@lucasflowers.net';
     status.replaceChildren("That didn't send. Your answers are ready in an email to ", link, '.');
   });

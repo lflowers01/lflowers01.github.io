@@ -20,7 +20,9 @@ LABELS = (('name', 'Name'), ('email', 'Email'), ('organization', 'Organization')
           ('existing_site', 'Existing site'), ('pages', 'Page ideas'), ('inspiration', 'Sites and styles they like'),
           ('photos', 'Photos'), ('finish_date', 'Ideal finish date'), ('maintenance', 'After launch'),
           ('notes', 'Anything else'))
-FIELDS = {key for key, _ in LABELS} | {'website'}
+AI_LABELS = (('name', 'Name'), ('email', 'Email'), ('organization', 'Organization'),
+             ('task', 'Task to work on'), ('tools', 'AI tools they use now'), ('notes', 'Anything else'))
+FIELDS = {key for key, _ in LABELS + AI_LABELS} | {'website', 'service'}
 EMAIL = re.compile(r'[^@\s]+@[^@\s]+\.[^@\s]+')
 LIMIT_SCRIPT = '''
 local client = redis.call('INCR', KEYS[1])
@@ -67,17 +69,20 @@ def clean(data):
         raise ValueError('Please add your name')
     if not EMAIL.fullmatch(fields['email']):
         raise ValueError('Please add a valid email address')
+    if fields['service'] not in ('', 'ai'):
+        raise ValueError('Unexpected form fields')
     for key, allowed in CHOICES.items():
-        if fields[key] not in allowed:
+        if not fields['service'] and fields[key] not in allowed:
             raise ValueError('Please answer every question')
     return fields
 
 
 def email_payload(fields):
     name = ' '.join(fields['name'].split())[:120]
-    text = '\n'.join(f'{label}: {fields[key] or "-"}' for key, label in LABELS)
+    ai = fields['service'] == 'ai'
+    text = '\n'.join(f'{label}: {fields[key] or "-"}' for key, label in (AI_LABELS if ai else LABELS))
     return {'from': SENDER, 'to': [RECIPIENT], 'reply_to': fields['email'],
-            'subject': f'Website inquiry: {name}', 'text': text}
+            'subject': f'{"AI help" if ai else "Website"} inquiry: {name}', 'text': text}
 
 
 def send_email(payload):

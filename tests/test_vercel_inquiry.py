@@ -61,6 +61,17 @@ class InquiryTests(unittest.TestCase):
         self.assertIn('Sites and styles they like: https://example.org, calm and minimal', payload['text'])
         self.assertNotIn('Writing', payload['text'])
 
+    def test_ai_request_needs_no_website_choices(self):
+        with server() as url:
+            status, _ = post(url, {'name': 'Bo', 'email': 'bo@example.org', 'service': 'ai', 'task': 'Grant reports'})
+        self.assertEqual(status, 200)
+        payload = self.send.call_args.args[0]
+        self.assertEqual(payload['subject'], 'AI help inquiry: Bo')
+        self.assertIn('Task to work on: Grant reports', payload['text'])
+        self.assertNotIn('Photos', payload['text'])
+        with server() as url:
+            self.assertEqual(post(url, {'name': 'Bo', 'email': 'bo@example.org', 'service': 'other'})[0], 400)
+
     def test_spam_trap_returns_ok_without_sending(self):
         with server() as url:
             status, _ = post(url, {**VALID, 'website': 'http://spam.example'})
