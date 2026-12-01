@@ -124,9 +124,11 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Fast, flexible, professional.', html)
         self.assertIn('Most sites cost $400 to $750, depending on content and complexity.', html)
         self.assertIn('href="#start"', html)
-        for name in ('name', 'email', 'organization', 'existing_site', 'pages', 'writing',
+        for name in ('name', 'email', 'organization', 'existing_site', 'pages', 'inspiration',
                      'photos', 'finish_date', 'maintenance', 'notes', 'website'):
             self.assertIn(f'name="{name}"', html)
+        self.assertNotIn('name="writing"', html)
+        self.assertNotIn('writing your content', html)
         self.assertIn('/assets/inquiry.js', html)
         home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
         self.assertNotIn('$400', home)

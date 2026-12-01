@@ -13,12 +13,11 @@ SENDER = 'Website inquiry <inquiries@lucasflowers.com>'
 RECIPIENT = 'lucas@lucasflowers.net'
 MAX_BODY, MAX_FIELD = 16384, 2000
 CHOICES = {
-    'writing': ("I'll write it", "I'd like help", 'Not sure'),
     'photos': ('I have photos', "I'll need stock photos", 'Some of each'),
     'maintenance': ('Teach me to edit it myself', "I'd like you to maintain it", 'Not sure'),
 }
 LABELS = (('name', 'Name'), ('email', 'Email'), ('organization', 'Organization'),
-          ('existing_site', 'Existing site'), ('pages', 'Page ideas'), ('writing', 'Writing help'),
+          ('existing_site', 'Existing site'), ('pages', 'Page ideas'), ('inspiration', 'Sites and styles they like'),
           ('photos', 'Photos'), ('finish_date', 'Ideal finish date'), ('maintenance', 'After launch'),
           ('notes', 'Anything else'))
 FIELDS = {key for key, _ in LABELS} | {'website'}

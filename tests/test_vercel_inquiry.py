@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 from api.inquiry import handler
 
 ENV = {'RESEND_API_KEY': 're_test_only_secret', 'KV_REST_API_TOKEN': 'kv-test-only-secret'}
-VALID = {'name': 'Ada', 'email': ' Ada@Example.com ', 'writing': "I'd like help",
+VALID = {'name': 'Ada', 'email': ' Ada@Example.com ', 'inspiration': 'https://example.org, calm and minimal',
          'photos': 'I have photos', 'maintenance': 'Not sure', 'website': ''}
 
 
@@ -58,7 +58,8 @@ class InquiryTests(unittest.TestCase):
         self.assertEqual(payload['reply_to'], 'ada@example.com')
         self.assertEqual(payload['from'], 'Website inquiry <inquiries@lucasflowers.com>')
         self.assertEqual(payload['subject'], 'Website inquiry: Ada')
-        self.assertIn("I'd like help", payload['text'])
+        self.assertIn('Sites and styles they like: https://example.org, calm and minimal', payload['text'])
+        self.assertNotIn('Writing', payload['text'])
 
     def test_spam_trap_returns_ok_without_sending(self):
         with server() as url:
@@ -70,7 +71,7 @@ class InquiryTests(unittest.TestCase):
         without_email = {k: v for k, v in VALID.items() if k != 'email'}
         with server() as url:
             for data in (without_email, {**VALID, 'email': 'nope'}, {**VALID, 'email': 'a@b'},
-                         {**VALID, 'writing': 'Maybe'}, {**VALID, 'name': '  '}):
+                         {**VALID, 'photos': 'Maybe'}, {**VALID, 'writing': "I'd like help"}, {**VALID, 'name': '  '}):
                 status, _ = post(url, data)
                 self.assertEqual(status, 400, data)
         self.send.assert_not_called()

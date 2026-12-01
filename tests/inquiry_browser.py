@@ -10,7 +10,7 @@ async def fill(page):
     await page.goto('http://127.0.0.1:49280/websites.html', wait_until='networkidle')
     await page.fill('input[name=name]', 'Ada')
     await page.fill('input[name=email]', 'ada@example.com')
-    for name in ('writing', 'photos', 'maintenance'):
+    for name in ('photos', 'maintenance'):
         await page.locator(f'input[name={name}]').first.check()
 
 
