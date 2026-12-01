@@ -10,3 +10,16 @@ for (const card of studyProjects) {
   card.addEventListener('focusin', () => selectStudyProject(card));
 }
 if (studyProjects[0]) selectStudyProject(studyProjects[0]);
+
+// About divider: the dots nearest the mouse light up.
+{
+  const about = document.querySelector('.study-about'), collage = about && about.querySelector('.about-collage');
+  if (collage && matchMedia('(hover: hover)').matches) {
+    about.addEventListener('pointermove', event => {
+      const top = collage.getBoundingClientRect().top + parseFloat(getComputedStyle(collage, '::before').top);
+      collage.style.setProperty('--glow-y', `${event.clientY - top}px`);
+      about.classList.add('is-lit');
+    });
+    about.addEventListener('pointerleave', () => about.classList.remove('is-lit'));
+  }
+}

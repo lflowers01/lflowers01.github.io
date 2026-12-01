@@ -61,7 +61,7 @@ async def main():
         page.on("pageerror", lambda error: errors.append(str(error)))
         await page.route("**/api/visits", lambda route: route.fulfill(json={"visits":123}))
         await page.goto(BASE + "/", wait_until="networkidle")
-        assert await page.title() == "Lucas Flowers | Artificial Intelligence & Machine Learning"
+        assert await page.title() == "Lucas Flowers | Artificial Intelligence"
         assert await page.locator("#visit-count").inner_text() == "000123"
         assert await page.locator(".dap iframe").count() == 0
         # OLED's pointer glow must be visibly stronger than its resting texture.

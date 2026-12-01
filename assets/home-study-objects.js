@@ -81,3 +81,22 @@ studyForms.push({ name: 'browser window', points: [], sway: true });
   const arrow = [[0,0],[0,.32],[.08,.25],[.14,.37],[.19,.35],[.13,.23],[.23,.23],[0,0]].map(([x,y]) => [.28 + x, .14 + y]);
   for (let i = 0; i < arrow.length-1; i++) line(...arrow[i], ...arrow[i+1], .02, .24, 30);
 }
+
+// AI page only (index 5, locked): a classic neural-network diagram, columns of shaded nodes joined by dotted links, rocking gently.
+studyForms.push({ name: 'neural network', points: [], sway: true });
+{
+  const pts = studyForms[5].points;
+  const layers = [[-.8, 3], [-.27, 4], [.27, 4], [.8, 2]].map(([x, count]) =>
+    Array.from({ length: count }, (_, i) => [x, (i - (count - 1) / 2) * .36, 0]));
+  for (let k = 0; k < layers.length - 1; k++) for (const a of layers[k]) for (const b of layers[k+1]) if (Math.abs(a[1]-b[1]) < .5) {
+    const steps = Math.round(Math.hypot(b[0]-a[0], b[1]-a[1]) * 26);
+    for (let i = 1; i < steps; i++) {
+      const t = i / steps;
+      pts.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, -.01, 0, 0, 1, true]);
+    }
+  }
+  for (const node of layers.flat()) for (let u = 0; u < Math.PI*2; u += .22) for (let v = .12; v < Math.PI; v += .2) {
+    const n = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
+    pts.push([...node.map((c, j) => c + n[j]*.095), ...n, false]);
+  }
+}
