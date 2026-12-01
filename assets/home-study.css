@@ -375,4 +375,5 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .websites-page .site-meta{font-size:12px}
 [data-home-study] .websites-page .contact-button{font-size:13px}
 [data-home-study] .websites-page p,[data-home-study] .web-steps li{text-wrap:pretty}
-@media(max-width:700px){[data-home-study] .websites-page .hero{padding-bottom:min(76vw,330px)}}
+/* Phones: the ASCII window competes with the offer, so the hero is just the copy. */
+@media(max-width:700px){[data-home-study] .websites-page .hero{padding-bottom:28px}[data-home-study] .websites-page #hero-art{display:none}}

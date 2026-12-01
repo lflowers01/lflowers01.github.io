@@ -190,18 +190,16 @@ class ArtField {
       return { light, cols, rows, cx: width / 2, cy: height * .43, size: 0 };
     }
     const narrow = width <= 700 && !this.pad;
-    const sway = this.multiForm && studyForms[this.objectType].sway;
-    // A wide, flat form (the browser window) gets the full phone width under the copy instead of the torus's corner.
-    const wideNarrow = narrow && sway;
-    const cx = this.pad ? width * .54 : wideNarrow ? width / 2 : narrow ? width * .55 : width / 2 + Math.min(width, 1500) * .25;
+    const cx = this.pad ? width * .54 : narrow ? width * .55 : width / 2 + Math.min(width, 1500) * .25;
     const navigationHeight = this.spins ? document.querySelector('.site-header').offsetHeight : 0;
     const artHeight = height - navigationHeight;
     const desiredSize = this.pad ? Math.min(width * .25, artHeight * .52) : narrow ? Math.max(28, Math.min(width * .38, (height - this.copyBottom - 50) / 2.3)) : Math.min(width * .25, artHeight * .42);
-    const size = wideNarrow ? Math.max(40, Math.min((width - 32) / 1.75, (height - this.copyBottom - 40) / 1.35)) : Math.min(desiredSize, (width - cx - 16) / 1.05, (cx - 16) / 1.05);
-    const cy = wideNarrow ? this.copyBottom + 20 + size * .62 : narrow ? this.copyBottom + 25 + size * 1.15 : navigationHeight + artHeight * .46;
+    const size = Math.min(desiredSize, (width - cx - 16) / 1.05, (cx - 16) / 1.05);
+    const cy = narrow ? this.copyBottom + 25 + size * 1.15 : navigationHeight + artHeight * .46;
     const elapsed = Math.max(0, Math.min(100, now - (this.lastSpinFrame || now)));
     this.lastSpinFrame = now;
     if (!this.objectDrag && !this.objectTransition) this.spinPhase += elapsed / (reducedMotion.matches ? 12000 : 3600);
+    const sway = this.multiForm && studyForms[this.objectType].sway;
     const angle = (sway ? Math.sin(this.spinPhase) * .55 : this.spinPhase) + this.objectRotation.yaw;
     const ca = Math.cos(angle), sa = Math.sin(angle), tilt = (sway ? .18 : .8) + this.objectRotation.pitch;
     const project = (x, y, z, value, outer = false) => {
