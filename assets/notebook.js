@@ -74,20 +74,26 @@ if (noteBoard) {
       bitmap.width = Math.ceil(width/pixel); bitmap.height = Math.ceil(height/pixel);
       const brush = bitmap.getContext('2d'), origin = text.getBoundingClientRect();
       brush.scale(1/pixel,1/pixel); brush.fillStyle = getComputedStyle(card).color;
-      for (const part of text.querySelectorAll('strong,span,time')) {
+      for (const part of text.querySelectorAll('strong,span,time,em')) {
         if (!part.getClientRects().length || !part.firstChild) continue;
         const style = getComputedStyle(part), lineHeight = parseFloat(style.lineHeight), lines = new Map(), range = document.createRange();
-        brush.font = style.font;
+        brush.font = style.font; brush.fillStyle = style.color;
         const metrics = brush.measureText('Mg'), baseline = (lineHeight+metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2;
-        const content = part.firstChild;
+        const content = part.firstChild, visibleBottom = part.getBoundingClientRect().bottom + 1;
+        let truncated = false;
         // Read browser line breaks, then rasterize whole glyphs instead of punching a grid through them.
+        // Characters below the part's box are hidden by its height limit, so they're not drawn.
         for (let i=0; i<content.length; i++) {
           range.setStart(content,i); range.setEnd(content,i+1);
-          const rect = range.getBoundingClientRect(), row = Math.round((rect.top-origin.top)/lineHeight);
+          const rect = range.getBoundingClientRect();
+          if ((rect.top+rect.bottom)/2 > visibleBottom) { truncated = true; break; }
+          const row = Math.round((rect.top-origin.top)/lineHeight);
           if (!lines.has(row)) lines.set(row,{x:rect.left-origin.left,value:''});
           lines.get(row).value += content.textContent[i];
         }
+        if (truncated && lines.size) { const last = [...lines.values()].pop(); last.value = last.value.trimEnd().replace(/[\s,.;:]*\S{0,3}$/, '') + '…'; }
         for (const [row,line] of lines) brush.fillText(line.value,line.x,row*lineHeight+baseline);
+        if (part.tagName === 'EM') for (const [row,line] of lines) brush.fillRect(line.x, row*lineHeight+baseline+4, brush.measureText(line.value).width, 1.5);
       }
       const pixels = brush.getImageData(0,0,bitmap.width,bitmap.height);
       for (let i=3;i<pixels.data.length;i+=4) pixels.data[i] = pixels.data[i]>=65 ? 255 : 0;
