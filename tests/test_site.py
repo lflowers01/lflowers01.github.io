@@ -160,8 +160,10 @@ class SiteTests(unittest.TestCase):
 
     def test_ai_page_is_its_own_client_page(self):
         html = (ROOT / 'dist/ai.html').read_text(encoding='utf-8')
-        self.assertIn('AI help for small teams and nonprofits', html)
-        self.assertIn("No children's or clients' personal data goes into AI tools.", html)
+        self.assertIn('AI help for your team', html)
+        for phrase in ('nonprofit', 'after-school', 'children'):
+            self.assertNotIn(phrase, html)
+        self.assertIn("Private information stays private.", html)
         self.assertIn('Request a quote', html)
         self.assertIn('name="service" value="ai"', html)
         self.assertNotIn('$', html.split('<main', 1)[1].split('</main>')[0])  # no prices yet
