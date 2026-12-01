@@ -479,3 +479,12 @@ body[data-home-study]{--study-width:1200px}
 /* AI page, phone pass: the two parts of the offer aren't a sequence, and the quote button stays on the first screen of a small phone. */
 [data-home-study] .ai-offer li:before{display:none}
 @media(max-width:380px){[data-home-study] .ai-page .hero h1{font-size:46px}}
+
+/* Secondary button: same size as the main one, outlined, for the AI help links. */
+[data-home-study] .contact-button.is-secondary{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-home-study] .contact-button.is-secondary:hover,[data-home-study] .contact-button.is-secondary:focus-visible{background:var(--accent);color:var(--bg)}
+[data-home-study] .site-contact-links{flex-wrap:wrap;gap:12px}
+[data-home-study] .site-contact-links .contact-button{margin:0}
+[data-home-study] .web-cross{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+[data-home-study] .web-cross .web-note{margin:0}
+[data-home-study] .web-cross .contact-button{grid-column:auto;grid-row:auto;margin:0}
