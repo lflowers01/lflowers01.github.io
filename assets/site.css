@@ -184,3 +184,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .error-fallback{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font:clamp(14px,3vw,32px)/1.3 Departure,monospace;pointer-events:none}
 
 @media(max-width:420px){.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;height:auto;padding-top:12px;padding-bottom:4px}.site-header nav{order:1;width:100%;justify-content:space-between}}
+/* List rows on reading pages: the hover tint reaches 16px past the column, while the divider line and the content stay on the column edge. */
+.reading-page .project-card,.reading-page .entry-list a{margin-inline:-16px;padding-right:80px;border-top:0;background:linear-gradient(var(--line),var(--line)) 16px 0/calc(100% - 32px) 1px no-repeat}
+.reading-page .entry-list a{padding-right:76px}
+.reading-page .entry-list a:hover,.reading-page .entry-list a:focus-visible,.reading-page .project-card:hover,.reading-page .project-card:focus-visible{background:linear-gradient(var(--line),var(--line)) 16px 0/calc(100% - 32px) 1px no-repeat,color-mix(in srgb,var(--accent) 8%,transparent)}
+.project-tag{display:inline-block;margin-right:10px;padding:1px 6px;border:1px solid currentColor;color:var(--accent);font:11px/1.5 Departure,monospace}
+
+/* One header and footer across the site: reading pages use the homepage shell. */
+body:not([data-home-study]){--study-width:1200px}
+body:not([data-home-study]) .site-header{max-width:var(--study-width);height:88px;padding:0 30px}
+body:not([data-home-study]) .site-header nav{gap:26px}
+body:not([data-home-study]) .site-footer{max-width:none;padding:44px max(30px,calc((100% - var(--study-width))/2 + 30px)) 24px;min-height:360px}
+body:not([data-home-study]) .footer-content{min-height:135px;padding:0;align-items:start}
+body:not([data-home-study]) .footer-content>div:last-child{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:end;gap:13px 22px;max-width:440px}
+body:not([data-home-study]) .footer-content>div:last-child a{margin:0;font-size:11px}
+body:not([data-home-study]) .footer-content>div:first-child>a{font-size:12px}
+body:not([data-home-study]) .footer-content p{font-size:11px;margin:10px 0 15px}
+body:not([data-home-study]) .footer-bottom{margin:0;padding-top:20px;font-size:9px}
+body:not([data-home-study]) .site-footer .footer-art{height:100%}
+@media(max-width:700px){body:not([data-home-study]) .site-header{padding:0 20px;height:80px}body:not([data-home-study]) .site-header nav{gap:14px;font-size:10px}body:not([data-home-study]) .site-footer{padding:35px 24px 25px}body:not([data-home-study]) .footer-content{min-height:195px;flex-direction:column;gap:25px;margin:0 0 25px}body:not([data-home-study]) .footer-content>div:last-child{justify-content:start;max-width:none;gap:15px 25px}body:not([data-home-study]) .footer-bottom{gap:20px}}
+@media(max-width:370px){body:not([data-home-study]) .site-header nav{gap:10px}}
+@media(max-width:700px){body:not([data-home-study]) .site-header nav{font-size:11px}}
+@media(max-width:420px){body:not([data-home-study]) .site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;height:auto;min-height:0;padding-top:12px;padding-bottom:4px}body:not([data-home-study]) .site-header nav{order:1;width:100%;justify-content:space-between}}
+body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-size:11px}
+.report-meta dt{font-size:11px}

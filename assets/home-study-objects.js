@@ -99,12 +99,12 @@ studyForms.push({ name: 'brain', points: [], sway: true });
   };
   // x: front (-) to back (+); y: up (-) to down (+); z: left to right.
   for (const side of [-1, 1]) {
-    const c = [0, -.06, side*.3];
+    const c = [0, -.06, side*.17];
     surface((u, v) => {
       const d = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
       const fold = 1 + .07*Math.sin(11*u + 3*Math.sin(6*v + side)) * Math.sin(9*v + 2*Math.cos(4*u));
       const flat = d[1] > .35 ? .75 : 1; // flatter underside
-      return [c[0] + .8*d[0]*fold, c[1] + .52*d[1]*fold*flat, c[2] + .3*d[2]*fold];
+      return [c[0] + .8*d[0]*fold, c[1] + .52*d[1]*fold*flat, c[2] + .33*d[2]*fold];
     }, c);
   }
   const cb = [.5, .36, 0];
