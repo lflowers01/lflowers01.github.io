@@ -82,21 +82,36 @@ studyForms.push({ name: 'browser window', points: [], sway: true });
   for (let i = 0; i < arrow.length-1; i++) line(...arrow[i], ...arrow[i+1], .02, .24, 30);
 }
 
-// AI page only (index 5, locked): a classic neural-network diagram, columns of shaded nodes joined by dotted links, rocking gently.
-studyForms.push({ name: 'neural network', points: [], sway: true });
+// AI page only (index 5, locked): a brain seen from the side, rocking gently. Two folded hemispheres, cerebellum and brain stem.
+studyForms.push({ name: 'brain', points: [], sway: true });
 {
   const pts = studyForms[5].points;
-  const layers = [[-.8, 3], [-.27, 4], [.27, 4], [.8, 2]].map(([x, count]) =>
-    Array.from({ length: count }, (_, i) => [x, (i - (count - 1) / 2) * .36, 0]));
-  for (let k = 0; k < layers.length - 1; k++) for (const a of layers[k]) for (const b of layers[k+1]) if (Math.abs(a[1]-b[1]) < .5) {
-    const steps = Math.round(Math.hypot(b[0]-a[0], b[1]-a[1]) * 26);
-    for (let i = 1; i < steps; i++) {
-      const t = i / steps;
-      pts.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, -.01, 0, 0, 1, true]);
+  // Sample a surface P(u,v) and shade it with its true normal, so the folds catch light.
+  const surface = (P, center, du = .05, dv = .05) => {
+    for (let u = 0; u < Math.PI*2; u += du) for (let v = dv/2; v < Math.PI; v += dv) {
+      const p = P(u, v), pu = P(u + 1e-3, v), pv = P(u, v + 1e-3);
+      const a = pu.map((x, j) => x - p[j]), b = pv.map((x, j) => x - p[j]);
+      let n = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+      const len = Math.hypot(...n) || 1; n = n.map(x => x/len);
+      if (n.reduce((sum, x, j) => sum + x*(p[j]-center[j]), 0) < 0) n = n.map(x => -x);
+      pts.push([...p, ...n, false]);
     }
+  };
+  // x: front (-) to back (+); y: up (-) to down (+); z: left to right.
+  for (const side of [-1, 1]) {
+    const c = [0, -.06, side*.3];
+    surface((u, v) => {
+      const d = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
+      const fold = 1 + .07*Math.sin(11*u + 3*Math.sin(6*v + side)) * Math.sin(9*v + 2*Math.cos(4*u));
+      const flat = d[1] > .35 ? .75 : 1; // flatter underside
+      return [c[0] + .8*d[0]*fold, c[1] + .52*d[1]*fold*flat, c[2] + .3*d[2]*fold];
+    }, c);
   }
-  for (const node of layers.flat()) for (let u = 0; u < Math.PI*2; u += .22) for (let v = .12; v < Math.PI; v += .2) {
-    const n = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
-    pts.push([...node.map((c, j) => c + n[j]*.095), ...n, false]);
-  }
+  const cb = [.5, .36, 0];
+  surface((u, v) => {
+    const d = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
+    const ridge = 1 + .05*Math.sin(28*v);
+    return [cb[0] + .25*d[0]*ridge, cb[1] + .15*d[1]*ridge, cb[2] + .46*d[2]];
+  }, cb, .07, .05);
+  studyTube(pts, t => [.28 - .1*t, .3 + .52*t, 0], .085, false, 60);
 }
