@@ -368,3 +368,10 @@ body[data-home-study]{--study-width:1200px}
   [data-home-study] .inquiry input:not([type=radio]),[data-home-study] .inquiry textarea{font-size:16px}
   [data-home-study] .inquiry-send .contact-button{width:100%;justify-content:center}
 }
+
+/* Impeccable detector pass: the questions are read, not glanced at, so they get reading sizes. */
+[data-home-study] .inquiry label,[data-home-study] .inquiry legend{font-size:13px}
+[data-home-study] .inquiry label em{font-size:12px;white-space:nowrap;display:inline-block}
+[data-home-study] .websites-page .site-meta{font-size:12px}
+[data-home-study] .websites-page .contact-button{font-size:13px}
+[data-home-study] .websites-page p,[data-home-study] .web-steps li{text-wrap:pretty}
