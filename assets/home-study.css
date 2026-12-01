@@ -430,3 +430,13 @@ body[data-home-study]{--study-width:1200px}
 @keyframes pixel-drift{to{background-position:0 10px}}
 @media(max-width:1000px){[data-home-study] .about-collage::before{display:none}}
 @media(prefers-reduced-motion:reduce){[data-home-study] .study-about:hover .about-collage::before{animation:none}}
+/* Divider spacing: the text column hugs the text, so the line sits midway between the words and the photo. */
+@media(min-width:1001px){
+  [data-home-study] .study-about:has(.about-collage){grid-template-columns:fit-content(560px) minmax(0,1fr);gap:96px}
+  [data-home-study] .about-collage::before{left:-54px;top:24%;bottom:30%}
+  [data-home-study] .about-collage .photo-study{left:0}
+  [data-home-study] .about-collage .credentials{left:0}
+}
+[data-home-study] .study-about:hover .about-collage::before{animation-duration:4.8s}
+@media(min-width:1001px){[data-home-study] .about-collage .photo-drawer figure:nth-child(3){left:40%}}
+@media(min-width:701px){[data-home-study] .about-collage .photo-drawer figure:nth-child(3){left:auto;right:0}}
