@@ -31,6 +31,16 @@ def fill(template, values):
     return template
 
 
+def public_path(path):
+    """Vercel serves with cleanUrls: /about, not /about.html."""
+    path = path.replace("index.html", "")
+    return path[:-5] if path.endswith(".html") else path
+
+
+def clean_links(html):
+    return re.sub(r'(href="/[^"#?]*?)\.html(?=[#?"])', r'\1', html)
+
+
 def data_json(data):
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
@@ -90,7 +100,7 @@ def build():
 
     def page(path, title, description, body, home=False):
         nav = next((f'href="/{p}"' for p in ('about.html', 'projects/', 'websites.html', 'notes/') if path.startswith(p)), None)
-        canonical = base + ("/" if path == "index.html" else "/" + path.replace("index.html", ""))
+        canonical = base + "/" + public_path(path)
         profile = ''
         if path in ('index.html', 'about.html'):
             person_id = base + '/#lucas-flowers'
@@ -209,7 +219,7 @@ def build():
     for path, html in pages.items():
         dest = OUT / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(html, encoding="utf-8")
+        dest.write_text(clean_links(html), encoding="utf-8")
     for asset in (ROOT / "assets").rglob("*"):
         if asset.is_file() and (asset.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".woff2", ".ttf", ".css", ".js", ".txt"} or asset.parent.name == "archive"):
             dest = OUT / asset.relative_to(ROOT)
@@ -225,13 +235,13 @@ def build():
         ET.SubElement(channel, tag).text = value
     for note in site["notes"]:
         item = ET.SubElement(channel, "item")
-        for tag, value in {"title":note["title"], "link":base+f"/notes/{note['id']}.html", "guid":base+f"/notes/{note['id']}.html", "description":markdown(note["body"]), "pubDate":format_datetime(datetime.fromisoformat(note["date"]).replace(tzinfo=timezone.utc))}.items():
+        for tag, value in {"title":note["title"], "link":base+f"/notes/{note['id']}", "guid":base+f"/notes/{note['id']}", "description":markdown(note["body"]), "pubDate":format_datetime(datetime.fromisoformat(note["date"]).replace(tzinfo=timezone.utc))}.items():
             ET.SubElement(item, tag).text = value
     ET.ElementTree(feed).write(OUT / "feed.xml", encoding="utf-8", xml_declaration=True)
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in pages:
         if path not in {"404.html", "desk-demo.html", "classic.html", "home-study.html"}:
-            ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base + ("/" if path == "index.html" else "/" + path.replace("index.html", ""))
+            ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base + "/" + public_path(path)
     ET.ElementTree(sitemap).write(OUT / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print(f"Built {len(pages)} pages, {len(site['notes'])} notes, RSS, sitemap and assets in {OUT}")

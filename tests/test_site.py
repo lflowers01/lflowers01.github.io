@@ -42,6 +42,15 @@ class SiteTests(unittest.TestCase):
     def setUpClass(cls):
         build()
 
+    def test_clean_urls_without_html(self):
+        import re as _re
+        self.assertTrue(json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8')).get('cleanUrls'))
+        for path in (ROOT / 'dist').rglob('*.html'):
+            html = path.read_text(encoding='utf-8')
+            self.assertFalse(_re.findall(r'href="/[^"]*\.html', html), str(path))
+            self.assertNotRegex(html, r'rel="canonical" href="[^"]*\.html"', str(path))
+        self.assertNotIn('.html</loc>', (ROOT / 'dist/sitemap.xml').read_text(encoding='utf-8'))
+
     def test_every_local_destination_and_fragment(self):
         pages = {}
         for path in (ROOT / "dist").rglob("*.html"):
@@ -61,6 +70,8 @@ class SiteTests(unittest.TestCase):
                     dest = source
                 if dest.is_dir():
                     dest /= "index.html"
+                elif not dest.suffix:
+                    dest = dest.with_suffix(".html")
                 self.assertTrue(dest.is_file(), f"{source.name}: {link}")
                 if parts.fragment and dest.suffix == ".html":
                     self.assertIn(unquote(parts.fragment), pages[dest].ids, f"{source.name}: {link}")
@@ -132,7 +143,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('/assets/inquiry.js', html)
         home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
         self.assertNotIn('$400', home)
-        self.assertIn('class="contact-button" href="/websites.html"', home)
+        self.assertIn('class="contact-button" href="/websites"', home)
         self.assertNotIn('Website%20help', home)
 
     def test_minimal_404_has_only_return_home(self):
@@ -167,14 +178,14 @@ class SiteTests(unittest.TestCase):
         self.assertIn("John Martinson Honors College", home)
         self.assertNotIn("Pin a demo note", home)
         self.assertNotIn("project-template.html", home)
-        self.assertIn('href="/projects/archive.html"', home)
+        self.assertIn('href="/projects/archive"', home)
         self.assertNotIn("<iframe", home)  # Remote audio connects only after explicit play.
         feed = ET.parse(ROOT / "dist/feed.xml")
         self.assertEqual(len(feed.findall("./channel/item")), len(load_posts(ROOT / "content/notes", "notes")))
         for note in load_posts(ROOT / "content/notes", "notes"):
-            self.assertIn(f'/notes/{note["id"]}.html', home)
+            self.assertIn(f'/notes/{note["id"]}"', home)
             self.assertTrue((ROOT / 'dist/notes' / (note['id'] + '.html')).is_file())
-        self.assertNotIn("/notes/a-place-to-leave-things.html", home)
+        self.assertNotIn("/notes/a-place-to-leave-things", home)
         ET.parse(ROOT / "dist/sitemap.xml")
         self.assertEqual(markdown('<script>alert(1)</script>'), '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>')
 

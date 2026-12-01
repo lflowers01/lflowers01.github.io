@@ -85,6 +85,10 @@ def handler(counter, origin=None):
             elif urlsplit(self.path).path.startswith("/api/"):
                 self.json(404, {"error": "Not found"})
             else:
+                # Match Vercel cleanUrls: /about serves about.html.
+                parts = urlsplit(self.path)
+                if parts.path != "/" and "." not in parts.path.rsplit("/", 1)[-1] and (ROOT / "dist" / (parts.path.lstrip("/") + ".html")).is_file():
+                    self.path = parts.path + ".html" + ("?" + parts.query if parts.query else "")
                 super().do_GET()
 
         def do_POST(self):

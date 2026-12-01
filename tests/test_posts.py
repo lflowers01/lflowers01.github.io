@@ -56,8 +56,8 @@ class PostTests(unittest.TestCase):
             with patch.object(builder, 'ROOT', root), patch.object(builder, 'OUT', root/'dist'):
                 builder.build()
                 home = (root/'dist/index.html').read_text(encoding='utf-8')
-                self.assertIn('/notes/drop-test.html', home)
-                self.assertIn('/projects/drop-project.html', home)
+                self.assertIn('/notes/drop-test"', home)
+                self.assertIn('/projects/drop-project"', home)
                 self.assertIn('Drop test', (root/'dist/feed.xml').read_text(encoding='utf-8'))
                 self.assertFalse((root/'dist/notes/secret-draft.html').exists())
                 self.assertNotIn('secret-draft', (root/'dist/sitemap.xml').read_text(encoding='utf-8'))
