@@ -488,4 +488,6 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .web-cross{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
 [data-home-study] .web-cross .web-note{margin:0}
 [data-home-study] .web-cross .contact-button{grid-column:auto;grid-row:auto;margin:0}
-[data-home-study] .ai-extra{margin-top:12px}[data-home-study] .ai-extra strong{color:var(--ink);font-weight:400}
+[data-home-study] .ai-extra{margin-top:28px}[data-home-study] .ai-extra strong{color:var(--ink);font-weight:400}
+[data-home-study] .ai-lead{margin:-12px 0 28px}
+@media(min-width:1001px){[data-home-study] .ai-page .ai-how ol{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}}

@@ -165,6 +165,7 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn(phrase, html)
         self.assertIn("Private information stays private.", html)
         self.assertIn('Request a quote', html)
+        self.assertIn('Check before you trust.', html)
         self.assertIn('name="service" value="ai"', html)
         self.assertNotIn('$', html.split('<main', 1)[1].split('</main>')[0])  # no prices yet
         home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
