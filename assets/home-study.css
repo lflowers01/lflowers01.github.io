@@ -349,3 +349,22 @@ body[data-home-study]{--study-width:1200px}
   [data-home-study] .inquiry fieldset label{width:100%}
 }
 @media(prefers-reduced-motion:reduce){[data-home-study] .inquiry input,[data-home-study] .inquiry textarea,[data-home-study] .inquiry fieldset label{transition:none}}
+
+/* Websites page, phone pass. */
+[data-home-study] .web-steps{padding-bottom:64px}
+[data-home-study] .web-steps li strong{display:inline;margin:0}
+[data-home-study] .web-steps li strong:after{content:" "}
+@media(max-width:700px){
+  [data-home-study] .websites-page .hero{padding-bottom:40vw}
+  [data-home-study] .web-steps{padding-bottom:48px}
+  /* Keep each site's name and screenshot together: name, screenshot, then the text and link. */
+  [data-home-study] .web-row{gap:0}
+  [data-home-study] .web-row>div{display:contents}
+  [data-home-study] .web-row h2{order:0;margin-bottom:18px}
+  [data-home-study] .web-row img{order:1;margin-bottom:20px}
+  [data-home-study] .web-row p{order:2}
+  [data-home-study] .web-row .site-meta{order:3}
+  /* 16px stops iOS Safari zooming the page on focus. */
+  [data-home-study] .inquiry input:not([type=radio]),[data-home-study] .inquiry textarea{font-size:16px}
+  [data-home-study] .inquiry-send .contact-button{width:100%;justify-content:center}
+}
