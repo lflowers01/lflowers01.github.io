@@ -467,7 +467,7 @@ body[data-home-study]{--study-width:1200px}
 @media(min-width:1001px){[data-home-study] .ai-page .web-steps ol{grid-template-columns:repeat(4,minmax(0,1fr))}[data-home-study] .ai-page .ai-offer ol{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}}
 [data-home-study] .ai-page .hero h1{max-width:14ch}
 [data-home-study] .ai-safe{margin:0 0 64px;padding:24px 28px;border:1px dashed var(--line);border-radius:3px;max-width:70ch}
-[data-home-study] .ai-safe h2{font:15px/1.5 Departure,monospace;margin:0 0 8px;color:var(--copper)}
+[data-home-study] .ai-safe h3{font:15px/1.5 Departure,monospace;margin:0 0 8px;color:var(--copper);letter-spacing:0}
 [data-home-study] .ai-safe p{font:13px/1.8 Verdana,sans-serif;color:var(--soft);margin:0}
 [data-home-study] .site-contact-links{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:24px}
 @media(max-width:1000px){[data-home-study] .site-contact-links{grid-column:1;grid-row:auto;margin-top:12px}}
@@ -503,10 +503,10 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .ai-typing-eye{position:relative}
 [data-home-study] .ai-typing-eye::after{content:"_";position:absolute;inset:0;visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
-  [data-home-study] .ai-typing>div:is(:hover,:focus-visible) .ai-typing-hands{animation:ai-typing-tap 1.1s steps(1) infinite}
-  [data-home-study] .ai-typing>div+div:is(:hover,:focus-visible) .ai-typing-hands{animation-duration:.65s}
-  [data-home-study] .ai-typing>div:is(:hover,:focus-visible) .ai-typing-eye>span{animation:ai-typing-blink 3.2s steps(1) infinite}
-  [data-home-study] .ai-typing>div:is(:hover,:focus-visible) .ai-typing-eye::after{animation:ai-typing-lid 3.2s steps(1) infinite}
+  [data-home-study] .ai-typing>div:is(:hover,:focus) .ai-typing-hands{animation:ai-typing-tap 1.1s steps(1) infinite}
+  [data-home-study] .ai-typing>div+div:is(:hover,:focus) .ai-typing-hands{animation-duration:.65s}
+  [data-home-study] .ai-typing>div:is(:hover,:focus) .ai-typing-eye>span{animation:ai-typing-blink 3.2s steps(1) infinite}
+  [data-home-study] .ai-typing>div:is(:hover,:focus) .ai-typing-eye::after{animation:ai-typing-lid 3.2s steps(1) infinite}
 }
 @keyframes ai-typing-tap{
   25%{transform:translateY(-1px)}
@@ -613,3 +613,16 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .ai-chart,[data-home-study] .ai-safe{transition:border-color .25s}
 [data-home-study] .ai-chart:hover,[data-home-study] .ai-safe:hover{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
 @media(prefers-reduced-motion:reduce){[data-home-study] .ai-chart,[data-home-study] .ai-safe,[data-home-study] .websites-page .ai-hover li:before{transition:none}}
+
+/* Final review fixes. Chart: hover wins over a lingering tap/click focus, only one detail shows, and dimmed rows stay readable. */
+[data-home-study] .ai-bars:has(li[tabindex]:hover,li[tabindex]:focus) li[tabindex]:not(:hover):not(:focus){opacity:1}
+[data-home-study] .ai-bars:has(li[tabindex]:hover) li[tabindex]:not(:hover),[data-home-study] .ai-bars:not(:has(li[tabindex]:hover)):has(li[tabindex]:focus) li[tabindex]:not(:focus){background:transparent}
+[data-home-study] .ai-bars:has(li[tabindex]:hover) li[tabindex]:not(:hover) .detail,[data-home-study] .ai-bars:not(:has(li[tabindex]:hover)):has(li[tabindex]:focus) li[tabindex]:not(:focus) .detail{opacity:0}
+[data-home-study] .ai-bars:has(li[tabindex]:hover) li[tabindex]:not(:hover) .bar,[data-home-study] .ai-bars:not(:has(li[tabindex]:hover)):has(li[tabindex]:focus) li[tabindex]:not(:focus) .bar,[data-home-study] .ai-bars:has(li[tabindex]:hover) li[tabindex]:not(:hover) b,[data-home-study] .ai-bars:not(:has(li[tabindex]:hover)):has(li[tabindex]:focus) li[tabindex]:not(:focus) b{opacity:.4;filter:none}
+[data-home-study] .ai-bars:has(li[tabindex]:hover) li[tabindex]:not(:hover) .lbl,[data-home-study] .ai-bars:not(:has(li[tabindex]:hover)):has(li[tabindex]:focus) li[tabindex]:not(:focus) .lbl{color:var(--soft);opacity:.75}
+[data-home-study] .ai-bars .bar,[data-home-study] .ai-bars b,[data-home-study] .ai-bars .lbl{transition:opacity .2s,color .2s,filter .2s}
+@media(max-width:420px){[data-home-study] .ai-bars{padding-bottom:88px}}
+/* Typists: the rule above them spans the text column. */
+[data-home-study] .ai-typing{max-width:none;margin-inline:0}
+/* Headings break evenly instead of leaving one word alone. */
+[data-home-study] .ai-page .hero h1,[data-home-study] .ai-page h2{text-wrap:balance}
