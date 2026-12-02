@@ -16,15 +16,30 @@
         <p class="web-note">Those results came from specific tasks. I want to find out where your team can save time too, including the time it takes to check and fix the output.</p>
         <!-- ASCII art reference: https://asciiart.website/art/3339 -->
         <figure class="ai-typing">
-          <pre role="img" aria-label="ASCII illustration of a person at a vintage computer. The AI draft is ready for review."><span class="ai-typing-hair">     #####</span>
-<span class="ai-typing-hair">    ####</span> _\_  ________
-<span class="ai-typing-hair">    ##</span>=-[.].]| \      \
+          <div tabindex="0" aria-describedby="ai-typing-manual">
+            <pre role="img" aria-label="Frustrated person typing at a vintage computer without AI">     #####
+    #### _\_  ________
+    ##=-[-].]| \      \
     #(    _\ |  |------|
-     #   __| |  ||||||||   <span class="ai-typing-signal">&gt; AI draft ready</span>
-      \  _/  |  ||||||||   <span class="ai-typing-signal">  Review next_</span>
+     #   __| |  | WAIT |
+      \  _/  |  |  ... |
    .--'--'-. |  | ____ |
   / __      .|__|[o__o]|
 _(____nm_______ /____\____</pre>
+            <span id="ai-typing-manual" role="tooltip">Not using AI</span>
+          </div>
+          <div tabindex="0" aria-describedby="ai-typing-assisted">
+            <pre role="img" aria-label="Happy person at a vintage computer with an AI draft ready to review">     #####
+    #### _\_  ________
+    ##=-[^].]| \      \
+    #(    _\ |  |------|
+     #  \_/| |  | AI   |
+      \  _/  |  |READY |
+   .--'--'-. |  | ____ |
+  / __      .|__|[o__o]|
+_(____nm_______ /____\____</pre>
+            <span id="ai-typing-assisted" role="tooltip">Using AI</span>
+          </div>
         </figure>
       </div>
       <figure class="ai-chart">
