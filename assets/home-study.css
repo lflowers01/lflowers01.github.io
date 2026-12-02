@@ -498,15 +498,20 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .ai-typing>div+div pre{color:var(--accent)}
 [data-home-study] .ai-typing [role=tooltip]{position:absolute;top:-6px;left:50%;z-index:1;transform:translate(-50%,-100%);visibility:hidden;pointer-events:none;white-space:nowrap;padding:5px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);font:12px/1.4 Departure,monospace}
 [data-home-study] .ai-typing>div:is(:hover,:focus,:active) [role=tooltip]{visibility:visible}
-[data-home-study] .ai-typing-hands{display:inline-block}
+[data-home-study] .ai-typing-hands,[data-home-study] .ai-typing-eye{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
   [data-home-study] .ai-typing>div:is(:hover,:focus-visible) .ai-typing-hands{animation:ai-typing-tap 1.1s steps(1) infinite}
   [data-home-study] .ai-typing>div+div:is(:hover,:focus-visible) .ai-typing-hands{animation-duration:.65s}
+  [data-home-study] .ai-typing>div:is(:hover,:focus-visible) .ai-typing-eye{animation:ai-typing-blink 3.2s steps(1) infinite}
 }
 @keyframes ai-typing-tap{
   25%{transform:translateY(-1px)}
   50%{transform:none}
   75%{transform:translate(1px,-1px)}
+}
+@keyframes ai-typing-blink{
+  26%{transform:scale(.2,.1)}
+  30%{transform:none}
 }
 @media(max-width:700px){[data-home-study] .ai-why .ai-big{font-size:16px}}
 [data-home-study] .ai-why .ai-big{max-width:60ch;text-wrap:balance}
@@ -564,8 +569,10 @@ body[data-home-study]{--study-width:1200px}
 /* Boxes on the right start level with their section heading. */
 @media(min-width:1001px){
   [data-home-study] .ai-why h2,[data-home-study] .ai-how h2{grid-column:1;grid-row:1}
-  [data-home-study] .ai-why-text{grid-column:1;grid-row:2}
-  [data-home-study] .ai-why .ai-chart{grid-column:2;grid-row:1/span 2}
+  [data-home-study] .ai-why{padding-bottom:0}
+  [data-home-study] .ai-why-text{grid-column:1;grid-row:2;align-self:stretch;display:flex;flex-direction:column}
+  [data-home-study] .ai-why .ai-chart{grid-column:2;grid-row:1/span 2;margin-bottom:48px}
+  [data-home-study] .ai-typing{flex:1;width:100%;align-items:center;padding-block:24px}
   [data-home-study] .ai-how .ai-lead{grid-column:1;grid-row:2}
   [data-home-study] .ai-how .ai-safe{grid-column:2;grid-row:1/span 2;align-self:start}
   [data-home-study] .ai-how ol{grid-row:3}
