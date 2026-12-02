@@ -1,6 +1,7 @@
 'use strict';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const compactArt = matchMedia('(max-width: 700px)');
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const glyphs = ' .:-=+*#%@';
 let renderMode = 'hybrid', clickEffect = 'wave', frame = 0, lastFrame = 0;
@@ -11,14 +12,29 @@ function wake() { if (!frame && !document.hidden) frame = requestAnimationFrame(
 function tick(now) {
   frame = 0;
   if (document.hidden) return;
-  if (now - lastFrame < (reducedMotion.matches ? 80 : 42)) { wake(); return; }
+  if (now - lastFrame < (reducedMotion.matches ? 80 : compactArt.matches ? 66 : 42)) { wake(); return; }
+  const previousFrame = lastFrame;
   lastFrame = now;
   const audioElapsed = Math.min(100, now - (audioFrameTime || now)); audioFrameTime = now;
+  const wasPlaying = audioLevel > .002;
   audioLevel += (audioTarget - audioLevel) * (1 - Math.exp(-audioElapsed / (audioTarget > audioLevel ? 160 : 450)));
-  for (const field of fields) if (field.visible) field.draw(now);
-  if (fields.some(field => field.visible && (field.spins || field.error || field.ambient || field.header || (field.music && audioLevel > .002) || field.activeUntil > now))) wake();
+  let needsFrame = false;
+  for (const field of fields) {
+    if (!field.visible) continue;
+    const animating = !reducedMotion.matches && (field.spins || field.error || field.ambient || field.header);
+    if (animating || field.activeUntil > previousFrame || (field.music && wasPlaying)) field.draw(now);
+    needsFrame ||= animating || field.activeUntil > now || (field.music && (audioTarget > .002 || audioLevel > .002));
+  }
+  if (needsFrame) wake();
 }
-function refreshFields() { for (const field of fields) { field.updateTextRegions(); field.activeUntil = performance.now() + 100; } wake(); }
+function refreshFields() {
+  const until = performance.now() + 100;
+  for (const field of fields) {
+    field.updateTextRegions();
+    field.activeUntil = Math.max(field.activeUntil, until);
+  }
+  wake();
+}
 function cross(ctx, x, y, size) {
   const half = size / 2;
   ctx.beginPath(); ctx.moveTo(x - half, y - half); ctx.lineTo(x + half, y + half);
@@ -38,7 +54,7 @@ class ArtField {
     this.error = canvas.id === 'error-art';
     this.walleLines = this.footer ? document.querySelector('.walle-art').textContent.split('\n') : [];
     if (this.footer) new MutationObserver(() => {
-      this.updateTextRegions(); this.activeUntil = performance.now()+100; wake();
+      this.updateTextRegions(); this.activeUntil = Math.max(this.activeUntil, performance.now() + 100); wake();
     }).observe(canvas.parentElement, {childList:true,characterData:true,subtree:true});
     this.header = canvas.id === 'navigation-art'; this.ambient = canvas.id === 'ambient-art';
     this.music = canvas.id === 'music-art';
@@ -63,7 +79,7 @@ class ArtField {
     }).observe(canvas);
     new IntersectionObserver(entries => {
       this.visible = entries[0].isIntersecting;
-      if (this.visible) { this.activeUntil = performance.now() + 100; wake(); }
+      if (this.visible) { this.activeUntil = Math.max(this.activeUntil, performance.now() + 100); wake(); }
     }).observe(canvas);
     if (this.header || this.ambient) return;
     canvas.addEventListener('pointerdown', event => {
@@ -88,7 +104,7 @@ class ArtField {
           this.objectRotation.yaw = this.objectDrag.origin.yaw + dx * .009;
           this.objectRotation.pitch = this.objectDrag.origin.pitch + dy * .009;
         }
-        wake(); return;
+        this.activeUntil = Math.max(this.activeUntil, performance.now() + 100); wake(); return;
       }
       canvas.dataset.overObject = String(this.hitsObject(this.pointer));
       if (this.down) this.paint(this.pointer);
@@ -107,7 +123,9 @@ class ArtField {
     };
     canvas.addEventListener('pointerup', finish); canvas.addEventListener('pointercancel', finish);
     canvas.addEventListener('lostpointercapture', finish);
-    canvas.addEventListener('focus', wake); canvas.addEventListener('blur', wake);
+    for (const event of ['focus', 'blur']) canvas.addEventListener(event, () => {
+      this.activeUntil = Math.max(this.activeUntil, performance.now() + 100); wake();
+    });
     canvas.addEventListener('pointerleave', () => { this.pointer = null; this.activeUntil = Math.max(this.activeUntil, performance.now() + 100); wake(); });
     canvas.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
@@ -118,6 +136,7 @@ class ArtField {
         event.preventDefault();
         this.objectRotation.yaw += event.key === 'ArrowLeft' ? -.12 : event.key === 'ArrowRight' ? .12 : 0;
         this.objectRotation.pitch += event.key === 'ArrowUp' ? -.12 : event.key === 'ArrowDown' ? .12 : 0;
+        this.activeUntil = Math.max(this.activeUntil, performance.now() + 100);
         wake();
       }
     });
@@ -132,15 +151,22 @@ class ArtField {
     if (this.canvas.hasAttribute('data-object-lock')) return this.pulse(this.width * .65, this.height * .48);
     if (this.objectTransition) return;
     const next = (this.objectType + 1 + Math.floor(Math.random() * (studyForms.length-1))) % studyForms.length;
-    if (reducedMotion.matches) { this.objectType = next; this.describeObject(); }
+    if (reducedMotion.matches) {
+      this.objectType = next; this.describeObject();
+      this.activeUntil = Math.max(this.activeUntil, performance.now() + 100);
+    }
     else this.objectTransition = { start: performance.now(), next, swapped: false };
     wake();
   }
   updateTextRegions() {
     if (!this.spins && !this.footer && !this.error) return;
     const canvasRect = this.canvas.getBoundingClientRect();
-    if (this.spins) this.copyBottom = document.querySelector('.hero-copy').getBoundingClientRect().bottom - canvasRect.top;
-    const selector = this.error ? '.not-found a' : this.footer ? '.footer-content a,.footer-content p,.footer-bottom a,.visit-counter,#site-badge' : '.hero-copy h1,.hero-copy .location,.hero-copy .bio,.hero-copy .text-link,.profile-links a,.hero-webring a,.site-header nav a,.hero .art-hint';
+    this.textMask = null;
+    if (this.spins) {
+      this.copyBottom = document.querySelector('.hero-copy').getBoundingClientRect().bottom - canvasRect.top;
+      this.navigationHeight = document.querySelector('.site-header')?.offsetHeight || 0;
+    }
+    const selector = this.error ? '.not-found a' : this.footer ? '.footer-content a,.footer-content p,.footer-bottom a,.visit-counter,#site-badge' : '.hero-copy h1,.hero-copy .location,.hero-copy .study-intro,.hero-copy .bio,.hero-copy .contact-button,.hero-copy .text-link,.profile-links a,.hero-webring a,.site-header nav a,.hero .art-hint';
     this.textRegions = [...document.querySelectorAll(selector)].flatMap(element => {
       const range = document.createRange(); range.selectNodeContents(element);
       return [...range.getClientRects()].filter(rect => rect.width && rect.height).map(rect => ({ left: rect.left - canvasRect.left, right: rect.right - canvasRect.left, top: rect.top - canvasRect.top, bottom: rect.bottom - canvasRect.top }));
@@ -191,23 +217,28 @@ class ArtField {
     }
     const narrow = width <= 700 && !this.pad;
     const cx = this.pad ? width * .54 : narrow ? width * .55 : width / 2 + Math.min(width, 1500) * .25;
-    const navigationHeight = this.spins ? document.querySelector('.site-header').offsetHeight : 0;
+    const navigationHeight = this.navigationHeight || 0;
     const artHeight = height - navigationHeight;
     const desiredSize = this.pad ? Math.min(width * .25, artHeight * .52) : narrow ? Math.max(28, Math.min(width * .38, (height - this.copyBottom - 50) / 2.3)) : Math.min(width * .25, artHeight * .42);
     const size = Math.min(desiredSize, (width - cx - 16) / 1.05, (cx - 16) / 1.05);
     const cy = narrow ? this.copyBottom + 25 + size * 1.15 : navigationHeight + artHeight * .46;
     const elapsed = Math.max(0, Math.min(100, now - (this.lastSpinFrame || now)));
     this.lastSpinFrame = now;
-    if (!this.objectDrag && !this.objectTransition) this.spinPhase += elapsed / (reducedMotion.matches ? 12000 : 3600);
+    if (!reducedMotion.matches && !this.objectDrag && !this.objectTransition) this.spinPhase += elapsed / 3600;
     const sway = this.multiForm && studyForms[this.objectType].sway;
     const angle = (sway ? Math.sin(this.spinPhase) * .55 : this.spinPhase) + this.objectRotation.yaw;
-    const ca = Math.cos(angle), sa = Math.sin(angle), tilt = (sway ? .18 : .8) + this.objectRotation.pitch;
+    const outerAngle = .6 - this.spinPhase * .45 + this.objectRotation.yaw * .18;
+    const tilt = (sway ? .18 : .8) + this.objectRotation.pitch;
+    const outerTilt = .8 + Math.sin(this.spinPhase * .4) * .2 + this.objectRotation.pitch * .15;
+    const ca = Math.cos(angle), sa = Math.sin(angle);
+    const outerCos = Math.cos(outerAngle), outerSin = Math.sin(outerAngle);
+    const tiltCos = Math.cos(tilt), tiltSin = Math.sin(tilt);
+    const outerTiltCos = Math.cos(outerTilt), outerTiltSin = Math.sin(outerTilt);
     const project = (x, y, z, value, outer = false) => {
-      const outerAngle = .6 - this.spinPhase * .45 + this.objectRotation.yaw * .18;
-      const cosine = outer ? Math.cos(outerAngle) : ca, sine = outer ? Math.sin(outerAngle) : sa;
-      const axisTilt = outer ? .8 + Math.sin(this.spinPhase * .4) * .2 + this.objectRotation.pitch * .15 : tilt;
+      const cosine = outer ? outerCos : ca, sine = outer ? outerSin : sa;
+      const axisCos = outer ? outerTiltCos : tiltCos, axisSin = outer ? outerTiltSin : tiltSin;
       const a = x * cosine + z * sine, b = -x * sine + z * cosine;
-      const c = y * Math.cos(axisTilt) - b * Math.sin(axisTilt), d = y * Math.sin(axisTilt) + b * Math.cos(axisTilt);
+      const c = y * axisCos - b * axisSin, d = y * axisSin + b * axisCos;
       const perspective = 1 / (1 - d * .2);
       const px = Math.floor((cx + a * size * perspective) / cell), py = Math.floor((cy + c * size * perspective) / cell);
       if (px < 0 || py < 0 || px >= cols || py >= rows) return;
@@ -235,6 +266,7 @@ class ArtField {
   }
   draw(now) {
     const ctx = this.ctx; if (!ctx) return;
+    const artTime = reducedMotion.matches ? 0 : now;
     const width = this.width, height = this.height, style = getComputedStyle(document.body);
     let scramble = 0;
     if (this.objectTransition) {
@@ -263,7 +295,7 @@ class ArtField {
           const distance = Math.abs(y - baseline);
           let density = Math.max(0, 1 - distance / extent), ripple = 0;
           for (const event of this.events) {
-            const age = (now - event.time) / 1000, radius = age * 250;
+            const age = (now - event.time) / 1000, radius = reducedMotion.matches ? 0 : age * 250;
             const delta = Math.hypot(x - event.x, y - event.y) - radius;
             const envelope = Math.exp(-((delta / 38) ** 2)) * Math.max(0, 1 - age / 2.5);
             ripple += (Math.cos(delta / 10) * .65 + .35) * envelope;
@@ -286,7 +318,7 @@ class ArtField {
     if (this.header || this.ambient) {
       const cell = this.header ? 8 : 16;
       const hoverBrightness = document.body.dataset.theme === 'forest' ? .045 : .22;
-      const time = now / (reducedMotion.matches ? 9000 : 3000);
+      const time = artTime / 3000;
       const elapsed = Math.min(100, now - (this.lastPointerFrame || now));
       this.lastPointerFrame = now;
       this.pointerStrength += (this.pointerTarget - this.pointerStrength) * (1 - Math.exp(-elapsed / 150));
@@ -314,27 +346,35 @@ class ArtField {
     if (object) this.objectGeometry = object;
     const walleColumn = Math.floor((width / cell - Math.max(0, ...this.walleLines.map(line => line.length))) / 2);
     const footerPointer = this.footer ? this.pointer || (this.canvas.matches(':focus-visible') ? { x: width / 2, y: 140 } : null) : null;
-    const navigationHeight = this.spins ? document.querySelector('.site-header').offsetHeight : 0;
+    const navigationHeight = this.navigationHeight || 0;
+    const cols = Math.ceil(width / cell);
+    const mask = (this.spins || this.footer || this.error)
+      ? this.textMask ||= Float32Array.from({length: cols * Math.ceil(height / rowHeight)}, (_, index) => (
+        this.textOpacity((index % cols + .5) * cell, (Math.floor(index / cols) + .5) * rowHeight)
+      )) : null;
     if (this.spins) {
       const elapsed = Math.min(100, now - (this.lastPointerFrame || now)); this.lastPointerFrame = now;
       this.pointerStrength += (this.pointerTarget - this.pointerStrength) * (1 - Math.exp(-elapsed / 150));
     }
     ctx.font = `${this.footer ? Math.round(cell * 1.6) : cell + 1}px Departure, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let whiteInk = false;
     for (let y = 0, row = 0; y < height; y += rowHeight, row++) for (let x = 0, col = 0; x < width; x += cell, col++) {
+      const textFade = mask ? mask[row * cols + col] : 1;
+      if (!textFade && !this.footer) continue;
       let value = object ? object.light[row * object.cols + col] || 0 : 0;
       const objectValue = value;
       const morphZone = scramble > 0 && Math.hypot(x-object.cx,y-object.cy)<object.size*1.08;
       const random = morphZone ? Math.abs(Math.sin(col*12.9898+row*78.233+Math.floor(now/65)*37.719)*43758.5453)%1 : 0;
       const decode = morphZone && random < scramble*.84;
       if (decode) value = Math.max(value,.18+random*.65);
-      if (this.spins || this.error) value = Math.max(value, .11 + .025 * Math.sin(x * .012 + y * .009 + now / 4000));
+      if (this.spins || this.error) value = Math.max(value, .11 + .025 * Math.sin(x * .012 + y * .009 + artTime / 4000));
       let navigationFade = 1;
       if (y < navigationHeight) {
         const t = Math.max(0, Math.min(1, (y / navigationHeight - .08) / .72));
         navigationFade = 1 - t * t * (3 - 2 * t);
         const distance = this.navigationPointer ? Math.hypot(x - this.navigationPointer.x, (y - this.navigationPointer.y) * .5) : 1000;
         const influence = Math.max(0, 1 - distance / 180) * this.pointerStrength;
-        const noise = .5 + .25 * Math.sin(x * .017 + y * .013 + now / 3000);
+        const noise = .5 + .25 * Math.sin(x * .017 + y * .013 + artTime / 3000);
         value = Math.max(value, (.22 + noise * .15 + influence * .42) * navigationFade);
       }
       if (this.footer) value = .12 + .05 * Math.sin(x * .013) + .045 * Math.sin(y * .018 + x * .004);
@@ -346,7 +386,7 @@ class ArtField {
       for (const event of this.events) {
         if (event.type !== 'wave') continue;
         const age = (now - event.time) / 1000, distance = Math.hypot(x - event.x, y - event.y);
-        const radius = age * 250;
+        const radius = reducedMotion.matches ? 0 : age * 250;
         const envelope = Math.exp(-Math.pow((distance - radius) / 38, 2)) * Math.max(0, 1 - age / 2.5);
         const wave = Math.cos((distance - radius) / 10) * envelope;
         value += wave * .85 + envelope * .38;
@@ -354,15 +394,19 @@ class ArtField {
       const threshold = (bayer[(row % 4) * 4 + col % 4] + .5) / 16;
       const lens = this.pointer && Math.hypot(x - this.pointer.x, y - this.pointer.y) < 105;
       const characters = decode || characterPart || renderMode === 'ascii' || (renderMode === 'hybrid' && !lens);
-      ctx.fillStyle = characterPart ? '#ffffff' : ink; ctx.strokeStyle = ctx.fillStyle;
       const quietBackground = (this.spins || this.error) && objectValue < .08 && value < .18;
-      ctx.globalAlpha = this.footer ? (characterPart ? .30 + .65 * reveal : .30) : quietBackground ? .055 : .88;
-      if (this.spins || this.footer || this.error) ctx.globalAlpha *= this.textOpacity(x + cell / 2, y + rowHeight / 2);
-      const breathe = .035 * Math.sin(x * .013 + y * .017 + now / 1800);
+      const breathe = .035 * Math.sin(x * .013 + y * .017 + artTime / 1800);
       value += breathe * Math.min(1, value * 4);
       value *= 1 + audioLevel * (this.spins ? .08 : .05);
-      if (characters && value > .08) ctx.fillText(decode ? '01<>/+=:*#%'[Math.floor(random*10)] : characterPart && value > .4 ? literal : glyphs[Math.min(glyphs.length - 1, Math.floor(Math.min(1, value) * glyphs.length))], x + cell / 2, y + rowHeight / 2);
-      else if (!characters && value > threshold) cross(ctx, x + cell / 2, y + rowHeight / 2, cell - 3);
+      if (value <= (characters ? .08 : threshold)) continue;
+      if (whiteInk !== Boolean(characterPart)) {
+        whiteInk = Boolean(characterPart);
+        ctx.fillStyle = ctx.strokeStyle = whiteInk ? '#ffffff' : ink;
+      }
+      const alpha = this.footer ? (characterPart ? .30 + .65 * reveal : .30) : quietBackground ? .055 : .88;
+      ctx.globalAlpha = alpha * textFade;
+      if (characters) ctx.fillText(decode ? '01<>/+=:*#%'[Math.floor(random*10)] : characterPart && value > .4 ? literal : glyphs[Math.min(glyphs.length - 1, Math.floor(Math.min(1, value) * glyphs.length))], x + cell / 2, y + rowHeight / 2);
+      else cross(ctx, x + cell / 2, y + rowHeight / 2, cell - 3);
     }
     ctx.strokeStyle = copper; ctx.fillStyle = copper;
     for (const [key, mark] of this.marks) {
@@ -383,14 +427,21 @@ class ArtField {
   }
 }
 for (const canvas of document.querySelectorAll('.art-field')) fields.push(new ArtField(canvas));
-document.addEventListener('music-waveform', event => { musicWaveform = event.detail; wake(); });
-document.addEventListener('audio-waveform', event => { audioTarget = Number.isFinite(event.detail) ? Math.max(0, Math.min(1, event.detail)) : 0; wake(); });
+function wakeMusic() {
+  for (const field of fields) {
+    if (field.music) field.activeUntil = Math.max(field.activeUntil, performance.now() + 100);
+  }
+  wake();
+}
+document.addEventListener('music-waveform', event => { musicWaveform = event.detail; wakeMusic(); });
+document.addEventListener('audio-waveform', event => { audioTarget = Number.isFinite(event.detail) ? Math.max(0, Math.min(1, event.detail)) : 0; wakeMusic(); });
 document.addEventListener('pointermove', event => {
   const hero = fields.find(field => field.spins);
   if (hero) {
     const point = hero.point(event), inside = point.x >= 0 && point.y >= 0 && point.x < hero.width && point.y < hero.height;
     hero.pointer = inside ? point : null;
-    const overNavigation = inside && point.y < document.querySelector('.site-header').offsetHeight;
+    if (inside || hero.pointerTarget) hero.activeUntil = Math.max(hero.activeUntil, performance.now() + 150);
+    const overNavigation = inside && point.y < hero.navigationHeight;
     if (overNavigation) hero.navigationPointer = point;
     hero.pointerTarget = overNavigation ? 1 : 0;
   }
@@ -400,7 +451,7 @@ document.addEventListener('pointermove', event => {
     if (inside) field.pointer = point;
     else if (field.footer) field.pointer = null;
     field.pointerTarget = inside ? 1 : 0;
-    field.activeUntil = performance.now() + 100;
+    field.activeUntil = Math.max(field.activeUntil, performance.now() + 100);
   }
   wake();
 }, { passive: true });

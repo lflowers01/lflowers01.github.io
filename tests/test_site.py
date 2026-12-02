@@ -86,7 +86,7 @@ class SiteTests(unittest.TestCase):
                 if href and urlsplit(href.group(1)).hostname == "ring.purduehackers.com" and urlsplit(href.group(1)).path in ("/previous", "/next"):
                     self.assertNotIn('target=', a)
                     self.assertNotIn('noreferrer', a)
-                elif href and urlsplit(href.group(1)).hostname != "lucasflowers.net":
+                elif href and urlsplit(href.group(1)).hostname != "www.lucasflowers.com":
                     self.assertIn('target="_blank"', a, f"{path.name}: {a}")
                     self.assertIn('rel="noopener"', a, f"{path.name}: {a}")
                 if 'href="/Resume.pdf"' in a:
@@ -96,7 +96,7 @@ class SiteTests(unittest.TestCase):
         import re
         import struct
         from urllib.robotparser import RobotFileParser
-        base = 'https://www.lucasflowers.net'
+        base = 'https://www.lucasflowers.com'
         home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
         self.assertIn('Artificial Intelligence · ECE minor', home)
         self.assertIn('John Martinson Honors College', home)
@@ -120,7 +120,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('property="og:description"', html)
             self.assertNotIn('name="robots" content="noindex"', html)
         sitemap = (ROOT / 'dist/sitemap.xml').read_text(encoding='utf-8')
-        self.assertNotIn('<loc>https://lucasflowers.net', sitemap)
+        self.assertNotIn('lucasflowers.net', sitemap)
         for path in ('home-study.html', 'classic.html'):
             self.assertNotIn(path, sitemap)
             self.assertIn('name="robots" content="noindex"', (ROOT / 'dist' / path).read_text(encoding='utf-8'))
@@ -144,8 +144,8 @@ class SiteTests(unittest.TestCase):
 
     def test_websites_page_is_the_client_page(self):
         html = (ROOT / 'dist/websites.html').read_text(encoding='utf-8')
-        self.assertIn('Fast, flexible, professional.', html)
-        self.assertIn('Most sites cost $400 to $750, depending on content and complexity.', html)
+        self.assertIn('Web building<br>services', html)
+        self.assertIn('Most sites cost $400 to $750', html)
         self.assertIn('href="#start"', html)
         for name in ('name', 'email', 'organization', 'existing_site', 'pages', 'inspiration',
                      'photos', 'finish_date', 'maintenance', 'notes', 'website'):
@@ -163,7 +163,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('AI help for your team', html)
         for phrase in ('nonprofit', 'after-school', 'children'):
             self.assertNotIn(phrase, html)
-        self.assertIn("Private information stays private.", html)
+        self.assertIn('We keep private information out of the AI tools.', html)
         self.assertIn('Request a quote', html)
         self.assertIn('Check before you trust.', html)
         self.assertLess(html.index('Why now'), html.index('How I help'))

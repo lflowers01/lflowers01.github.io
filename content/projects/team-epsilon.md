@@ -3,7 +3,7 @@ title: Team Epsilon
 date: '2026-05-01'
 tag: High school
 status: FRC Team 11100
-summary: 'I co-founded a FIRST Robotics team, led it as president, and was its only programmer. I built a vision-based auto-aim that hit about 80% of its shots, and a team where every member learned to build and to lead.'
+summary: 'I co-founded and led a FIRST Robotics team from five Phoenix schools. I wrote the robot code, including a camera-based auto-aim that hit about 80% of its shots in practice.'
 role: Co-founder, president and lead programmer
 image: /assets/archive/team-epsilon.jpg
 image_alt: Team Epsilon members posing with their robot in the shop, on the homepage of the team website
@@ -25,7 +25,7 @@ So when my friend Roger suggested we start our own team at the end of junior yea
 
 ## Engineering the robot
 
-As the only programmer, I owned every line of robot code. The part I'm proudest of is the auto-aim, because it had to work while the robot was moving and being pushed around.
+I wrote all of the robot code. The toughest part was getting the auto-aim to hold its target while the robot drove and other robots pushed it around.
 
 - **Locating the robot.** Cameras running PhotonVision detect AprilTags on the field and estimate the robot's pose.
 - **Aiming.** The turret holds a field-relative angle, so it stays on target while the drivetrain moves and turns underneath it.

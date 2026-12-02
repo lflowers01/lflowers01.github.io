@@ -1,7 +1,7 @@
 ---
 title: Academic Dashboard
 date: '2026-10-09'
-status: Released v1.6.4
+status: Released v1.6.5
 summary: 'A private, local dashboard for Purdue Brightspace: one calendar, one to-do list, and a daily Windows notification.'
 role: Design and development
 repo: https://github.com/lflowers01/academic-dashboard
@@ -35,4 +35,4 @@ Installation is written for an AI coding agent: open the folder in Claude Code o
 
 ## Where it stands
 
-Version 1.6.4 is the latest release. It is Windows 10/11 only, and Grades is still in beta.
+The [v1.6.5 release](https://github.com/lflowers01/academic-dashboard/releases/tag/v1.6.5) adds saved-authenticator sign-in for Brightspace. The app runs on Windows 10 and 11. Grades is still in beta.

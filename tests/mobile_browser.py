@@ -31,6 +31,15 @@ async def main():
                 assert not await page.evaluate('document.documentElement.scrollWidth>innerWidth'),(width,route)
         await page.set_viewport_size({'width':390,'height':844})
         await page.goto('http://127.0.0.1:49280/',wait_until='networkidle')
+        hero = page.locator('#hero-art')
+        assert await hero.evaluate('''async canvas=>{
+          const before=canvas.toDataURL();
+          await new Promise(resolve=>setTimeout(resolve,250));
+          return before===canvas.toDataURL();
+        }'''), 'The idle hero should stop moving when reduced motion is enabled'
+        before_rotation = await hero.evaluate('canvas=>canvas.toDataURL()')
+        await hero.press('ArrowRight')
+        await page.wait_for_function("before=>document.querySelector('#hero-art').toDataURL()!==before", arg=before_rotation)
         assert await page.locator('.profile-links + .hero-webring').is_visible()
         assert await page.locator('.hero-webring .ring-step').evaluate_all('es=>es.every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&!e.hasAttribute("target")})')
         assert await page.locator('.sticky').count()==1
