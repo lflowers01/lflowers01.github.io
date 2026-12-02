@@ -606,3 +606,10 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .websites-page .web-list li:first-child .web-row{border-top:0;padding-top:0}
 @media(max-width:700px){[data-home-study] .websites-page .web-list-title{padding-top:48px}}
 [data-home-study] .hero .location,[data-home-study] .desk-hint{font-size:12px}
+/* AI page interactions: quiet hover feedback, matching across sections. */
+[data-home-study] .ai-why .ai-bars li.hint{font:12px/1.65 Verdana,sans-serif;color:var(--soft)}
+[data-home-study] .websites-page .ai-hover li:before{transition:color .2s}
+[data-home-study] .websites-page .ai-hover li:hover:before{color:var(--ink)}
+[data-home-study] .ai-chart,[data-home-study] .ai-safe{transition:border-color .25s}
+[data-home-study] .ai-chart:hover,[data-home-study] .ai-safe:hover{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+@media(prefers-reduced-motion:reduce){[data-home-study] .ai-chart,[data-home-study] .ai-safe,[data-home-study] .websites-page .ai-hover li:before{transition:none}}
