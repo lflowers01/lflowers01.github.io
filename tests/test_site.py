@@ -145,7 +145,7 @@ class SiteTests(unittest.TestCase):
     def test_websites_page_is_the_client_page(self):
         html = (ROOT / 'dist/websites.html').read_text(encoding='utf-8')
         self.assertIn('Web building<br>services', html)
-        self.assertIn('Most sites cost $400 to $750', html)
+        self.assertNotIn('$400', html)
         self.assertIn('href="#start"', html)
         for name in ('name', 'email', 'organization', 'existing_site', 'pages', 'inspiration',
                      'photos', 'finish_date', 'maintenance', 'notes', 'website'):
