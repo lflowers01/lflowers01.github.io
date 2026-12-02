@@ -163,9 +163,16 @@ class SiteTests(unittest.TestCase):
         self.assertIn('AI help for your team', html)
         for phrase in ('nonprofit', 'after-school', 'children'):
             self.assertNotIn(phrase, html)
-        self.assertIn('We keep private information out of the AI tools.', html)
-        self.assertIn('Request a quote', html)
+        self.assertIn('No private information about your clients, customers or staff goes into AI tools.', html)
+        self.assertIn('Book a free 30-minute call.', html)
+        self.assertIn('40% less time', html)
+        self.assertIn('10.1126/science.adh2586', html)
+        self.assertNotIn('Anthropic', html)
         self.assertIn('Check before you trust.', html)
+        self.assertIn('Count the time saved.', html)
+        for label in ('Task', 'Before', 'What we set up', 'Who checks',
+                      'After (time including fixes)', "What didn't work"):
+            self.assertIn(f'<dt>{label}</dt><dd>—</dd>', html)
         self.assertLess(html.index('Why now'), html.index('How I help'))
         self.assertLess(html.index('How I help'), html.index('How it works'))
         self.assertLess(html.index('How it works'), html.index('id="inquiry-form"'))

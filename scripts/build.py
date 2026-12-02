@@ -215,7 +215,7 @@ def build():
     page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + "".join(map(project_card, site["projects"])) + archive_list))
     site_rows = ''.join(f'<li><a class="web-row" href="{w["url"]}"><div><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p><span class="site-meta">{w["domain"]} ↗</span></div>{shot_img(w)}</a></li>' for w in websites)
     page("websites.html", "Websites — Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
-    page("ai.html", "AI help — Lucas Flowers", "AI help for your team: one working session on a real task, a one-page plan, and no personal data in AI tools.", read("templates/ai.html"))
+    page("ai.html", "AI help — Lucas Flowers", "Bring one task your team repeats. Test it with AI, measure time saved, and get a one-page plan. Start with a free 30-minute call.", read("templates/ai.html"))
     for client_page in ('websites.html', 'ai.html'):
         pages[client_page] = (pages[client_page]
             .replace('</head>', '<link rel="stylesheet" href="/assets/home-study.css"></head>')
