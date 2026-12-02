@@ -76,8 +76,23 @@ async def main():
         old=await canvas.get_attribute('data-object-form');await touch.touchscreen.tap(point['x'],point['y'])
         assert await canvas.get_attribute('data-object-form')!=old
         await touch.goto(BASE+'/');assert await touch.evaluate('fields.find(f=>f.spins).multiForm===false')
+        await touch.close()
+        locked = await browser.new_page(viewport={'width':1440,'height':900}, reduced_motion='reduce')
+        for route in ['/ai', '/websites']:
+            await locked.goto(BASE+route)
+            await locked.wait_for_function("fields.find(f=>f.spins).objectGeometry")
+            point = await locked.evaluate('''()=>{
+              const field=fields.find(f=>f.spins), rect=field.canvas.getBoundingClientRect(), g=field.objectGeometry;
+              return {x:Math.round(rect.left+g.cx+g.size*.15),y:Math.round(rect.top+g.cy-g.size*.1)};
+            }''')
+            await locked.mouse.click(point['x'], point['y'])
+            pulse = await locked.evaluate('''()=>{
+              const field=fields.find(f=>f.spins), rect=field.canvas.getBoundingClientRect(), last=field.events.at(-1);
+              return last && {x:rect.left+last.x,y:rect.top+last.y};
+            }''')
+            assert pulse == point, (route, point, pulse)
         await browser.close()
-        print('All four silhouettes differ; touch selection works; main homepage keeps its original torus.')
+        print('All four silhouettes differ; touch selection works; main homepage keeps its torus; locked artwork ripples at the click.')
 
 
 asyncio.run(main())

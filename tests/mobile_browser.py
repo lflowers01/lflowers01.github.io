@@ -46,14 +46,14 @@ async def main():
         assert await page.locator('.note-open[href] strong').inner_text()
         assert await page.locator('.note-open').evaluate('e=>getComputedStyle(e).filter')=='none'
         assert 'Kalam' in await page.locator('.note-open strong').evaluate('e=>getComputedStyle(e).fontFamily')
-        bitmaps = page.locator('.sticky .handwriting-bitmap')
-        assert await bitmaps.count() == 2
-        assert await bitmaps.evaluate_all('''canvases=>canvases.every(canvas=>{
-          const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-          return canvas.clientWidth===canvas.width*2 && canvas.clientHeight===canvas.height*2
-            && getComputedStyle(canvas).imageRendering==='pixelated'
-            && pixels.some((value,index)=>index%4===3 && value===255);
-        })'''), 'The date and note should both contain visible 2px handwriting'
+        assert await page.locator('.note-open .note-read').inner_text() == 'Read the note'
+        for label in ['.note-handle', '.note-open .note-read']:
+            assert 'Departure' in await page.locator(label).evaluate('e=>getComputedStyle(e).fontFamily')
+        assert await page.locator('.sticky').evaluate('''note=>{
+          const link=note.querySelector('.note-read').getBoundingClientRect();
+          const excerpt=note.querySelector('.note-open span').getBoundingClientRect();
+          return excerpt.bottom <= link.top && link.bottom < note.getBoundingClientRect().bottom;
+        }'''), 'The read link should sit below the excerpt inside the note'
         cdp=await page.context.new_cdp_session(page)
         await page.evaluate("scrollTo({top:document.getElementById('note-board').getBoundingClientRect().top+scrollY+300,behavior:'instant'})")
         await page.wait_for_timeout(100)

@@ -55,7 +55,7 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .desk-heading .note-tools{pointer-events:auto;gap:12px}
 [data-home-study] .desk-heading .text-link{font-size:10px;margin-right:10px}
 [data-home-study] .desk-study .desk-player{width:250px}
-[data-home-study] .desk-study .sticky{width:220px}
+[data-home-study] .desk-study .sticky{width:min(252px,calc(100% - 48px))}
 [data-home-study] .site-footer{max-width:none;padding:44px max(30px,calc((100% - var(--study-width))/2 + 30px)) 24px;min-height:360px}
 [data-home-study] .footer-content{min-height:135px;padding:0;align-items:start}
 [data-home-study] .footer-content>div:last-child{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:end;gap:13px 22px;max-width:440px}
@@ -221,7 +221,7 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .web-row p{font:13px/1.85 Verdana,sans-serif;color:var(--soft);max-width:48ch;margin:0 0 20px}
 [data-home-study] .web-row img{width:100%;height:auto;border:1px solid var(--line);box-shadow:0 15px 30px #0005;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 [data-home-study] .web-row:hover img,[data-home-study] .web-row:focus-visible img{transform:translateY(-4px)}
-[data-home-study] .web-row:hover h2,[data-home-study] .web-row:focus-visible h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--accent)}
+[data-home-study] .web-row:hover h3,[data-home-study] .web-row:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--accent)}
 [data-home-study] .websites-page .site-contact{margin-top:0}
 [data-home-study] .websites-page .site-contact h2{margin:0;grid-column:1;font-size:18px}
 @media(max-width:700px){
@@ -516,12 +516,11 @@ body[data-home-study]{--study-width:1200px}
   [data-home-study] .ai-how h2,[data-home-study] .ai-how ol{grid-column:1/-1}
   [data-home-study] .ai-how .ai-lead{margin-top:0}
 }
-/* How it works: each step lifts slightly on hover. */
-/* The divider line is drawn inset, so it lines up with the text while the hover tint reaches the padding. */
-[data-home-study] .websites-page .ai-hover ol{margin-inline:-16px;column-gap:12px}
-[data-home-study] .websites-page .ai-hover li{padding:16px 16px 18px;border-top:0;border-radius:0 0 3px 3px;background:linear-gradient(var(--line),var(--line)) 16px 0/calc(100% - 32px) 1px no-repeat;transition:background-color .2s}
-[data-home-study] .websites-page .ai-hover li:hover{background-color:color-mix(in srgb,var(--ink) 5%,transparent)}
-@media(prefers-reduced-motion:reduce){[data-home-study] .websites-page .ai-hover li{transition:none}}
+/* Keep each card rule aligned with its text as the hover tint fills the padding. */
+[data-home-study] .websites-page .web-steps ol{margin-inline:-16px;column-gap:12px}
+[data-home-study] .websites-page .web-steps ol>li{padding:16px 16px 18px;border-top:0;border-radius:0 0 3px 3px;background:linear-gradient(var(--line),var(--line)) 16px 0/calc(100% - 32px) 1px no-repeat;transition:background-color .2s}
+[data-home-study] .websites-page .web-steps ol>li:is(:hover,:focus-within){background-color:color-mix(in srgb,var(--ink) 5%,transparent)}
+@media(prefers-reduced-motion:reduce){[data-home-study] .websites-page .web-steps ol>li{transition:none}}
 
 /* Measured gains: HTML bars. Hover or tap one to highlight it and read what was measured. */
 [data-home-study] .ai-bars{list-style:none;margin:0;padding:0 0 64px;position:relative;display:grid;gap:4px}

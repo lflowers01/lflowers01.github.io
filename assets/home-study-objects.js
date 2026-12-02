@@ -103,15 +103,18 @@ studyForms.push({ name: 'brain', points: [], sway: true });
     surface((u, v) => {
       const d = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
       const fold = 1 + .07*Math.sin(11*u + 3*Math.sin(6*v + side)) * Math.sin(9*v + 2*Math.cos(4*u));
-      const flat = d[1] > .35 ? .75 : 1; // flatter underside
-      return [c[0] + .8*d[0]*fold, c[1] + .52*d[1]*fold*flat, c[2] + .33*d[2]*fold];
+      const underside = d[1] - .22 * Math.max(0, d[1] - .15);
+      return [c[0] + .8*d[0]*fold, c[1] + .52*underside*fold, c[2] + .33*d[2]*fold];
     }, c);
   }
-  const cb = [.5, .36, 0];
-  surface((u, v) => {
-    const d = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
-    const ridge = 1 + .05*Math.sin(28*v);
-    return [cb[0] + .25*d[0]*ridge, cb[1] + .15*d[1]*ridge, cb[2] + .46*d[2]];
-  }, cb, .07, .05);
-  studyTube(pts, t => [.28 - .1*t, .3 + .52*t, 0], .085, false, 60);
+  // Nest each lower lobe into its hemisphere and overlap the two at the center.
+  for (const side of [-1, 1]) {
+    const center = [.44, .29, side*.11];
+    surface((u, v) => {
+      const d = [Math.sin(v)*Math.cos(u), Math.cos(v), Math.sin(v)*Math.sin(u)];
+      const ridge = 1 + .035*Math.sin(24*v + 2*d[2] + side*.5)*Math.sin(v);
+      return [center[0] + .32*d[0]*ridge, center[1] + .19*d[1]*ridge, center[2] + .27*d[2]*ridge];
+    }, center, .09, .065);
+  }
+  studyTube(pts, t => [.34 - .13*t, .3 + .49*t, 0], .08, false, 60);
 }

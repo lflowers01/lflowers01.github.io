@@ -60,9 +60,10 @@ class ArtField {
     this.music = canvas.id === 'music-art';
     this.spins = canvas.id === 'hero-art';
     this.multiForm = this.spins && canvas.hasAttribute('data-object-forms') && typeof studyForms !== 'undefined';
+    this.canChangeObject = this.multiForm && !canvas.hasAttribute('data-object-lock');
     this.objectType = this.multiForm ? (canvas.dataset.objectStart ? +canvas.dataset.objectStart : Math.floor(Math.random() * 4)) : 0;
     this.objectTransition = null;
-    if (this.multiForm) this.describeObject();
+    if (this.canChangeObject) this.describeObject();
     this.textRegions = []; this.copyBottom = 0;
     new ResizeObserver(() => {
       const rect = canvas.getBoundingClientRect(); this.width = rect.width || 1; this.height = rect.height || 1;
@@ -114,7 +115,7 @@ class ArtField {
       if (this.objectDrag) {
         if (event.type === 'pointerup' && !this.objectDrag.moved) {
           const point = this.point(event), object = this.objectGeometry;
-          if (this.multiForm && Math.hypot(point.x-object.cx,point.y-object.cy)<object.size*.38) this.changeObject();
+          if (this.canChangeObject && Math.hypot(point.x-object.cx,point.y-object.cy)<object.size*.38) this.changeObject();
           else this.pulse(point.x, point.y);
         }
         this.objectDrag = null; canvas.classList.remove('dragging-object');
@@ -130,7 +131,9 @@ class ArtField {
     canvas.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        if (this.multiForm) this.changeObject(); else this.pulse(this.width * .65, this.height * .48);
+        if (this.canChangeObject) this.changeObject();
+        else if (this.spins && this.objectGeometry) this.pulse(this.objectGeometry.cx, this.objectGeometry.cy);
+        else this.pulse(this.width * .65, this.height * .48);
       }
       if (this.spins && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
         event.preventDefault();
@@ -143,12 +146,10 @@ class ArtField {
   }
   point(event) { const rect = this.canvas.getBoundingClientRect(); return { x: event.clientX - rect.left, y: event.clientY - rect.top }; }
   describeObject() {
-    if (this.canvas.hasAttribute('data-object-lock')) return;
     this.canvas.dataset.objectForm = String(this.objectType);
     this.canvas.setAttribute('aria-label', `Interactive ASCII ${studyForms[this.objectType].name}. Drag or use arrow keys to rotate. Click the center or press Enter to change the object. Hover for X dithering.`);
   }
   changeObject() {
-    if (this.canvas.hasAttribute('data-object-lock')) return this.pulse(this.width * .65, this.height * .48);
     if (this.objectTransition) return;
     const next = (this.objectType + 1 + Math.floor(Math.random() * (studyForms.length-1))) % studyForms.length;
     if (reducedMotion.matches) {
