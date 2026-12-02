@@ -164,8 +164,10 @@ class SiteTests(unittest.TestCase):
         for phrase in ('nonprofit', 'after-school', 'children'):
             self.assertNotIn(phrase, html)
         self.assertIn('We keep private information out of the AI tools.', html)
-        self.assertIn('Request a quote', html)
+        self.assertIn('href="#start">Book a free 30-minute call.</a>', html)
+        self.assertIn('within 3 business days', html)
         self.assertIn('Check before you trust.', html)
+        self.assertIn('Count the time saved.', html)
         self.assertLess(html.index('Why now'), html.index('How I help'))
         self.assertLess(html.index('How I help'), html.index('How it works'))
         self.assertLess(html.index('How it works'), html.index('id="inquiry-form"'))
