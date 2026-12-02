@@ -5,7 +5,7 @@ const inquiry = document.getElementById('inquiry-form');
 if (inquiry) {
   const status = document.getElementById('inquiry-status'), button = inquiry.querySelector('button[type=submit]');
   inquiry.hidden = false;
-  const summary = () => [...inquiry.elements].filter(e => e.name && e.name !== 'website' && e.type !== 'hidden' && (e.type !== 'radio' || e.checked))
+  const summary = () => [...inquiry.elements].filter(e => e.name && e.name !== 'website' && (e.type !== 'radio' || e.checked))
     .map(e => `${(e.closest('fieldset')?.querySelector('legend') || e.closest('label').querySelector('.q')).firstChild.textContent.trim()} ${e.value}`).join('\n');
   inquiry.addEventListener('submit', async event => {
     event.preventDefault();
