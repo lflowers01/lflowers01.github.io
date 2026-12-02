@@ -626,3 +626,5 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .ai-typing{max-width:none;margin-inline:0}
 /* Headings break evenly instead of leaving one word alone. */
 [data-home-study] .ai-page .hero h1,[data-home-study] .ai-page h2{text-wrap:balance}
+/* Fewer rules: the section divider is enough for "How I help" and "What you get"; the numbered steps keep their lines as a timeline. */
+[data-home-study] .ai-page .web-steps:is(.ai-how,.ai-offer) ol>li{background-image:none;border-top:0;border-radius:3px}
