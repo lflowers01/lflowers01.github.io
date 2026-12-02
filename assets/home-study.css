@@ -495,7 +495,6 @@ body[data-home-study]{--study-width:1200px}
 [data-home-study] .ai-typing pre{font:clamp(9px,3vw,14px)/1.12 "Courier New",monospace;color:var(--soft);margin:0}
 [data-home-study] .ai-typing-hair{color:var(--copper)}
 [data-home-study] .ai-typing-signal{color:var(--accent)}
-[data-home-study] .ai-typing figcaption{margin-top:10px;font:11px/1.5 Departure,monospace;color:var(--soft)}
 @media(max-width:700px){[data-home-study] .ai-why .ai-big{font-size:16px}}
 [data-home-study] .ai-why .ai-big{max-width:60ch;text-wrap:balance}
 
