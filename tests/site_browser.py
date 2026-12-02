@@ -79,7 +79,7 @@ async def main():
         assert await page.evaluate("document.fonts.check('18px Kalam')")
         assert await page.locator('.note-open strong').first.evaluate("e=>getComputedStyle(e).lineHeight") == '28px'
         assert 'Kalam' in await page.locator('.note-open strong').first.evaluate("e=>getComputedStyle(e).fontFamily")
-        assert await page.locator('main > section').evaluate_all("es=>es.filter(e=>e.id).map(e=>e.id)") == ['about','projects','websites','board-section']
+        assert await page.locator('main > section').evaluate_all("es=>es.filter(e=>e.id).map(e=>e.id)") == ['selected-work','about','projects','websites','board-section']
         await page.locator('.note-open').first.hover()
         assert await page.locator('.note-open strong').first.evaluate("e=>getComputedStyle(e).textDecorationLine") == 'none'
         assert not await page.get_by_text('Elsewhere on the web').count()
