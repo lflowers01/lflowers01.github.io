@@ -55,7 +55,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(home.split('class="project-card', 1)[1].split('href="', 1)[1].split('"', 1)[0], '/projects/ai-tools')
         self.assertIn('src="/assets/projects/ai-tools.webp"', home)
         self.assertNotIn('href="/projects/academic-dashboard"', home)
-        self.assertIn('href="/projects/academic-dashboard"', projects)
+        self.assertNotIn('href="/projects/academic-dashboard"', projects)
         self.assertIn('/projects/ai-tools</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
         positions = [html.index(f'id="{tool["id"]}" data-tool-type=') for tool in tools]
         self.assertEqual(positions, sorted(positions))

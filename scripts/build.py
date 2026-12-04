@@ -237,8 +237,8 @@ def build():
         "summary": "MCP servers, agent skills and apps I built, with install instructions.",
     }
     featured_tools = project_card(dict(tools_project, image="/assets/projects/ai-tools.webp"), "Browse the tools")
-    featured_projects = [project for project in site["projects"] if project["id"] != "academic-dashboard"][:2]
-    featured_values = dict(home_values, projects=featured_tools + "".join(map(project_card, featured_projects)))
+    standalone_projects = [project for project in site["projects"] if project["id"] != "academic-dashboard"]
+    featured_values = dict(home_values, projects=featured_tools + "".join(map(project_card, standalone_projects[:2])))
     page('index.html', 'Lucas Flowers | Artificial Intelligence', 'Lucas Flowers is an AI major at Purdue University, minoring in electrical and computer engineering, in the John Martinson Honors College. Projects in AI, robotics, embedded systems and web development.', fill(read('templates/home.html'), featured_values), True)
     pages['index.html'] = (pages['index.html']
         .replace('</head>', '<link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/home-study.css"><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
@@ -277,7 +277,7 @@ def build():
     page("projects/archive.html", "High school archive — Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
     archive_list = f'<details class="archive-list"><summary><h2>High school archive</h2><span class="archive-count">{len(archive)} projects</span></summary><p>Earlier work, kept for the record. Select a project to read about it.</p><ol class="entry-list">' + "".join(f'<li><a href="/projects/archive.html#{e["id"]}"><time>{escape(e["period"])}</time><h3>{escape(e["title"])}</h3><p>{escape(e["summary"])}</p><span class="row-arrow" aria-hidden="true">→</span></a></li>' for e in archive) + "</ol></details>"
     tools_card = project_card(tools_project, "Browse the tools")
-    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + "".join(map(project_card, site["projects"])) + archive_list))
+    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + "".join(map(project_card, standalone_projects)) + archive_list))
     tools_intro = "Tools I built for AI agents and everyday work. Each one lives on GitHub with its own instructions."
     tool_filters = "".join(
         f'<button type="button" data-tool-filter="{kind}" aria-pressed="{str(kind == "all").lower()}">{label}</button>'

@@ -14,7 +14,7 @@ These are the folders you edit; `dist/` is generated output.
 | --- | --- | --- |
 | Photos | [`assets/photos/`](assets/photos/) | Add/remove JPG, JPEG, PNG or WebP files. Three distinct photos are randomly chosen on refresh, shown as draggable portrait prints. Saved positions persist independently of the images. Click focuses the original; Escape or X closes it. |
 | Notes / blog posts | [`content/notes/`](content/notes/) | Drop in a Markdown file. The newest three become pinned notes; every published post gets a reading page and appears in the notebook index, RSS and sitemap. |
-| Projects | [`content/projects/`](content/projects/) | Drop in a Markdown report. All published projects get cards and report pages in `/projects/`. The homepage leads with AI tools, followed by the two newest reports other than Academic Dashboard. |
+| Projects | [`content/projects/`](content/projects/) | Drop in a Markdown report. Published reports get a reading page under `/projects/`. The homepage and Projects index lead with AI tools, where Academic Dashboard is listed. |
 | AI tools | [`content/tools.json`](content/tools.json) | Add an entry to the array to list it in `/projects/ai-tools`. |
 
 To add an AI tool, copy an entry in `content/tools.json` and give it a unique lowercase, hyphen-separated `id`. The ID is the URL fragment, and array order controls display order. Set `type` to `MCP`, `Skill`, or `App`. An `Available` tool needs an HTTPS `repo` URL. Use `In progress` to show the tool without install links. Use an empty array for absent features and empty strings for absent details. Add an optional `report` path such as `/projects/academic-dashboard` to link existing build notes. Run `python scripts/build.py` to validate and regenerate the collection.
