@@ -215,6 +215,10 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .report-meta dt{font-size:11px}
 
 .reading-page:has(.tools-catalog) .back-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:34px}
+.tools-skill-pack{max-width:62ch;margin-bottom:32px;padding:14px 16px 6px;border-inline-start:1px solid var(--copper);background:color-mix(in srgb,var(--copper) 9%,var(--bg))}
+.tools-skill-pack p{margin:0;text-wrap:balance}
+.tools-skill-pack a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink)}
+.tools-skill-pack a [aria-hidden]{color:var(--copper)}
 .tools-catalog .tools-install-title{font-size:18px;margin:0 0 10px}
 .tools-filters,.tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .tools-filters{margin:0 0 16px;gap:0 10px}

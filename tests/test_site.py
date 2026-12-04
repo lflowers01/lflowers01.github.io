@@ -50,6 +50,8 @@ class SiteTests(unittest.TestCase):
         tools = json.loads((ROOT / "content/tools.json").read_text(encoding="utf-8"))
         self.assertIn('<h1>AI tools</h1>', html)
         self.assertIn('href="/projects/" aria-current="page"', html)
+        skill_pack = 'href="https://github.com/lflowers01/skill-pack" target="_blank" rel="noopener"'
+        self.assertIn(skill_pack, html.split('How to install', 1)[0])
         self.assertRegex(projects, r'class="project-card[^"]*" href="/projects/ai-tools"')
         self.assertEqual(projects.split('class="project-card', 1)[1].split('href="', 1)[1].split('"', 1)[0], '/projects/ai-tools')
         self.assertEqual(home.split('class="project-card', 1)[1].split('href="', 1)[1].split('"', 1)[0], '/projects/ai-tools')
