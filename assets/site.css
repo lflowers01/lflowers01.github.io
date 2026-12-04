@@ -49,12 +49,12 @@
 
 @media(min-width:1500px){.music-section{max-width:1500px;margin-inline:auto}}@media(max-width:700px){.music-section{padding:30px 5% 65px}.note-tools{gap:12px}.notebook-section>.section-heading{flex-direction:row;align-items:center}.notebook-section .section-heading h2{font-size:32px}.note-open{padding-left:30px}.note-open strong{font-size:20px}}
 @font-face{font-family:Kalam;src:url('/assets/fonts/Kalam-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
-/* Use the same pixel type on the note and its controls at every viewport size. */
+/* Handwritten copy on ruled paper, with pixel lettering for the desk controls. */
 .board .sticky{background:linear-gradient(90deg,transparent 25px,#bc795842 25px 26px,transparent 26px),repeating-linear-gradient(transparent 0 27px,#9d905f44 27px 28px),#f7edba;min-height:224px;transform:none;box-shadow:4px 4px 0 #0007}
 .board .note-handle{height:28px;min-height:28px;padding:0 34px;font:12px/28px Departure,monospace;flex:none}
-.board .note-open{padding:0 18px 18px 34px;font:11px/28px Departure,monospace}
-.board .note-open strong{font:400 15px/28px Departure,monospace;margin:0;overflow-wrap:anywhere}
-.board .note-open span{font:400 11px/28px Departure,monospace;overflow-wrap:anywhere}
+.board .note-open{padding:0 18px 18px 34px;font:18px/28px Kalam,cursive}
+.board .note-open strong{font:400 23px/28px Kalam,cursive;margin:0}
+.board .note-open span{font:400 18px/28px Kalam,cursive}
 .board .note-open .note-read{display:inline-block;margin-top:10px;font:400 13px/20px Departure,monospace;font-style:normal;color:#8a4b2c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .board .note-open:is(:hover,:focus-visible) .note-read{color:#5e2c14;text-decoration-thickness:2px}
 .note-handle>span{display:block}
@@ -111,7 +111,6 @@
 @keyframes badge-turn{0%,100%{transform:perspective(320px) rotateX(0deg)}49.999%{transform:perspective(320px) rotateX(90deg)}50%{transform:perspective(320px) rotateX(-90deg)}}
 .footer-stamp{display:flex;align-items:center;gap:20px}
 .project-visual img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--mat-edge,var(--line));filter:saturate(.85)}.project-card:hover .project-visual img{filter:none}
-.project-visual img[src="/assets/projects/ai-tools.webp"]{object-fit:contain;object-position:center;background:#fff}
 /* High-school archive: list at the bottom of /projects/, entries on /projects/archive.html. */
 .archive-list{margin-top:90px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .archive-list>summary{display:flex;align-items:baseline;gap:18px;padding:26px 0;cursor:pointer;list-style:none}.archive-list>summary::-webkit-details-marker{display:none}
