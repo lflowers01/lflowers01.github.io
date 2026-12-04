@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build import build, markdown
+from build import build, markdown, validate_tools
 from posts import load_posts
 from serve import Counter, handler, ThreadingHTTPServer
 
@@ -41,6 +41,49 @@ class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         build()
+
+    def test_ai_tools_collection(self):
+        dist = ROOT / "dist"
+        html = (dist / "projects/ai-tools.html").read_text(encoding="utf-8")
+        projects = (dist / "projects/index.html").read_text(encoding="utf-8")
+        home = (dist / "index.html").read_text(encoding="utf-8")
+        tools = json.loads((ROOT / "content/tools.json").read_text(encoding="utf-8"))
+        self.assertIn('<h1>AI tools</h1>', html)
+        self.assertIn('href="/projects/" aria-current="page"', html)
+        self.assertRegex(projects, r'class="project-card[^"]*" href="/projects/ai-tools"')
+        self.assertEqual(projects.split('class="project-card', 1)[1].split('href="', 1)[1].split('"', 1)[0], '/projects/ai-tools')
+        self.assertEqual(home.split('class="project-card', 1)[1].split('href="', 1)[1].split('"', 1)[0], '/projects/ai-tools')
+        self.assertIn('src="/assets/projects/ai-tools.webp"', home)
+        self.assertNotIn('href="/projects/academic-dashboard"', home)
+        self.assertIn('href="/projects/academic-dashboard"', projects)
+        self.assertIn('/projects/ai-tools</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        positions = [html.index(f'id="{tool["id"]}" data-tool-type=') for tool in tools]
+        self.assertEqual(positions, sorted(positions))
+        for item, tool in zip(html.split('<article class="tool-entry"')[1:], tools):
+            if tool["status"] == "Available":
+                self.assertIn(f'href="{tool["repo"]}"', item)
+                self.assertIn('data-copy-install hidden', item)
+            else:
+                self.assertNotIn('class="tool-actions"', item.split('</article>', 1)[0])
+        self.assertIn('href="/projects/academic-dashboard">Read the build notes</a>', html)
+        self.assertIn('<em>Purdue students only</em>', html)
+        self.assertNotIn('jack-and-jill-career-ops', html)
+
+    def test_ai_tools_validation(self):
+        tool = {"id": "sample", "type": "MCP", "status": "Available", "repo": "https://github.com/example/repo"}
+        for entries, error in (
+            ([tool, tool], "duplicate id"),
+            ([dict(tool, type="Library")], "unknown type"),
+            ([{key: value for key, value in tool.items() if key != "repo"}], "HTTPS repo"),
+            ([dict(tool, repo="")], "HTTPS repo"),
+            ([dict(tool, repo="http://github.com/example/repo")], "HTTPS repo"),
+        ):
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                validate_tools(entries)
+        with tempfile.TemporaryDirectory() as temp:
+            (Path(temp) / "AI Tools.md").write_text("# Reserved\n\nBody", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "ai-tools is reserved"):
+                load_posts(temp, "projects")
 
     def test_clean_urls_without_html(self):
         import re as _re

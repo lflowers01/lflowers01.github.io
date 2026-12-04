@@ -30,6 +30,8 @@ def load_posts(directory, kind):
             if meta.get('draft'):
                 continue
             slug = re.sub(r'[^a-z0-9]+', '-', path.stem.lower()).strip('-')
+            if kind == 'projects' and slug == 'ai-tools':
+                raise ValueError('ai-tools is reserved for the AI tools collection')
             if not slug or slug in {'index', 'archive'} or slug in ids:
                 raise ValueError('Use a unique filename other than index.md or archive.md')
             ids.add(slug)

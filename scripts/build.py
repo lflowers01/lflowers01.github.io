@@ -13,6 +13,8 @@ from posts import load_posts
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
+CONTACT_EMAIL = "lucas@lucasflowers.net"
+TOOL_FILTERS = (("all", "All"), ("MCP", "MCP"), ("Skill", "Skills"), ("App", "Apps"))
 
 
 def read(path):
@@ -76,6 +78,58 @@ def external_links(html, host):
     return re.sub(r"<a\s[^>]*>", tag, html)
 
 
+def validate_tools(tools):
+    ids = set()
+    for tool in tools:
+        slug = tool["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"content/tools.json: invalid id {slug!r}")
+        if slug in ids:
+            raise ValueError(f"content/tools.json: duplicate id {slug!r}")
+        ids.add(slug)
+        if tool["type"] not in dict(TOOL_FILTERS[1:]):
+            raise ValueError(f"content/tools.json: {slug}: unknown type {tool['type']!r}")
+        if tool["status"] == "Available":
+            try:
+                repo = urlsplit(tool.get("repo") or "")
+                valid_repo = repo.scheme == "https" and repo.hostname
+            except ValueError:
+                valid_repo = False
+            if not valid_repo:
+                raise ValueError(f"content/tools.json: {slug}: Available tools need an HTTPS repo URL")
+        report = tool.get("report", "")
+        if report and not re.fullmatch(r"/projects/[a-z0-9]+(?:-[a-z0-9]+)*", report):
+            raise ValueError(f"content/tools.json: {slug}: report must link to a project path")
+
+
+def tool_entry(tool):
+    slug, kind, status = (escape(tool[key]) for key in ("id", "type", "status"))
+    features = "".join(f"<li>{escape(feature)}</li>" for feature in tool["features"])
+    features = f'<ul class="tool-features">{features}</ul>' if features else ""
+    details = "".join(
+        f"<div><dt>{label}</dt><dd>{escape(tool[key])}</dd></div>"
+        for key, label in (("works_with", "Works with"), ("requires", "Needs")) if tool[key]
+    )
+    details = f'<dl class="tool-details">{details}</dl>' if details else ""
+    note = f'<p class="tool-note"><em>{escape(tool["note"])}</em></p>' if tool["note"] else ""
+    actions = ""
+    if tool["status"] == "Available":
+        repo = escape(tool["repo"])
+        report = f'<a href="{escape(tool["report"])}">Read the build notes</a>' if tool.get("report") else ""
+        actions = f'''<div class="tool-actions">
+  <a href="{repo}">GitHub ↗</a>
+  <button type="button" data-copy-install hidden>Copy install prompt</button>
+  {report}
+</div>
+<pre class="tool-prompt" hidden>Read the README at {repo} and set it up for me. Let me sign in myself.</pre>'''
+    return f'''<article class="tool-entry" id="{slug}" data-tool-type="{kind}" data-tool-status="{status}">
+  <div class="tool-meta"><span class="project-tag">{kind}</span>{status}</div>
+  <h2>{escape(tool["name"])}</h2>
+  <p>{escape(tool["summary"])}</p>
+  {features}{details}{note}{actions}
+</article>'''
+
+
 def build():
     site = json.loads(read("content/site.json"))
     base = site["url"].rstrip("/")
@@ -84,6 +138,8 @@ def build():
     assert site["counterEndpoint"].startswith(("/api/", "https://"))
     site['notes'] = load_posts(ROOT / 'content/notes', 'notes')
     site['projects'] = load_posts(ROOT / 'content/projects', 'projects')
+    tools = json.loads(read("content/tools.json"))
+    validate_tools(tools)
     for project in site['projects']:
         if project['image'].startswith('/assets/') and not (ROOT / project['image'].lstrip('/')).is_file():
             raise ValueError(f"Project {project['id']}: image does not exist: {project['image']}")
@@ -112,7 +168,7 @@ def build():
     ring_navigation = ''
     if site["ringNavigation"]:
         ring_navigation = read('templates/webring.html')
-    footer = fill(read("templates/footer.html"), {"ring": ring})
+    footer = fill(read("templates/footer.html"), {"ring": ring, "email": CONTACT_EMAIL})
     pages = {}
 
     def page(path, title, description, body, home=False):
@@ -143,10 +199,11 @@ def build():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title><link rel="canonical" href="{escape(canonical)}">{metadata}{profile}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers — notebook" href="/feed.xml"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/notebook.js" defer></script><script src="/assets/flower.js" defer></script>{'<script src="/assets/plan/demo-photo.js" defer></script><script src="/assets/music.js" defer></script><script src="/assets/photos.js" defer></script>' if home else ''}</head>
 <body data-theme="oled" id="top" data-home="{str(home).lower()}" data-counter="{escape(site['counterEndpoint'],quote=True)}"><a class="skip" href="#main">Skip to content</a><canvas id="ambient-art" class="art-field ambient-art" aria-hidden="true"></canvas>{header.replace(nav, nav + ' aria-current="page"') if nav else header}{body}{footer}</body></html>''', urlsplit(base).hostname)
 
-    def project_card(project):
+    def project_card(project, link_label="Read the build notes"):
         visual = f'<div class="project-visual"><img src="{escape(project["image"],quote=True)}" alt="" loading="lazy"></div>' if project['image'] else ''
         card_class = 'project-card' if visual else 'project-card project-card-text'
-        return f'''<a class="{card_class}" href="/projects/{project['id']}.html">{visual}<div class="project-card-copy"><span class="small-note">{f'<span class="project-tag">{escape(project["tag"])}</span>' if project['tag'] else ''}{escape(project['status'])} / {project['date'][:4]}</span><h3>{escape(project['title'])}</h3><p>{escape(project['summary'])}</p><span class="report-link">Read the build notes</span></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
+        metadata = f"{escape(project['status'])} / {project['date'][:4]}" if project["date"] else escape(project["status"])
+        return f'''<a class="{card_class}" href="/projects/{project['id']}.html">{visual}<div class="project-card-copy"><span class="small-note">{f'<span class="project-tag">{escape(project["tag"])}</span>' if project['tag'] else ''}{metadata}</span><h3>{escape(project['title'])}</h3><p>{escape(project['summary'])}</p><span class="report-link">{escape(link_label)}</span></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
 
     notes_html = ""
     for i, note in enumerate(site["notes"][:3]):
@@ -175,7 +232,14 @@ def build():
     def shot_img(w):
         return f'<img src="{w["image"]}" width="1200" height="750" alt="{escape(w["alt"], quote=True)}" loading="lazy">'
     home_values['site-list'] = ''.join(f'<a class="site-item" href="{w["url"]}">{shot_img(w)}<span class="site-meta">{w["domain"]} ↗</span><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p></a>' for w in websites if w["home"])
-    page('index.html', 'Lucas Flowers | Artificial Intelligence', 'Lucas Flowers is an AI major at Purdue University, minoring in electrical and computer engineering, in the John Martinson Honors College. Projects in AI, robotics, embedded systems and web development.', fill(read('templates/home.html'), home_values), True)
+    tools_project = {
+        "id": "ai-tools", "title": "AI tools", "tag": "Collection", "image": "", "status": "", "date": "",
+        "summary": "MCP servers, agent skills and apps I built, with install instructions.",
+    }
+    featured_tools = project_card(dict(tools_project, image="/assets/projects/ai-tools.webp"), "Browse the tools")
+    featured_projects = [project for project in site["projects"] if project["id"] != "academic-dashboard"][:2]
+    featured_values = dict(home_values, projects=featured_tools + "".join(map(project_card, featured_projects)))
+    page('index.html', 'Lucas Flowers | Artificial Intelligence', 'Lucas Flowers is an AI major at Purdue University, minoring in electrical and computer engineering, in the John Martinson Honors College. Projects in AI, robotics, embedded systems and web development.', fill(read('templates/home.html'), featured_values), True)
     pages['index.html'] = (pages['index.html']
         .replace('</head>', '<link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/home-study.css"><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
         .replace('<body data-theme=', '<body data-home-study data-theme='))
@@ -212,7 +276,18 @@ def build():
         return f'<section class="archive-entry" id="{entry["id"]}"><h2>{escape(entry["title"])}</h2><p class="archive-period">{escape(entry["period"])}</p>{shot}' + "".join(f"<p>{escape(t)}</p>" for t in entry["paragraphs"]) + (f"<p>{links}</p>" if links else "") + "</section>"
     page("projects/archive.html", "High school archive — Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
     archive_list = f'<details class="archive-list"><summary><h2>High school archive</h2><span class="archive-count">{len(archive)} projects</span></summary><p>Earlier work, kept for the record. Select a project to read about it.</p><ol class="entry-list">' + "".join(f'<li><a href="/projects/archive.html#{e["id"]}"><time>{escape(e["period"])}</time><h3>{escape(e["title"])}</h3><p>{escape(e["summary"])}</p><span class="row-arrow" aria-hidden="true">→</span></a></li>' for e in archive) + "</ol></details>"
-    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + "".join(map(project_card, site["projects"])) + archive_list))
+    tools_card = project_card(tools_project, "Browse the tools")
+    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + "".join(map(project_card, site["projects"])) + archive_list))
+    tools_intro = "Tools I built for AI agents and everyday work. Each one lives on GitHub with its own instructions."
+    tool_filters = "".join(
+        f'<button type="button" data-tool-filter="{kind}" aria-pressed="{str(kind == "all").lower()}">{label}</button>'
+        for kind, label in TOOL_FILTERS
+    )
+    tools_content = fill(read("templates/ai-tools.html"), {
+        "filters": tool_filters, "entries": "".join(map(tool_entry, tools)), "email": CONTACT_EMAIL,
+    })
+    page("projects/ai-tools.html", "AI tools — Lucas Flowers", tools_intro,
+         reading("AI tools", tools_intro, tools_content, "/projects/", "All projects"))
     site_rows = ''.join(f'<li><a class="web-row" href="{w["url"]}"><div><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p><span class="site-meta">{w["domain"]} ↗</span></div>{shot_img(w)}</a></li>' for w in websites)
     page("websites.html", "Websites — Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
     page("ai.html", "AI help — Lucas Flowers", "AI help for your team: one working session on a real task, a one-page plan, and no personal data in AI tools.", read("templates/ai.html"))

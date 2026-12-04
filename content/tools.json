@@ -1,0 +1,54 @@
+[
+  {
+    "id": "twitter-mcp",
+    "name": "X MCP",
+    "type": "MCP",
+    "summary": "Search, read, draft and post on X from your AI agent. Runs on your own computer with your signed-in account. No X API key.",
+    "features": ["Search posts, profiles and the home feed", "Save drafts locally", "Posting, likes and deletes require explicit confirmation"],
+    "works_with": "Claude Code, Codex",
+    "requires": "Git, Python 3.10+, an X account",
+    "note": "Unofficial browser automation. X can change its site or restrict automation.",
+    "repo": "https://github.com/lflowers01/twitter-mcp",
+    "status": "Available"
+  },
+  {
+    "id": "study-skills",
+    "name": "Study Skills",
+    "type": "Skill",
+    "summary": "Two agent skills that build an exam study site from your course materials and tutor you on your weakest question types.",
+    "features": ["Practice questions, timed mock exam and flashcards", "Step-by-step tutoring on missed questions", "Works with course files you provide, or a Brightspace MCP"],
+    "works_with": "Claude Code, Codex",
+    "requires": "Claude Code or Codex. Some extras need Node, Python or LaTeX.",
+    "note": "The past-exam workflow is written around Purdue courses.",
+    "repo": "https://github.com/lflowers01/study-skills",
+    "status": "Available"
+  },
+  {
+    "id": "academic-dashboard",
+    "name": "Academic Dashboard",
+    "type": "App",
+    "summary": "Everything due in your Purdue Brightspace courses: one calendar, one to-do list and a daily Windows notification.",
+    "features": ["Calendar and to-do list across courses", "Exam dates picked up from announcements", "Runs privately on your PC"],
+    "works_with": "Set up by Claude Code or Codex",
+    "requires": "Windows 10 or 11, a Purdue Brightspace account",
+    "note": "Purdue students only",
+    "repo": "https://github.com/lflowers01/academic-dashboard",
+    "report": "/projects/academic-dashboard",
+    "status": "Available"
+  },
+  {
+    "id": "ugc-mcp",
+    "name": "UGC MCP",
+    "type": "MCP",
+    "summary": "One server that will let your agent control, scrape and monitor Instagram, TikTok, X and YouTube.",
+    "features": [
+      "Find content arbitrage opportunities by spotting videos with far more views than the creator has followers.",
+      "Use those breakout videos to suggest content ideas for your niche."
+    ],
+    "works_with": "",
+    "requires": "",
+    "note": "",
+    "repo": "",
+    "status": "In progress"
+  }
+]
