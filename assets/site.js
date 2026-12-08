@@ -34,3 +34,47 @@ badge?.addEventListener('click', () => {
   setTimeout(turn, 160);
   setTimeout(() => badge.classList.remove('is-turning'), 320);
 });
+
+function initResumeNav() {
+  const nav = document.querySelector('.resume-nav');
+  if (!nav) return;
+  const toggle = nav.querySelector('.resume-nav-toggle');
+  const panel = nav.querySelector('.resume-nav-panel');
+  let pinned = false;
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function close() {
+    pinned = false;
+    setOpen(false);
+  }
+
+  nav.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') setOpen(true);
+  });
+  nav.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !pinned && !panel.contains(document.activeElement)) close();
+  });
+  toggle.addEventListener('click', () => {
+    if (pinned) close();
+    else {
+      pinned = true;
+      setOpen(true);
+    }
+  });
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) close();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!nav.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || panel.hidden) return;
+    if (panel.contains(document.activeElement)) toggle.focus();
+    close();
+  });
+}
+
+initResumeNav();

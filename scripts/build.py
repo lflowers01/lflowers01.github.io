@@ -340,6 +340,7 @@ def build():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, dest)
     shutil.copyfile(ROOT / "assets/plan/Resume.pdf", OUT / "Resume.pdf")
+    shutil.copyfile(ROOT / "assets/plan/CV.pdf", OUT / "CV.pdf")
     shutil.copyfile(ROOT / "assets/favicon.ico", OUT / "favicon.ico")
     (OUT / "CNAME").write_text(urlsplit(base).hostname + "\n", encoding="utf-8")
     (OUT / ".nojekyll").touch()

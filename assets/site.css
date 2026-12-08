@@ -247,3 +247,16 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .tool-actions button{color:var(--accent)}
 .tool-prompt{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);font-size:13px;margin:4px 0 0}
 .tools-end{border-top:1px solid var(--line);padding-top:14px}
+
+/* The résumé remains a direct link; the adjacent disclosure also works on touch. */
+.resume-nav{position:relative;display:flex;align-items:center;white-space:nowrap;pointer-events:auto}
+.resume-nav-toggle{display:grid;place-items:center;flex:none;width:24px;min-height:44px;padding:0;border:0;background:transparent;color:var(--soft)}
+.resume-nav-toggle:hover,.resume-nav-toggle[aria-expanded=true]{color:var(--ink)}
+.resume-nav-toggle:focus-visible,.site-header .resume-nav-panel a:focus-visible{outline-offset:-2px}
+.resume-nav-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.resume-nav-panel{position:absolute;inset-block-start:100%;inset-inline-end:0;min-width:108px;padding:4px;border:1px solid var(--line);background:var(--surface);box-shadow:0 8px 20px #0005;z-index:1}
+.site-header .resume-nav-panel a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 10px}
+.site-header .resume-nav-panel a::after{content:none}
+.site-header .resume-nav-panel a:is(:hover,:focus-visible){background:var(--grid);color:var(--ink)}
+.resume-nav-panel span{font-size:.85em;color:var(--soft)}
+@media(pointer:coarse){.resume-nav-toggle{width:44px}}
