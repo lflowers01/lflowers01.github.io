@@ -143,7 +143,7 @@ class SiteTests(unittest.TestCase):
         from urllib.robotparser import RobotFileParser
         base = 'https://www.lucasflowers.com'
         home = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
-        self.assertIn('Artificial Intelligence · ECE minor', home)
+        self.assertIn('Artificial Intelligence &amp; Computer Engineering', home)
         self.assertIn('John Martinson Honors College', home)
         self.assertIn(f'<link rel="canonical" href="{base}/">', home)
         self.assertIn('sizes="96x96" href="/assets/favicon.png"', home)

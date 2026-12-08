@@ -48,7 +48,7 @@
 #note-drawing{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:none;cursor:crosshair}
 
 @media(min-width:1500px){.music-section{max-width:1500px;margin-inline:auto}}@media(max-width:700px){.music-section{padding:30px 5% 65px}.note-tools{gap:12px}.notebook-section>.section-heading{flex-direction:row;align-items:center}.notebook-section .section-heading h2{font-size:32px}.note-open{padding-left:30px}.note-open strong{font-size:20px}}
-@font-face{font-family:Kalam;src:url('/assets/fonts/Kalam-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Kalam;src:url('/assets/fonts/Kalam-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 /* Pixelated handwriting follows the paper's 28px ruling. */
 .board .sticky{background:linear-gradient(90deg,transparent 25px,#bc795842 25px 26px,transparent 26px),repeating-linear-gradient(transparent 0 27px,#9d905f44 27px 28px),#f7edba;min-height:224px;transform:none;box-shadow:4px 4px 0 #0007}
 .board .note-handle{height:28px;min-height:28px;padding:0 34px;font:12px/28px Departure,monospace;flex:none}

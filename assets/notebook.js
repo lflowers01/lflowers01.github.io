@@ -8,7 +8,7 @@ if (noteBoard) {
   function setTouchDrawing(enabled) {
     if (!touchDrawing) return;
     touchDrawing.setAttribute('aria-pressed', String(enabled));
-    touchDrawing.setAttribute('aria-label', enabled ? 'Done drawing; allow scrolling' : 'Enable touch drawing');
+    touchDrawing.setAttribute('aria-label', enabled ? 'Done drawing; allow scrolling' : 'Draw on the desk');
     touchDrawing.title = enabled ? 'Done drawing' : 'Touch drawing';
     touchDrawing.querySelector('span').textContent = enabled ? 'Done' : 'Draw';
     canvas.dataset.touchDrawing = String(enabled);
@@ -133,7 +133,9 @@ if (noteBoard) {
     if (!bitmap.isConnected) text.append(bitmap);
     text.classList.add('pixel-handwriting');
   }
+  let handwritingReady = false;
   function renderHandwriting() {
+    if (!handwritingReady) return;
     for (const text of noteBoard.querySelectorAll('.note-handle, .note-open')) pixelHandwriting(text);
   }
   function place(card) {
@@ -225,6 +227,15 @@ if (noteBoard) {
   if (sand) { modeButtons.forEach(button => button.hidden = false); sand.restore(saved('lf.notes.sand.v1')); updateSandButton(); }
   noteBoard.classList.add('is-interactive'); canvas.hidden = clear.hidden = false; cards.forEach(enhance);
   new ResizeObserver(() => { const ratio = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(noteBoard.clientWidth * ratio); canvas.height = Math.round(noteBoard.clientHeight * ratio); ctx.setTransform(ratio, 0, 0, ratio, 0, 0); cards.forEach(place); sand?.resize(); drawInk(); renderHandwriting(); }).observe(noteBoard);
+  // Keep the actual note and controls available; rasterize its decorative
+  // handwriting when it approaches the viewport rather than on initial load.
+  const inkObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    inkObserver.disconnect();
+    handwritingReady = true;
+    renderHandwriting();
+  }, { rootMargin: '350px' });
+  inkObserver.observe(noteBoard);
   document.fonts.ready.then(() => { cards.forEach(place); renderHandwriting(); });
   new MutationObserver(drawInk).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 }

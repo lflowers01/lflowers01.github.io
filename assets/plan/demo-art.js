@@ -4,6 +4,15 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const compactArt = matchMedia('(max-width: 700px)');
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const glyphs = ' .:-=+*#%@';
+// The torus sampler is invariant except for its rotation and lighting.
+function angles(step) {
+  const samples = [];
+  for (let angle = 0; angle < Math.PI * 2; angle += step) {
+    samples.push([angle, Math.cos(angle), Math.sin(angle)]);
+  }
+  return samples;
+}
+const ringAngles = angles(.055), tubeAngles = angles(.20);
 let renderMode = 'hybrid', clickEffect = 'wave', frame = 0, lastFrame = 0;
 let audioLevel = 0, audioTarget = 0, audioFrameTime = 0;
 let musicWaveform = null;
@@ -76,7 +85,8 @@ class ArtField {
         this.playerX = playerRect.left - rect.left + playerRect.width / 2;
         this.playerY = playerRect.top - rect.top + playerRect.height / 2;
       }
-      this.ctx?.setTransform(ratio, 0, 0, ratio, 0, 0); this.updateTextRegions(); this.draw(performance.now());
+      this.ctx?.setTransform(ratio, 0, 0, ratio, 0, 0); this.updateTextRegions();
+      if (this.visible) { this.activeUntil = Math.max(this.activeUntil, performance.now() + 100); wake(); }
     }).observe(canvas);
     new IntersectionObserver(entries => {
       this.visible = entries[0].isIntersecting;
@@ -167,7 +177,7 @@ class ArtField {
       this.copyBottom = document.querySelector('.hero-copy').getBoundingClientRect().bottom - canvasRect.top;
       this.navigationHeight = document.querySelector('.site-header')?.offsetHeight || 0;
     }
-    const selector = this.error ? '.not-found a' : this.footer ? '.footer-content a,.footer-content p,.footer-bottom a,.visit-counter,#site-badge' : '.hero-copy h1,.hero-copy .location,.hero-copy .study-intro,.hero-copy .bio,.hero-copy .contact-button,.hero-copy .text-link,.profile-links a,.hero-webring a,.site-header nav a,.hero .art-hint';
+    const selector = this.error ? '.not-found a' : this.footer ? '.footer-content a,.footer-content p,.footer-bottom a,.visit-counter,#site-badge' : '.hero-copy h1,.hero-copy .location,.hero-copy .study-intro,.hero-copy .bio,.hero-copy .contact-button,.hero-copy .text-link,.profile-links a,.hero-webring a,.site-header nav > a,.site-header .resume-nav-toggle,.hero .art-hint';
     this.textRegions = [...document.querySelectorAll(selector)].flatMap(element => {
       const range = document.createRange(); range.selectNodeContents(element);
       return [...range.getClientRects()].filter(rect => rect.width && rect.height).map(rect => ({ left: rect.left - canvasRect.left, right: rect.right - canvasRect.left, top: rect.top - canvasRect.top, bottom: rect.bottom - canvasRect.top }));
@@ -183,6 +193,28 @@ class ArtField {
       if (!opacity) break;
     }
     return opacity;
+  }
+  makeTextMask(cell, rowHeight, cols, rows) {
+    const mask = new Float32Array(cols * rows).fill(1);
+    for (const rect of this.textRegions) {
+      const x0 = Math.max(0, Math.ceil((rect.left - 35) / cell - .5));
+      const x1 = Math.min(cols - 1, Math.floor((rect.right + 35) / cell - .5));
+      const y0 = Math.max(0, Math.ceil((rect.top - 35) / rowHeight - .5));
+      const y1 = Math.min(rows - 1, Math.floor((rect.bottom + 35) / rowHeight - .5));
+      for (let row = y0; row <= y1; row++) {
+        const y = (row + .5) * rowHeight;
+        const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+        for (let col = x0; col <= x1; col++) {
+          const index = row * cols + col;
+          if (!mask[index]) continue;
+          const x = (col + .5) * cell;
+          const dx = Math.max(rect.left - x, 0, x - rect.right);
+          const t = Math.max(0, Math.min(1, (Math.hypot(dx, dy) - 7) / 28));
+          mask[index] = Math.min(mask[index], t * t * (3 - 2 * t));
+        }
+      }
+    }
+    return mask;
   }
   hitsObject(point) { return this.spins && this.objectGeometry && Math.hypot(point.x - this.objectGeometry.cx, point.y - this.objectGeometry.cy) < this.objectGeometry.size * 1.1; }
   pulse(x, y) {
@@ -252,14 +284,18 @@ class ArtField {
         const shade = outer ? .48+.22*(z+.9)/1.8 : .22+.72*Math.max(0,normalX*.35+ny*.45+normalZ*.65);
         project(x,y,z,shade,outer);
       }
-    } else for (let ring = 0; ring < 2; ring++) {
-      for (let u = 0; u < Math.PI * 2; u += .055) {
-        for (let v = 0; v < Math.PI * 2; v += .20) {
-          const radius = ring ? .91 : .64, tube = ring ? .055 : .23;
-          const x = (radius + tube * Math.cos(v)) * Math.cos(u);
-          const y = (radius + tube * Math.cos(v)) * Math.sin(u), z = tube * Math.sin(v);
-          const shade = .27 + .65 * Math.max(0, Math.cos(v + angle) * .55 + Math.sin(u) * .45);
-          if (ring) project(x, z, y, .57 + .23 * Math.cos(u), true); else project(x, y, z, shade);
+    } else {
+      const tubeLight = tubeAngles.map(([v]) => Math.cos(v + angle) * .55);
+      for (let ring = 0; ring < 2; ring++) {
+        const radius = ring ? .91 : .64, tube = ring ? .055 : .23;
+        for (const [, cosU, sinU] of ringAngles) {
+          for (let i = 0; i < tubeAngles.length; i++) {
+            const [, cosV, sinV] = tubeAngles[i];
+            const radiusAtV = radius + tube * cosV;
+            const x = radiusAtV * cosU, y = radiusAtV * sinU, z = tube * sinV;
+            if (ring) project(x, z, y, .57 + .23 * cosU, true);
+            else project(x, y, z, .27 + .65 * Math.max(0, tubeLight[i] + sinU * .45));
+          }
         }
       }
     }
@@ -350,9 +386,7 @@ class ArtField {
     const navigationHeight = this.navigationHeight || 0;
     const cols = Math.ceil(width / cell);
     const mask = (this.spins || this.footer || this.error)
-      ? this.textMask ||= Float32Array.from({length: cols * Math.ceil(height / rowHeight)}, (_, index) => (
-        this.textOpacity((index % cols + .5) * cell, (Math.floor(index / cols) + .5) * rowHeight)
-      )) : null;
+      ? this.textMask ||= this.makeTextMask(cell, rowHeight, cols, Math.ceil(height / rowHeight)) : null;
     if (this.spins) {
       const elapsed = Math.min(100, now - (this.lastPointerFrame || now)); this.lastPointerFrame = now;
       this.pointerStrength += (this.pointerTarget - this.pointerStrength) * (1 - Math.exp(-elapsed / 150));
@@ -400,13 +434,15 @@ class ArtField {
       value += breathe * Math.min(1, value * 4);
       value *= 1 + audioLevel * (this.spins ? .08 : .05);
       if (value <= (characters ? .08 : threshold)) continue;
+      const glyph = characters ? (decode ? '01<>/+=:*#%'[Math.floor(random*10)] : characterPart && value > .4 ? literal : glyphs[Math.min(glyphs.length - 1, Math.floor(Math.min(1, value) * glyphs.length))]) : null;
+      if (glyph === ' ') continue;
       if (whiteInk !== Boolean(characterPart)) {
         whiteInk = Boolean(characterPart);
         ctx.fillStyle = ctx.strokeStyle = whiteInk ? '#ffffff' : ink;
       }
       const alpha = this.footer ? (characterPart ? .30 + .65 * reveal : .30) : quietBackground ? .055 : .88;
       ctx.globalAlpha = alpha * textFade;
-      if (characters) ctx.fillText(decode ? '01<>/+=:*#%'[Math.floor(random*10)] : characterPart && value > .4 ? literal : glyphs[Math.min(glyphs.length - 1, Math.floor(Math.min(1, value) * glyphs.length))], x + cell / 2, y + rowHeight / 2);
+      if (glyph !== null) ctx.fillText(glyph, x + cell / 2, y + rowHeight / 2);
       else cross(ctx, x + cell / 2, y + rowHeight / 2, cell - 3);
     }
     ctx.strokeStyle = copper; ctx.fillStyle = copper;
