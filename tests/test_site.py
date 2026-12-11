@@ -364,6 +364,44 @@ class SiteTests(unittest.TestCase):
         for other in ("index.html", "about.html", "websites.html", "projects/ai-tools.html"):
             self.assertNotIn("/assets/wowii-399c.js", (dist / other).read_text(encoding="utf-8"))
 
+    def test_fifty_years_out_forecast_note(self):
+        dist = ROOT / "dist"
+        home = (dist / "index.html").read_text(encoding="utf-8")
+        notes_index = (dist / "notes/index.html").read_text(encoding="utf-8")
+        note_path = dist / "notes/fifty-years-out.html"
+        self.assertTrue(note_path.is_file())
+        note_html = note_path.read_text(encoding="utf-8")
+        self.assertNotIn("<iframe", note_html)
+        self.assertIn('/notes/fifty-years-out</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn('href="/notes/fifty-years-out"', home)
+        self.assertIn('href="/notes/fifty-years-out"', notes_index)
+        self.assertLess(notes_index.index('href="/notes/fifty-years-out"'), notes_index.index('href="/notes/meat-proxy"'))
+        feed = (dist / "feed.xml").read_text(encoding="utf-8")
+        self.assertIn("https://www.lucasflowers.com/notes/fifty-years-out", feed)
+        self.assertNotIn("forecast-timeline-data", feed)
+        self.assertIn('href="/notes/" aria-current="page"', note_html)
+        self.assertIn("Gemini 4 Carbon", note_html)
+        self.assertIn("orchestrated by Lucas Flowers", note_html)
+        self.assertIn('id="forecast-workbench"', note_html)
+        for scenario, pct in (("central", "77.3%"), ("agi", "13.7%"), ("stall", "9.0%")):
+            self.assertIn(f'data-scenario="{scenario}"', note_html)
+            self.assertIn(pct, note_html)
+        for decade in ("2027", "2037", "2047", "2057", "2067", "all"):
+            self.assertIn(f'data-decade="{decade}"', note_html)
+        for tag in ("all", "ai", "econ", "society", "world"):
+            self.assertIn(f'data-tag="{tag}"', note_html)
+        data_path = dist / "assets/fifty-years-out-data.js"
+        self.assertTrue(data_path.is_file())
+        data_js = data_path.read_text(encoding="utf-8")
+        for yr in range(2027, 2077):
+            self.assertIn(f'"year": {yr}', data_js)
+        self.assertRegex(note_html, r'src="/assets/fifty-years-out-data\.js\?v=[0-9a-f]{8}"')
+        self.assertRegex(note_html, r'src="/assets/fifty-years-out\.js\?v=[0-9a-f]{8}"')
+        for other in ("index.html", "about.html", "notes/index.html", "notes/meat-proxy.html", "projects/wowii-399c.html"):
+            other_html = (dist / other).read_text(encoding="utf-8")
+            self.assertNotIn("/assets/fifty-years-out.js", other_html)
+            self.assertNotIn("/assets/fifty-years-out-data.js", other_html)
+
 
 class CounterTests(unittest.TestCase):
     def setUp(self):

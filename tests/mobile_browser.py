@@ -42,14 +42,14 @@ async def main():
         await page.wait_for_function("before=>document.querySelector('#hero-art').toDataURL()!==before", arg=before_rotation)
         assert await page.locator('.profile-links + .hero-webring').is_visible()
         assert await page.locator('.hero-webring .ring-step').evaluate_all('es=>es.every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&!e.hasAttribute("target")})')
-        assert await page.locator('.sticky').count()==1
-        assert await page.locator('.note-open[href] strong').inner_text()
-        assert await page.locator('.note-open').evaluate('e=>getComputedStyle(e).filter')=='none'
-        assert 'Kalam' in await page.locator('.note-open strong').evaluate('e=>getComputedStyle(e).fontFamily')
-        assert await page.locator('.note-open .note-read').inner_text() == 'Read the note'
+        assert await page.locator('.sticky').count()>=1
+        assert await page.locator('.note-open[href] strong').first.inner_text()
+        assert await page.locator('.note-open').first.evaluate('e=>getComputedStyle(e).filter')=='none'
+        assert 'Kalam' in await page.locator('.note-open strong').first.evaluate('e=>getComputedStyle(e).fontFamily')
+        assert await page.locator('.note-open .note-read').first.inner_text() == 'Read the note'
         for label in ['.note-handle', '.note-open .note-read']:
-            assert 'Departure' in await page.locator(label).evaluate('e=>getComputedStyle(e).fontFamily')
-        assert await page.locator('.sticky').evaluate('''note=>{
+            assert 'Departure' in await page.locator(label).first.evaluate('e=>getComputedStyle(e).fontFamily')
+        assert await page.locator('.sticky').first.evaluate('''note=>{
           const link=note.querySelector('.note-read').getBoundingClientRect();
           const excerpt=note.querySelector('.note-open span').getBoundingClientRect();
           return excerpt.bottom <= link.top && link.bottom < note.getBoundingClientRect().bottom;
@@ -126,7 +126,7 @@ async def main():
         await badge.screenshot(path=str(ROOT/'.git/mobile-badge-fixed.png'))
         for width in [320,360,390,430,768,844]:
             await page.set_viewport_size({'width':width,'height':844})
-            assert await page.locator('.site-header').evaluate('e=>{const es=[...e.querySelectorAll("a,button")];return es.every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=44})}'),width
+            assert await page.locator('.site-header').evaluate('e=>{const es=[...e.querySelectorAll("a,button")].filter(el=>!el.closest("[hidden]"));return es.every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=44})}'),width
             assert await page.locator('.note-tools').evaluate('e=>e.getBoundingClientRect().right<=innerWidth'),width
         await page.set_viewport_size({'width':390,'height':844})
         await page.locator('.desk-heading').screenshot(path=str(ROOT/'.git/mobile-controls.png'))

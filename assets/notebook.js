@@ -64,83 +64,6 @@ if (noteBoard) {
     }
     sand.setMode(mode); updateSandButton();
   });
-  function pixelHandwriting(text) {
-    const pixel = 2;
-    const width = text.clientWidth, height = text.clientHeight;
-    if (!width || !height) return;
-    const sig = `${width}x${height}:${document.body.dataset.theme}:${text.textContent}`;
-    if (text._hwSig === sig && text.querySelector('.handwriting-bitmap')) return;
-    text._hwSig = sig;
-    let bitmap = text.querySelector('.handwriting-bitmap');
-    if (!bitmap) {
-      bitmap = document.createElement('canvas');
-      bitmap.className = 'handwriting-bitmap';
-      bitmap.setAttribute('aria-hidden', 'true');
-    }
-    const brush = bitmap.getContext('2d');
-    if (!brush) return;
-    bitmap.width = Math.ceil(width / pixel);
-    bitmap.height = Math.ceil(height / pixel);
-    bitmap.style.width = `${bitmap.width * pixel}px`;
-    bitmap.style.height = `${bitmap.height * pixel}px`;
-    brush.scale(1 / pixel, 1 / pixel);
-    const origin = text.getBoundingClientRect();
-    const range = document.createRange();
-    for (const part of text.querySelectorAll('strong,span,time,em')) {
-      const content = part.firstChild;
-      if (!part.getClientRects().length || !content?.length) continue;
-      const box = part.getBoundingClientRect();
-      const style = getComputedStyle(part), lineHeight = parseFloat(style.lineHeight);
-      brush.font = style.font;
-      brush.fillStyle = style.color;
-      const metrics = brush.measureText('Mg');
-      const baseline = (lineHeight + metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
-      const lines = new Map();
-      let truncated = false;
-      // Use the browser's wrapping and skip excerpt lines hidden by CSS.
-      for (let i = 0; i < content.length; i++) {
-        range.setStart(content, i);
-        range.setEnd(content, i + 1);
-        const rect = range.getBoundingClientRect();
-        if ((rect.top + rect.bottom) / 2 > box.bottom + 1) { truncated = true; break; }
-        if (!lines.has(rect.top)) lines.set(rect.top, { x: rect.left - origin.left, value: '' });
-        lines.get(rect.top).value += content.textContent[i];
-      }
-      if (truncated && lines.size) {
-        const last = [...lines.values()].at(-1);
-        const available = box.right - origin.left - last.x;
-        last.value = last.value.trimEnd();
-        while (last.value && brush.measureText(last.value).width + 12 > available) {
-          last.value = last.value.slice(0, -1).trimEnd();
-        }
-        last.ellipsis = true;
-      }
-      let y = box.top - origin.top + baseline;
-      for (const line of lines.values()) {
-        const x = Math.round(line.x / pixel) * pixel;
-        const snappedY = Math.round(y / pixel) * pixel;
-        brush.fillText(line.value, x, snappedY);
-        if (line.ellipsis) {
-          const end = x + Math.ceil(brush.measureText(line.value).width / pixel) * pixel;
-          for (let dot = 1; dot <= 3; dot++) brush.fillRect(end + dot * 4 - 2, snappedY - pixel, pixel, pixel);
-        }
-        if (part.classList.contains('note-read')) {
-          brush.fillRect(x, snappedY + 4, brush.measureText(line.value).width, pixel);
-        }
-        y += lineHeight;
-      }
-    }
-    const pixels = brush.getImageData(0, 0, bitmap.width, bitmap.height);
-    for (let i = 3; i < pixels.data.length; i += 4) pixels.data[i] = pixels.data[i] >= 65 ? 255 : 0;
-    brush.putImageData(pixels, 0, 0);
-    if (!bitmap.isConnected) text.append(bitmap);
-    text.classList.add('pixel-handwriting');
-  }
-  let handwritingReady = false;
-  function renderHandwriting() {
-    if (!handwritingReady) return;
-    for (const text of noteBoard.querySelectorAll('.note-handle, .note-open')) pixelHandwriting(text);
-  }
   function place(card) {
     const point = positions[card.dataset.id] || { x: Number(card.dataset.x), y: Number(card.dataset.y) };
     card.style.left = `${12 + Math.max(0, noteBoard.clientWidth - card.offsetWidth - 24) * point.x}px`;
@@ -148,10 +71,6 @@ if (noteBoard) {
   }
   function enhance(card) {
     const handle = card.querySelector('.note-handle'); handle.hidden = false;
-    const note = card.querySelector('.note-open');
-    for (const event of ['pointerenter', 'pointerleave']) {
-      card.addEventListener(event, () => pixelHandwriting(note));
-    }
     let drag = null;
     const point = () => positions[card.dataset.id] ||= { x: Number(card.dataset.x), y: Number(card.dataset.y) };
     handle.addEventListener('keydown', event => {
@@ -229,16 +148,7 @@ if (noteBoard) {
   noteBoard.addEventListener('noteslayout', () => cards.forEach(place));
   if (sand) { modeButtons.forEach(button => button.hidden = false); sand.restore(saved('lf.notes.sand.v1')); updateSandButton(); }
   noteBoard.classList.add('is-interactive'); canvas.hidden = clear.hidden = false; cards.forEach(enhance);
-  new ResizeObserver(() => { const ratio = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(noteBoard.clientWidth * ratio); canvas.height = Math.round(noteBoard.clientHeight * ratio); ctx.setTransform(ratio, 0, 0, ratio, 0, 0); cards.forEach(place); sand?.resize(); drawInk(); renderHandwriting(); }).observe(noteBoard);
-  // Keep the actual note and controls available; rasterize its decorative
-  // handwriting when it approaches the viewport rather than on initial load.
-  const inkObserver = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    inkObserver.disconnect();
-    handwritingReady = true;
-    renderHandwriting();
-  }, { rootMargin: '350px' });
-  inkObserver.observe(noteBoard);
-  document.fonts.ready.then(() => { cards.forEach(place); renderHandwriting(); });
-  new MutationObserver(() => { drawInk(); renderHandwriting(); }).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(() => { const ratio = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(noteBoard.clientWidth * ratio); canvas.height = Math.round(noteBoard.clientHeight * ratio); ctx.setTransform(ratio, 0, 0, ratio, 0, 0); cards.forEach(place); sand?.resize(); drawInk(); }).observe(noteBoard);
+  document.fonts.ready.then(() => cards.forEach(place));
+  new MutationObserver(() => drawInk()).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 }

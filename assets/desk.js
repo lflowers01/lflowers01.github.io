@@ -43,13 +43,16 @@ if (desk) {
   function layout() {
     const notes = [...desk.querySelectorAll('.sticky')], player = items[0], mobile = innerWidth <= 700;
     const gap = 28, width = Math.max(0, ...notes.map(note => note.offsetWidth)), height = Math.max(0, ...notes.map(note => note.offsetHeight));
+    const heading = desk.parentElement.querySelector('.desk-heading');
+    const playerTop = mobile ? (studyLayout ? (heading ? heading.offsetTop + heading.offsetHeight + 24 : 165) : 44) : (studyLayout ? 135 : 56);
     const left = mobile ? Math.max(12, (desk.clientWidth - width) / 2) : player.offsetWidth + (studyLayout ? 180 : 100);
-    const top = mobile ? player.offsetHeight + (studyLayout ? 220 : 110) : (studyLayout ? 185 : 56);
+    const top = mobile ? playerTop + player.offsetHeight + 32 : (studyLayout ? 185 : 56);
     const columns = mobile ? 1 : Math.max(1, Math.min(2, Math.floor((desk.clientWidth - left - 20 + gap) / (width + gap))));
     const rows = Math.ceil(notes.length / columns);
-    desk.style.height = `${Math.max(parseFloat(getComputedStyle(desk).getPropertyValue('--desk-height')), top + rows * (height + gap) + 160)}px`;
-    if (mobile) { player.dataset.x = '.5'; player.dataset.y = studyLayout ? '.22' : '.035'; }
-    else { player.dataset.x = studyLayout ? '.12' : '.04'; player.dataset.y = studyLayout ? '.65' : '.14'; }
+    desk.style.height = `${Math.max(parseFloat(getComputedStyle(desk).getPropertyValue('--desk-height')), top + rows * (height + gap) + (mobile ? 48 : 160))}px`;
+    const playerRangeY = Math.max(1, desk.clientHeight - player.offsetHeight - 32);
+    player.dataset.x = mobile ? '.5' : (studyLayout ? '.12' : '.04');
+    player.dataset.y = String(Math.max(0, Math.min(1, (playerTop - 16) / playerRangeY)));
     if (!valid(saved.ipod) && !player.dataset.moved) positions.ipod = {x:Number(player.dataset.x),y:Number(player.dataset.y)};
     notes.forEach((note, i) => {
       const x = left + i % columns * (width + gap), y = top + Math.floor(i / columns) * (height + gap);

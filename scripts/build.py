@@ -339,7 +339,11 @@ def build():
 
     page("notes/index.html", "Notebook — Lucas Flowers", "Notes on projects, design, and engineering.", reading("Notebook", "Notes on projects, design, and engineering.", f'<ol class="entry-list">{index}</ol>' if index else '<p>More ideas soon.</p>'))
     for note in site["notes"]:
-        body = reading(note["title"], f'<time datetime="{note["date"]}">{note["date"]}</time>', markdown(note["body"]), "/notes/", "All notes")
+        note_fig_tpl = ROOT / f"templates/{note['id']}-figure.html"
+        note_fig = read(f"templates/{note['id']}-figure.html") if note_fig_tpl.is_file() else ""
+        note_data_js = f'<script src="/assets/{note["id"]}-data.js" defer></script>' if (ROOT / f"assets/{note['id']}-data.js").is_file() else ""
+        note_js = f'<script src="/assets/{note["id"]}.js" defer></script>' if (ROOT / f"assets/{note['id']}.js").is_file() else ""
+        body = reading(note["title"], f'<time datetime="{note["date"]}">{note["date"]}</time>', note_fig + markdown(note["body"]) + note_data_js + note_js, "/notes/", "All notes")
         page(f"notes/{note['id']}.html", note["title"] + " — Lucas Flowers", note["excerpt"], body)
     # High-school work: one archive page, listed at the bottom of the projects index, never on the homepage.
     archive = json.loads(read("content/archive.json"))

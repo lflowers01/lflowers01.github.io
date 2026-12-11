@@ -1,4 +1,4 @@
-"""Runtime checks for lazy 3D meshes, buffered portrait reveal, batched ambient canvas, and memoized note handwriting."""
+"""Runtime checks for lazy 3D meshes, buffered portrait reveal, batched ambient canvas, and native sticky-note text."""
 import asyncio
 import os
 from pathlib import Path
@@ -78,9 +78,10 @@ async def run_checks(base: str):
         }""")
         assert 1 <= stroke_calls <= 2, f"Expected 1-2 batched ambient stroke() calls, got {stroke_calls}"
 
-        # 5. Repeat sticky-note pointerenter/pointerleave does not re-run Range character layout.
+        # 5. Sticky notes render native DOM glyphs directly (0 canvas bitmaps and 0 Range character layout calls).
         await desktop.locator("#note-board").scroll_into_view_if_needed()
         await desktop.wait_for_timeout(300)
+        assert await desktop.locator("#note-board .handwriting-bitmap").count() == 0
         range_calls = await desktop.evaluate("""() => {
             const card = document.querySelector('#note-board .sticky');
             card.dispatchEvent(new PointerEvent('pointerenter'));
@@ -112,7 +113,7 @@ def main():
         try:
             time.sleep(0.8)
             asyncio.run(run_checks("http://127.0.0.1:49289"))
-            print("PASS: lazy meshes, buffered portrait reveal, batched ambient art, deferred flower GIF, and memoized handwriting.")
+            print("PASS: lazy meshes, buffered portrait reveal, batched ambient art, deferred flower GIF, and native sticky-note text.")
         finally:
             proc.terminate()
             proc.wait(timeout=5)

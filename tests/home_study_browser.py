@@ -54,7 +54,7 @@ async def main():
         await fresh.wait_for_timeout(700)
         heading = await fresh.locator('.desk-heading').bounding_box()
         player = await fresh.locator('.desk-player').bounding_box()
-        note = await fresh.locator('.sticky').bounding_box()
+        note = await fresh.locator('.sticky').first.bounding_box()
         assert player['y'] >= heading['y'] + heading['height'], 'Player under toolbar'
         assert note['y'] >= player['y'] + player['height'], 'Default note overlaps player'
         await fresh.locator('#draw-mode').tap()
