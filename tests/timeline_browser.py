@@ -63,7 +63,9 @@ async def run_checks(base_url: str):
         assert await wb.is_visible()
         assert await page.locator("#horizonSvg path[data-series]").count() == 4
         assert await page.locator("#spotYear").inner_text() == "2027"
-        assert await page.locator("#spotAge").inner_text() == "Age 19"
+        assert await page.locator("#toggleLucas").count() == 0
+        assert await page.locator("#spotAge").count() == 0
+        assert await page.locator("#spotLucas").count() == 0
         assert await page.locator("#ledgerList [data-year]").count() == 10
         rel_central_2027 = await page.locator("#mRel").inner_text()
 
@@ -94,11 +96,6 @@ async def run_checks(base_url: str):
         scrubbed_yr = int(await page.locator("#spotYear").inner_text())
         assert 2068 <= scrubbed_yr <= 2076, scrubbed_yr
         assert await page.locator('[data-decade="2067"]').get_attribute("aria-selected") == "true"
-
-        await page.locator("#toggleLucas").click()
-        assert await page.locator("#spotAge").is_hidden()
-        await page.locator("#toggleLucas").click()
-        assert await page.locator("#spotAge").is_visible()
 
         # 5. Decade tabs (All 50 years = 50 items), domain filters, inline expand, and search
         await page.locator('[data-decade="all"]').click()

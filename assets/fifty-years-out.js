@@ -14,7 +14,6 @@
     const state = {
       selectedYear: 2027,
       scenario: 'central',
-      showLucas: true,
       decade: '2027',
       tag: 'all',
       query: '',
@@ -32,7 +31,6 @@
     const ledgerEl = document.getElementById('ledgerList');
     const scenarioSub = document.getElementById('scenarioSub');
     const spotYear = document.getElementById('spotYear');
-    const spotAge = document.getElementById('spotAge');
     const spotEra = document.getElementById('spotEra');
     const spotHeadline = document.getElementById('spotHeadline');
     const mRel = document.getElementById('mRel');
@@ -45,7 +43,6 @@
     const dWorld = document.getElementById('dWorld');
     const spotWatch = document.getElementById('spotWatch');
     const spotScenarioNote = document.getElementById('spotScenarioNote');
-    const spotLucas = document.getElementById('spotLucas');
 
     function esc(text) {
       return String(text)
@@ -122,11 +119,6 @@
         const x = xForYear(yt).toFixed(1);
         parts.push(`<text class="ft-axis-lbl" x="${x}" y="190" text-anchor="middle">${yt}</text>`);
       }
-      if (state.showLucas) {
-        const x65 = xForYear(2073).toFixed(1);
-        parts.push(`<line class="ft-bench-line" data-bench x1="${x65}" y1="14" x2="${x65}" y2="172"/>`);
-        parts.push(`<text class="ft-bench-lbl" data-bench x="${(Number(x65) - 5).toFixed(1)}" y="24" text-anchor="end">2073 (Age 65)</text>`);
-      }
 
       const curves = [
         { key: 'rStep', cls: 'ft-s-rel', dash: '' },
@@ -151,8 +143,6 @@
       const m = DATA.scenarios[state.scenario].series[idx];
 
       spotYear.textContent = String(item.year);
-      spotAge.hidden = !state.showLucas;
-      spotAge.textContent = `Age ${item.age}`;
       spotEra.textContent = item.era;
       spotHeadline.textContent = item.headline;
 
@@ -168,10 +158,6 @@
 
       setStrongLine(spotWatch, 'Observable signal:', item.watch);
       renderScenarioNote(item.year);
-      spotLucas.hidden = !state.showLucas;
-      if (state.showLucas) {
-        setStrongLine(spotLucas, 'Purdue AI + ECE benchmark:', item.lucas);
-      }
 
       slider.value = String(state.selectedYear);
       const pct = ((state.selectedYear - 2027) / 49) * 100;
@@ -199,7 +185,7 @@
         }
         if (state.tag !== 'all' && item.tag !== state.tag) return false;
         if (q.length > 0) {
-          const hay = `${item.year} age ${item.age} ${item.era} ${item.headline} ${item.ai} ${item.econ} ${item.life} ${item.world} ${item.watch} ${item.lucas}`.toLowerCase();
+          const hay = `${item.year} ${item.era} ${item.headline} ${item.ai} ${item.econ} ${item.life} ${item.world} ${item.watch}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -212,11 +198,10 @@
 
       ledgerEl.innerHTML = filtered.map(item => {
         const isCur = item.year === state.selectedYear;
-        const ageHtml = state.showLucas ? ` <span class="ft-row-age">Age ${item.age}</span>` : '';
         const expandedHtml = state.expandRows
           ? `<span class="ft-row-expanded"><span><strong>AI:</strong> ${esc(item.ai)}</span><span><strong>Economy:</strong> ${esc(item.econ)}</span><span><strong>Daily life:</strong> ${esc(item.life)}</span><span><strong>World:</strong> ${esc(item.world)}</span></span>`
           : '';
-        return `<button type="button" class="ft-year-row" data-year="${item.year}" aria-current="${isCur ? 'true' : 'false'}"><span class="ft-row-yr">${item.year}${ageHtml}</span><span class="ft-row-head">${esc(item.headline)}</span><span class="ft-row-tag">${esc(TAG_LABELS[item.tag])}</span>${expandedHtml}</button>`;
+        return `<button type="button" class="ft-year-row" data-year="${item.year}" aria-current="${isCur ? 'true' : 'false'}"><span class="ft-row-yr">${item.year}</span><span class="ft-row-head">${esc(item.headline)}</span><span class="ft-row-tag">${esc(TAG_LABELS[item.tag])}</span>${expandedHtml}</button>`;
       }).join('');
     }
 
@@ -287,14 +272,6 @@
         renderSpotlight();
       });
     }
-
-    document.getElementById('toggleLucas').addEventListener('click', event => {
-      state.showLucas = !state.showLucas;
-      event.currentTarget.setAttribute('aria-pressed', String(state.showLucas));
-      renderChart();
-      renderSpotlight();
-      renderLedger();
-    });
 
     document.getElementById('toggleExpandRows').addEventListener('click', event => {
       state.expandRows = !state.expandRows;
