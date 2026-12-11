@@ -342,7 +342,9 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/assets/projects/wowii-399c-disproof.pdf" target="_blank" rel="noopener"', report)
         self.assertIn('href="https://github.com/lflowers01/wowii-399c" target="_blank" rel="noopener"', report)
         self.assertIn('href="https://github.com/lflowers01/wowii-399c/blob/main/Solution.lean" target="_blank" rel="noopener"', report)
-        self.assertIn('Gemini 4 Carbon', report)
+        self.assertIn('Made by Gemini 4 Carbon, orchestrated by Lucas Flowers', report)
+        self.assertIn('was made by <strong>Gemini 4 Carbon</strong>', report)
+        self.assertIn('orchestrated and directed by <strong>Lucas Flowers</strong>', report)
         self.assertIn('JoZfnjtrwC?', report)
         self.assertIn('id="g11-workbench"', report)
         for v in range(11):

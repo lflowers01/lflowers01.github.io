@@ -3,8 +3,8 @@ title: Conjecture 399c
 date: '2026-12-11'
 tag: Formal proof
 status: Lean 4 · Mathlib
-summary: 'Disproved an open graph-theory conjecture from Written on the Wall II at n = 11—after it held across all 11.7M smaller connected graphs—and proved the sharp replacement bound in Lean 4.'
-role: Research & formalization (with Gemini 4 Carbon)
+summary: 'Gemini 4 Carbon (orchestrated by Lucas Flowers) disproved an open graph-theory conjecture from Written on the Wall II at n = 11—after it held across all 11.7M smaller connected graphs—and proved the sharp replacement bound in Lean 4.'
+role: Made by Gemini 4 Carbon, orchestrated by Lucas Flowers
 repo: https://github.com/lflowers01/wowii-399c
 image: /assets/projects/wowii-399c.webp
 image_alt: Structural diagram of the 11-vertex, 31-edge counterexample graph G11 with 5-vertex 2-dominating set {0, 1, 2, 3, 10} refuting Conjecture 399c (5 > 14/3) and meeting the repaired bound WP + |M| = 5
@@ -49,8 +49,8 @@ Both main theorems are verified from scratch in Lean `v4.36.0` against Mathlib `
 - [`Challenge.lean`](https://github.com/lflowers01/wowii-399c/blob/main/Challenge.lean) imports Mathlib and copies `IsKDominating`, `kDominationNumber`, `degreeSequence` and `indepNeighborsCard` verbatim from `google-deepmind/formal-conjectures` (`85d07e565cad`).
 - [`Solution.lean`](https://github.com/lflowers01/wowii-399c/blob/main/Solution.lean) proves `WrittenOnTheWallII.GraphConjecture399c.conjecture399c` (the exact negation of the benchmark statement) and `repaired_conjecture399c` with **zero `sorry`**, **zero `native_decide`**, and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited with [`leanprover/comparator`](https://github.com/leanprover/comparator) and packaged with `formalization.yaml` metadata.
 
-## Collaboration & prior work
+## Credits & prior work
 
-I developed this proof alongside **Gemini 4 Carbon** in Google Antigravity (`T3 Code`). I set the problem target, verification rules and formalization standards while working with the model to search candidate constructions, find the extremal 31-edge witness *G*₁₁ and infinite family *H*ₚ, prove the repaired bound in Lean 4, and cross-check the kernel artifacts.
+Everything in this repository—candidate survey, construction of the extremal 31-edge counterexample *G*₁₁ and infinite family *H*ₚ, discovery of the sharp replacement bound, Lean 4 formalization, multi-kernel audit, and typeset manuscript—was made by **Gemini 4 Carbon** in Google Antigravity (`T3 Code`), orchestrated and directed by **Lucas Flowers**.
 
 In prior informal work, DeLaViña and Pepper (*Congressus Numerantium* 213, 2012, Corollary 2.2) proved *γ*₂(*G*) ≤ *WP*(*G*ᶜ) + 1 via 2-independence and Favaron's inequality without connecting it to Conjecture 399c, and the AI Village `graffiti-verification` archive (August 2026) posted an unformalized Python check on a sparser 15-edge 11-vertex counterexample (`J?AAD?c{Ds?`, where *γ*₂ = 7 < 8 = *WP* + |*M*| is not tight). Neither had been formalized in a proof assistant; *G*₁₁ gives the first machine-checked resolution while simultaneously witnessing tightness of the repaired bound.
