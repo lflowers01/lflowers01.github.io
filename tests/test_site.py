@@ -326,6 +326,41 @@ class SiteTests(unittest.TestCase):
         self.assertRegex(home, r'href="/assets/site\.css\?v=[0-9a-f]{8}"')
         self.assertRegex(home, r'src="/assets/plan/demo-art\.js\?v=[0-9a-f]{8}"')
 
+    def test_wowii_399c_formal_proof_project(self):
+        dist = ROOT / "dist"
+        home = (dist / "index.html").read_text(encoding="utf-8")
+        projects = (dist / "projects/index.html").read_text(encoding="utf-8")
+        report_path = dist / "projects/wowii-399c.html"
+        self.assertTrue(report_path.is_file())
+        report = report_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/wowii-399c</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing in (home, projects):
+            self.assertIn('href="/projects/wowii-399c"', listing)
+            self.assertLess(listing.index('href="/projects/ai-tools"'), listing.index('href="/projects/wowii-399c"'))
+            self.assertIn('src="/assets/projects/wowii-399c.webp"', listing)
+        self.assertTrue((dist / "assets/projects/wowii-399c-disproof.pdf").is_file())
+        self.assertIn('href="/assets/projects/wowii-399c-disproof.pdf" target="_blank" rel="noopener"', report)
+        self.assertIn('href="https://github.com/lflowers01/wowii-399c" target="_blank" rel="noopener"', report)
+        self.assertIn('href="https://github.com/lflowers01/wowii-399c/blob/main/Solution.lean" target="_blank" rel="noopener"', report)
+        self.assertIn('Gemini 4 Carbon', report)
+        self.assertIn('JoZfnjtrwC?', report)
+        self.assertIn('id="g11-workbench"', report)
+        for v in range(11):
+            self.assertIn(f'data-vertex="{v}"', report)
+        expected_edges = [
+            (0, 1), (0, 2), (0, 5), (0, 6), (0, 7), (0, 8), (0, 9),
+            (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9),
+            (2, 4), (2, 5), (2, 6), (2, 7), (2, 8),
+            (3, 6), (3, 7), (3, 8), (4, 9),
+            (5, 6), (5, 7), (5, 8), (5, 9),
+            (6, 9), (6, 10), (7, 8), (7, 9), (8, 9),
+        ]
+        for u, v in expected_edges:
+            self.assertIn(f'data-edge="{u}-{v}"', report)
+        self.assertRegex(report, r'src="/assets/wowii-399c\.js\?v=[0-9a-f]{8}"')
+        for other in ("index.html", "about.html", "websites.html", "projects/ai-tools.html"):
+            self.assertNotIn("/assets/wowii-399c.js", (dist / other).read_text(encoding="utf-8"))
+
 
 class CounterTests(unittest.TestCase):
     def setUp(self):

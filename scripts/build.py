@@ -273,7 +273,9 @@ def build():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title><link rel="canonical" href="{escape(canonical)}">{metadata}{profile}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers — notebook" href="/feed.xml"><link rel="preload" href="/assets/plan/DepartureMono-1.500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/flower.js" defer></script>{'<script src="/assets/notebook.js" defer></script><script src="/assets/plan/demo-photo.js" defer></script><script src="/assets/music.js" defer></script><script src="/assets/photos.js" defer></script>' if home else ''}</head>
 <body data-theme="oled" id="top" data-home="{str(home).lower()}" data-counter="{escape(site['counterEndpoint'],quote=True)}"><a class="skip" href="#main">Skip to content</a><canvas id="ambient-art" class="art-field ambient-art" aria-hidden="true"></canvas>{header.replace(nav, nav + ' aria-current="page"') if nav else header}{body}{footer}</body></html>''', urlsplit(base).hostname)
 
-    def project_card(project, link_label="Read the build notes", eager=False):
+    def project_card(project, link_label=None, eager=False):
+        if link_label is None:
+            link_label = "Read the proof" if project.get("tag") == "Formal proof" else "Read the build notes"
         visual = f'<div class="project-visual">{responsive_img(project["image"], "", sizes="(max-width: 700px) 90vw, 580px", eager=eager)}</div>' if project['image'] else ''
         card_class = 'project-card' if visual else 'project-card project-card-text'
         metadata = f"{escape(project['status'])} / {project['date'][:4]}" if project["date"] else escape(project["status"])
@@ -373,8 +375,10 @@ def build():
             .replace('<body data-theme=', '<body data-home-study data-theme='))
     for project in site["projects"]:
         meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''}</dl>'
-        shot = f'<figure class="project-shot">{responsive_img(project["image"], project["imageAlt"], sizes="(max-width: 700px) 92vw, 838px", eager=True)}</figure>' if project.get("image") else ""
-        content = meta + shot + markdown(project["body"]) + (f'<p><a href="{escape(project["repo"], quote=True)}" target="_blank" rel="noopener">Source ↗</a></p>' if project["repo"] else "")
+        figure_tpl = ROOT / f"templates/{project['id']}-figure.html"
+        shot = read(f"templates/{project['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(project["image"], project["imageAlt"], sizes="(max-width: 700px) 92vw, 838px", eager=True)}</figure>' if project.get("image") else "")
+        extra_js = f'<script src="/assets/{project["id"]}.js" defer></script>' if (ROOT / f"assets/{project['id']}.js").is_file() else ""
+        content = meta + shot + markdown(project["body"]) + (f'<p><a href="{escape(project["repo"], quote=True)}" target="_blank" rel="noopener">Source ↗</a></p>' if project["repo"] else "") + extra_js
         page(f"projects/{project['id']}.html", project["title"] + " — Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"))
 
     page("about.html", "About — Lucas Flowers", "Lucas Flowers, AI major at Purdue University, minoring in electrical and computer engineering.", reading("Hi, I'm Lucas.", "Artificial Intelligence at Purdue University, minoring in electrical and computer engineering.", '''<figure class="about-portrait"><img src="/assets/portrait.webp" width="420" height="630" alt="Lucas Flowers"></figure>
@@ -412,7 +416,7 @@ def build():
             return m.group(0)
         return re.sub(r'\b(href|src)="(/assets/[^"?#]+)"', sub, html)
 
-    skip_dist = {"assets/plan/portrait-original.png", "assets/photos/boiler-up.png", "assets/fonts/Kalam-Regular.ttf", "assets/plan/demo.js", "assets/plan/demo.css"}
+    skip_dist = {"assets/plan/portrait-original.png", "assets/photos/boiler-up.png", "assets/fonts/Kalam-Regular.ttf", "assets/plan/demo.js", "assets/plan/demo.css", "assets/plan/Resume.pdf", "assets/plan/CV.pdf"}
     # Only replace this builder's dedicated output directory.
     assert OUT.resolve() == ROOT.resolve() / "dist"
     if OUT.exists():
@@ -425,7 +429,7 @@ def build():
     for asset in (ROOT / "assets").rglob("*"):
         if asset.relative_to(ROOT).as_posix() in skip_dist:
             continue
-        if asset.is_file() and (asset.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".woff2", ".ttf", ".css", ".js", ".txt"} or asset.parent.name == "archive"):
+        if asset.is_file() and (asset.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".woff2", ".ttf", ".css", ".js", ".txt", ".pdf"} or asset.parent.name == "archive"):
             dest = OUT / asset.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, dest)
