@@ -54,7 +54,8 @@ class ArtField {
   constructor(canvas) {
     this.canvas = canvas; this.ctx = canvas.getContext('2d');
     this.visible = false; this.activeUntil = 0; this.events = []; this.marks = new Map();
-    this.pointer = null; this.previous = null; this.down = false; this.width = 1; this.height = 1;
+    const initRect = canvas.getBoundingClientRect();
+    this.pointer = null; this.previous = null; this.down = false; this.width = initRect.width || 1; this.height = initRect.height || 1;
     this.pointerStrength = 0; this.pointerTarget = 0; this.lastPointerFrame = 0;
     this.objectRotation = { yaw: 0, pitch: 0 }; this.objectDrag = null; this.objectGeometry = null;
     this.spinPhase = 0; this.lastSpinFrame = 0;
@@ -238,7 +239,9 @@ class ArtField {
   }
   objectField(now, cell) {
     const width = this.width, height = this.height, cols = Math.ceil(width / cell), rows = Math.ceil(height / cell);
-    const light = new Float32Array(cols * rows), depth = new Float32Array(cols * rows).fill(-10);
+    const totalCells = cols * rows;
+    const light = this._lightBuf?.length === totalCells ? (this._lightBuf.fill(0), this._lightBuf) : (this._lightBuf = new Float32Array(totalCells));
+    const depth = this._depthBuf?.length === totalCells ? (this._depthBuf.fill(-10), this._depthBuf) : (this._depthBuf = new Float32Array(totalCells).fill(-10));
     if (this.error) {
       const bitmap = ['10001  01110  10001', '10001  10001  10001', '10001  10001  10001', '11111  10001  11111', '00001  10001  00001', '00001  10001  00001', '00001  01110  00001'];
       const scale = Math.max(1, Math.floor(Math.min(cols * .8 / bitmap[0].length, rows * .35 / bitmap.length)));
@@ -279,10 +282,20 @@ class ArtField {
       if (d > depth[index]) { depth[index] = d; light[index] = value; }
     };
     if (this.multiForm && this.objectType) {
-      for (const [x,y,z,nx,ny,nz,outer] of studyForms[this.objectType].points) {
-        const normalX = nx*ca+nz*sa, normalZ = -nx*sa+nz*ca;
-        const shade = outer ? .48+.22*(z+.9)/1.8 : .22+.72*Math.max(0,normalX*.35+ny*.45+normalZ*.65);
-        project(x,y,z,shade,outer);
+      const pts = studyForms[this.objectType].flatPoints || studyForms[this.objectType].points;
+      if (pts instanceof Float32Array) {
+        for (let i = 0; i < pts.length; i += 7) {
+          const x = pts[i], y = pts[i + 1], z = pts[i + 2], nx = pts[i + 3], ny = pts[i + 4], nz = pts[i + 5], outer = pts[i + 6] > .5;
+          const normalX = nx * ca + nz * sa, normalZ = -nx * sa + nz * ca;
+          const shade = outer ? .48 + .22 * (z + .9) / 1.8 : .22 + .72 * Math.max(0, normalX * .35 + ny * .45 + normalZ * .65);
+          project(x, y, z, shade, outer);
+        }
+      } else {
+        for (const [x, y, z, nx, ny, nz, outer] of pts) {
+          const normalX = nx * ca + nz * sa, normalZ = -nx * sa + nz * ca;
+          const shade = outer ? .48 + .22 * (z + .9) / 1.8 : .22 + .72 * Math.max(0, normalX * .35 + ny * .45 + normalZ * .65);
+          project(x, y, z, shade, outer);
+        }
       }
     } else {
       const tubeLight = tubeAngles.map(([v]) => Math.cos(v + angle) * .55);
@@ -359,20 +372,56 @@ class ArtField {
       const elapsed = Math.min(100, now - (this.lastPointerFrame || now));
       this.lastPointerFrame = now;
       this.pointerStrength += (this.pointerTarget - this.pointerStrength) * (1 - Math.exp(-elapsed / 150));
-      for (let y = 4; y < height; y += cell) for (let x = 4; x < width; x += cell) {
-        const distance = this.pointer ? Math.hypot(x - this.pointer.x, (y - this.pointer.y) * (this.header ? .5 : 1)) : 1000;
-        const influence = Math.max(0, 1 - distance / (this.header ? 180 : 160)) * this.pointerStrength;
-        const noise = .5 + .22 * Math.sin(x * .017 + y * .013 + time) + .18 * Math.sin(x * .005 - y * .019 - time * .7);
-        const breath = .83 + .17 * Math.sin(time * .8);
-        if (this.header) {
-          const t = Math.max(0, Math.min(1, (y / height - .08) / .72));
-          const fade = 1 - t * t * (3 - 2 * t);
-          ctx.globalAlpha = (.14 + noise * .10 + influence * .28) * fade * breath;
-        } else {
+      const breath = .83 + .17 * Math.sin(time * .8);
+      if (this.ambient) {
+        const audioMul = 1 + audioLevel * .14;
+        const hiAlpha = .035 * breath * audioMul, loAlpha = .008 * audioMul;
+        const hasPtr = Boolean(this.pointer) && this.pointerStrength > .002;
+        const px = hasPtr ? this.pointer.x : -9999, py = hasPtr ? this.pointer.y : -9999;
+        const hiCoords = [], loCoords = [];
+        for (let y = 4; y < height; y += cell) for (let x = 4; x < width; x += cell) {
+          const noise = .5 + .22 * Math.sin(x * .017 + y * .013 + time) + .18 * Math.sin(x * .005 - y * .019 - time * .7);
           const threshold = (bayer[(Math.floor(y / cell) % 4) * 4 + Math.floor(x / cell) % 4] + .5) / 16;
-          ctx.globalAlpha = (noise > threshold ? .035 * breath : .008) * (1 + audioLevel * .14) + influence * hoverBrightness;
+          if (hasPtr) {
+            const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+            if (d2 < 25600) {
+              const influence = (1 - Math.sqrt(d2) / 160) * this.pointerStrength;
+              ctx.globalAlpha = (noise > threshold ? hiAlpha : loAlpha) + influence * hoverBrightness;
+              if (ctx.globalAlpha > .005) cross(ctx, x, y, 2.5);
+              continue;
+            }
+          }
+          if (noise > threshold) hiCoords.push(x, y);
+          else loCoords.push(x, y);
         }
-        if (ctx.globalAlpha > .005) cross(ctx, x, y, this.header ? 2 + influence * 2 : 2.5);
+        if (loCoords.length && loAlpha > .005) {
+          ctx.globalAlpha = loAlpha; ctx.beginPath();
+          for (let i = 0; i < loCoords.length; i += 2) {
+            const x = loCoords[i], y = loCoords[i + 1];
+            ctx.moveTo(x - 1.25, y - 1.25); ctx.lineTo(x + 1.25, y + 1.25);
+            ctx.moveTo(x + 1.25, y - 1.25); ctx.lineTo(x - 1.25, y + 1.25);
+          }
+          ctx.stroke();
+        }
+        if (hiCoords.length && hiAlpha > .005) {
+          ctx.globalAlpha = hiAlpha; ctx.beginPath();
+          for (let i = 0; i < hiCoords.length; i += 2) {
+            const x = hiCoords[i], y = hiCoords[i + 1];
+            ctx.moveTo(x - 1.25, y - 1.25); ctx.lineTo(x + 1.25, y + 1.25);
+            ctx.moveTo(x + 1.25, y - 1.25); ctx.lineTo(x - 1.25, y + 1.25);
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1; return;
+      }
+      for (let y = 4; y < height; y += cell) for (let x = 4; x < width; x += cell) {
+        const distance = this.pointer ? Math.hypot(x - this.pointer.x, (y - this.pointer.y) * .5) : 1000;
+        const influence = Math.max(0, 1 - distance / 180) * this.pointerStrength;
+        const noise = .5 + .22 * Math.sin(x * .017 + y * .013 + time) + .18 * Math.sin(x * .005 - y * .019 - time * .7);
+        const t = Math.max(0, Math.min(1, (y / height - .08) / .72));
+        const fade = 1 - t * t * (3 - 2 * t);
+        ctx.globalAlpha = (.14 + noise * .10 + influence * .28) * fade * breath;
+        if (ctx.globalAlpha > .005) cross(ctx, x, y, 2 + influence * 2);
       }
       ctx.globalAlpha = 1; return;
     }

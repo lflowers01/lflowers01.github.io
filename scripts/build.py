@@ -1,11 +1,13 @@
 """Build the static site with Python 3.11+. No third-party dependencies."""
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
+import hashlib
 from html import escape
 import json
 from pathlib import Path
 import re
 import shutil
+import struct
 from urllib.parse import quote, urlsplit
 import xml.etree.ElementTree as ET
 from markdown_it import MarkdownIt
@@ -41,6 +43,43 @@ def public_path(path):
 
 def clean_links(html):
     return re.sub(r'(href="/[^"#?]*?)\.html(?=[#?"])', r'\1', html)
+
+
+def image_size(path):
+    data = (ROOT / path.lstrip("/")).read_bytes()
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return struct.unpack(">II", data[16:24])
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return struct.unpack("<HH", data[6:10])
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8 ":
+            w, h = struct.unpack("<HH", data[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if chunk == b"VP8L":
+            bits = struct.unpack("<I", data[21:25])[0]
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if chunk == b"VP8X":
+            return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+    if data.startswith(b"\xff\xd8"):
+        i = 2
+        while i < len(data) - 9:
+            while i < len(data) and data[i] != 0xFF:
+                i += 1
+            while i < len(data) and data[i] == 0xFF:
+                i += 1
+            if i >= len(data):
+                break
+            marker = data[i]
+            i += 1
+            if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+                continue
+            length = struct.unpack(">H", data[i:i + 2])[0]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3):
+                h, w = struct.unpack(">HH", data[i + 3:i + 7])
+                return w, h
+            i += length
+    raise ValueError(f"Unsupported image header: {path}")
 
 
 CREDENTIAL_GROUPS = (("now", "Now at"), ("previously", "Previously at"))
@@ -146,6 +185,33 @@ def build():
     assert site["tracks"] and all(isinstance(t["id"], int) and t["id"] > 0 for t in site["tracks"])
     assert all(urlsplit(t["url"]).scheme == "https" and urlsplit(t["url"]).hostname == "soundcloud.com" for t in site["tracks"])
 
+    asset_hashes = {}
+    def ver(path):
+        if path not in asset_hashes:
+            fp = ROOT / path.lstrip("/")
+            if not fp.is_file():
+                return path
+            asset_hashes[path] = hashlib.sha256(fp.read_bytes()).hexdigest()[:8]
+        return f"{path}?v={asset_hashes[path]}"
+
+    demo_css = read("assets/plan/demo.css").replace("url(DepartureMono-1.500.woff2)", f"url('{ver('/assets/plan/DepartureMono-1.500.woff2')}')")
+    site_css_out = (
+        read("assets/site.css")
+        .replace("@import url('/assets/plan/demo.css');", demo_css, 1)
+        .replace("url('/assets/fonts/Kalam-Regular.woff2')", f"url('{ver('/assets/fonts/Kalam-Regular.woff2')}')")
+    )
+    site_css_ver = "/assets/site.css?v=" + hashlib.sha256(site_css_out.encode("utf-8")).hexdigest()[:8]
+
+    def responsive_img(src, alt, sizes="(max-width: 700px) 92vw, 640px", eager=False):
+        w, h = image_size(src)
+        stem = Path(src).stem
+        p800, pfull = f"/assets/responsive/{stem}-800w.webp", f"/assets/responsive/{stem}-{w}w.webp"
+        srcset = ""
+        if (ROOT / p800.lstrip("/")).is_file() and (ROOT / pfull.lstrip("/")).is_file():
+            srcset = f' srcset="{ver(p800)} 800w, {ver(pfull)} {w}w" sizes="{sizes}"'
+        loading = ' fetchpriority="high" decoding="async"' if eager else ' loading="lazy" decoding="async"'
+        return f'<img src="{escape(src, quote=True)}"{srcset} width="{w}" height="{h}" alt="{escape(alt, quote=True)}"{loading}>'
+
     photo_labels = json.loads(read("content/photos.json"))
     featured = photo_labels.pop("_featured", [])
     photos = []
@@ -154,7 +220,15 @@ def build():
             continue
         label = photo_labels.get(image.name, {})
         caption = label.get("caption", image.stem.replace("-", " ").replace("_", " ").capitalize())
-        photos.append({"id": image.name, "src": "/assets/photos/" + quote(image.name), "caption": caption, "alt": label.get("alt", caption)})
+        src = "/assets/photos/" + quote(image.name)
+        entry = {"id": image.name, "src": src, "caption": caption, "alt": label.get("alt", caption)}
+        for tw in (600, 250):
+            cand = f"/assets/responsive/{image.stem}-{tw}w.webp"
+            if (ROOT / cand.lstrip("/")).is_file():
+                ow, _ = image_size(src)
+                entry["srcset"] = f"{ver(cand)} {tw}w, {src} {ow}w" if ow > tw else f"{ver(cand)} {tw}w"
+                break
+        photos.append(entry)
     if featured:
         by_id = {p["id"]: p for p in photos}
         missing = [f for f in featured if f not in by_id]
@@ -196,11 +270,11 @@ def build():
                     f'<meta property="og:url" content="{escape(canonical, quote=True)}"><meta name="twitter:card" content="summary">'
                     f'<meta name="twitter:title" content="{escape(title, quote=True)}"><meta name="twitter:description" content="{escape(description, quote=True)}">')
         pages[path] = external_links(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title><link rel="canonical" href="{escape(canonical)}">{metadata}{profile}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers — notebook" href="/feed.xml"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/notebook.js" defer></script><script src="/assets/flower.js" defer></script>{'<script src="/assets/plan/demo-photo.js" defer></script><script src="/assets/music.js" defer></script><script src="/assets/photos.js" defer></script>' if home else ''}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title><link rel="canonical" href="{escape(canonical)}">{metadata}{profile}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers — notebook" href="/feed.xml"><link rel="preload" href="/assets/plan/DepartureMono-1.500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/flower.js" defer></script>{'<script src="/assets/notebook.js" defer></script><script src="/assets/plan/demo-photo.js" defer></script><script src="/assets/music.js" defer></script><script src="/assets/photos.js" defer></script>' if home else ''}</head>
 <body data-theme="oled" id="top" data-home="{str(home).lower()}" data-counter="{escape(site['counterEndpoint'],quote=True)}"><a class="skip" href="#main">Skip to content</a><canvas id="ambient-art" class="art-field ambient-art" aria-hidden="true"></canvas>{header.replace(nav, nav + ' aria-current="page"') if nav else header}{body}{footer}</body></html>''', urlsplit(base).hostname)
 
-    def project_card(project, link_label="Read the build notes"):
-        visual = f'<div class="project-visual"><img src="{escape(project["image"],quote=True)}" alt="" loading="lazy"></div>' if project['image'] else ''
+    def project_card(project, link_label="Read the build notes", eager=False):
+        visual = f'<div class="project-visual">{responsive_img(project["image"], "", sizes="(max-width: 700px) 90vw, 580px", eager=eager)}</div>' if project['image'] else ''
         card_class = 'project-card' if visual else 'project-card project-card-text'
         metadata = f"{escape(project['status'])} / {project['date'][:4]}" if project["date"] else escape(project["status"])
         return f'''<a class="{card_class}" href="/projects/{project['id']}.html">{visual}<div class="project-card-copy"><span class="small-note">{f'<span class="project-tag">{escape(project["tag"])}</span>' if project['tag'] else ''}{metadata}</span><h3>{escape(project['title'])}</h3><p>{escape(project['summary'])}</p><span class="report-link">{escape(link_label)}</span></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
@@ -229,8 +303,8 @@ def build():
             raise ValueError(f"content/credentials.json: logo does not exist: {e['logo']}")
     home_values['credentials'] = credentials_html(credentials)
     websites = json.loads(read("content/websites.json"))
-    def shot_img(w):
-        return f'<img src="{w["image"]}" width="1200" height="750" alt="{escape(w["alt"], quote=True)}" loading="lazy">'
+    def shot_img(w, eager=False):
+        return responsive_img(w["image"], w["alt"], sizes="(max-width: 700px) 90vw, 637px", eager=eager)
     home_values['site-list'] = ''.join(f'<a class="site-item" href="{w["url"]}">{shot_img(w)}<span class="site-meta">{w["domain"]} ↗</span><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p></a>' for w in websites if w["home"])
     tools_project = {
         "id": "ai-tools", "title": "AI tools", "tag": "Collection", "image": "", "status": "", "date": "",
@@ -271,13 +345,14 @@ def build():
         assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", entry["id"])
         assert all(link["url"].startswith(("https://", "/assets/archive/")) for link in entry["links"])
     def archive_entry(entry):
-        shot = f'<figure class="project-shot"><img src="/assets/archive/{entry["id"]}.jpg" alt="Screenshot of {escape(entry["title"], quote=True)}" loading="lazy"></figure>' if (ROOT / f"assets/archive/{entry['id']}.jpg").exists() else ""
+        slug, entry_title = entry["id"], entry["title"]
+        shot = f'<figure class="project-shot">{responsive_img(f"/assets/archive/{slug}.jpg", f"Screenshot of {entry_title}", sizes="(max-width: 700px) 92vw, 638px")}</figure>' if (ROOT / f"assets/archive/{slug}.jpg").exists() else ""
         links = " · ".join(f'<a href="{escape(l["url"], quote=True)}"{" target=\"_blank\" rel=\"noopener\"" if l["url"].startswith("https://") else ""}>{escape(l["label"])} ↗</a>' for l in entry["links"])
         return f'<section class="archive-entry" id="{entry["id"]}"><h2>{escape(entry["title"])}</h2><p class="archive-period">{escape(entry["period"])}</p>{shot}' + "".join(f"<p>{escape(t)}</p>" for t in entry["paragraphs"]) + (f"<p>{links}</p>" if links else "") + "</section>"
     page("projects/archive.html", "High school archive — Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
     archive_list = f'<details class="archive-list"><summary><h2>High school archive</h2><span class="archive-count">{len(archive)} projects</span></summary><p>Earlier work, kept for the record. Select a project to read about it.</p><ol class="entry-list">' + "".join(f'<li><a href="/projects/archive.html#{e["id"]}"><time>{escape(e["period"])}</time><h3>{escape(e["title"])}</h3><p>{escape(e["summary"])}</p><span class="row-arrow" aria-hidden="true">→</span></a></li>' for e in archive) + "</ol></details>"
     tools_card = project_card(tools_project, "Browse the tools")
-    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + "".join(map(project_card, standalone_projects)) + archive_list))
+    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + "".join(project_card(p, eager=(i == 0)) for i, p in enumerate(standalone_projects)) + archive_list))
     tools_intro = "Tools I built for AI agents and everyday work. Each one lives on GitHub with its own instructions."
     tool_filters = "".join(
         f'<button type="button" data-tool-filter="{kind}" aria-pressed="{str(kind == "all").lower()}">{label}</button>'
@@ -288,7 +363,7 @@ def build():
     })
     page("projects/ai-tools.html", "AI tools — Lucas Flowers", tools_intro,
          reading("AI tools", tools_intro, tools_content, "/projects/", "All projects"))
-    site_rows = ''.join(f'<li><a class="web-row" href="{w["url"]}"><div><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p><span class="site-meta">{w["domain"]} ↗</span></div>{shot_img(w)}</a></li>' for w in websites)
+    site_rows = ''.join(f'<li><a class="web-row" href="{w["url"]}"><div><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p><span class="site-meta">{w["domain"]} ↗</span></div>{shot_img(w, eager=(idx == 0))}</a></li>' for idx, w in enumerate(websites))
     page("websites.html", "Websites — Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
     page("ai.html", "AI help — Lucas Flowers", "AI help for your team: one working session on a real task, a one-page plan, and no personal data in AI tools.", read("templates/ai.html"))
     for client_page in ('websites.html', 'ai.html'):
@@ -298,7 +373,7 @@ def build():
             .replace('<body data-theme=', '<body data-home-study data-theme='))
     for project in site["projects"]:
         meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''}</dl>'
-        shot = f'<figure class="project-shot"><img src="{escape(project["image"],quote=True)}" alt="{escape(project["imageAlt"], quote=True)}" loading="lazy"></figure>' if project.get("image") else ""
+        shot = f'<figure class="project-shot">{responsive_img(project["image"], project["imageAlt"], sizes="(max-width: 700px) 92vw, 838px", eager=True)}</figure>' if project.get("image") else ""
         content = meta + shot + markdown(project["body"]) + (f'<p><a href="{escape(project["repo"], quote=True)}" target="_blank" rel="noopener">Source ↗</a></p>' if project["repo"] else "")
         page(f"projects/{project['id']}.html", project["title"] + " — Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"))
 
@@ -325,6 +400,19 @@ def build():
     #  #   #      #
     #   ###       #</pre></noscript></main></body></html>'''
 
+    def version_tags(html):
+        def sub(m):
+            attr, asset_path = m.group(1), m.group(2)
+            if asset_path == "/assets/site.css":
+                return f'{attr}="{site_css_ver}"'
+            if asset_path == "/assets/favicon.png":
+                return m.group(0)
+            if asset_path.endswith((".css", ".js", ".woff2")) and (ROOT / asset_path.lstrip("/")).is_file():
+                return f'{attr}="{ver(asset_path)}"'
+            return m.group(0)
+        return re.sub(r'\b(href|src)="(/assets/[^"?#]+)"', sub, html)
+
+    skip_dist = {"assets/plan/portrait-original.png", "assets/photos/boiler-up.png", "assets/fonts/Kalam-Regular.ttf", "assets/plan/demo.js", "assets/plan/demo.css"}
     # Only replace this builder's dedicated output directory.
     assert OUT.resolve() == ROOT.resolve() / "dist"
     if OUT.exists():
@@ -333,12 +421,15 @@ def build():
     for path, html in pages.items():
         dest = OUT / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(clean_links(html), encoding="utf-8")
+        dest.write_text(version_tags(clean_links(html)), encoding="utf-8")
     for asset in (ROOT / "assets").rglob("*"):
+        if asset.relative_to(ROOT).as_posix() in skip_dist:
+            continue
         if asset.is_file() and (asset.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".woff2", ".ttf", ".css", ".js", ".txt"} or asset.parent.name == "archive"):
             dest = OUT / asset.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, dest)
+    (OUT / "assets/site.css").write_text(site_css_out, encoding="utf-8")
     shutil.copyfile(ROOT / "assets/plan/Resume.pdf", OUT / "Resume.pdf")
     shutil.copyfile(ROOT / "assets/plan/CV.pdf", OUT / "CV.pdf")
     shutil.copyfile(ROOT / "assets/favicon.ico", OUT / "favicon.ico")

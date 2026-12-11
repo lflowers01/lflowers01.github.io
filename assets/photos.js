@@ -31,7 +31,7 @@ if (photoDrawer) {
     const image = document.createElement('img'), caption = document.createElement('figcaption');
     frame.dataset.photo = photo.id; frame.tabIndex = 0;
     frame.setAttribute('aria-label', `${photo.caption}. Move photo with arrow keys.`);
-    image.src = photo.src; image.draggable = false;
+    image.src = photo.src; if (photo.srcset) { image.srcset = photo.srcset; image.sizes = '(max-width: 700px) 32vw, 266px'; } image.loading = 'lazy'; image.draggable = false;
     link.type = 'button'; link.className = 'photo-open'; link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-label', `View ${photo.caption}`);
     link.addEventListener('click', () => {

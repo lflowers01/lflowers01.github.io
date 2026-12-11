@@ -35,6 +35,11 @@ class Links(HTMLParser):
         for key in ("href", "src"):
             if attrs.get(key):
                 self.links.append(attrs[key])
+        if attrs.get("srcset"):
+            for candidate in attrs["srcset"].split(","):
+                url = candidate.strip().split()[0]
+                if url:
+                    self.links.append(url)
 
 
 class SiteTests(unittest.TestCase):
@@ -265,6 +270,61 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("/notes/a-place-to-leave-things", home)
         ET.parse(ROOT / "dist/sitemap.xml")
         self.assertEqual(markdown('<script>alert(1)</script>'), '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>')
+
+    def test_critical_css_subset_fonts_and_pruned_dist(self):
+        dist = ROOT / "dist"
+        site_css = (dist / "assets/site.css").read_text(encoding="utf-8")
+        self.assertNotIn("@import", site_css)
+        self.assertIn("/assets/plan/DepartureMono-1.500.woff2", site_css)
+        for page_rel in ("index.html", "websites.html", "ai.html", "projects/ai-tools.html"):
+            html = (dist / page_rel).read_text(encoding="utf-8")
+            self.assertRegex(html, r'<link rel="preload" href="/assets/plan/DepartureMono-1\.500\.woff2[^"]*" as="font" type="font/woff2" crossorigin>')
+        kalam = (dist / "assets/fonts/Kalam-Regular.woff2").read_bytes()
+        departure = (dist / "assets/plan/DepartureMono-1.500.woff2").read_bytes()
+        self.assertEqual(kalam[:4], b"wOF2")
+        self.assertEqual(departure[:4], b"wOF2")
+        self.assertLess(len(kalam), 45_000)
+        self.assertLess(len(departure), 12_000)
+        for unreferenced in ("assets/plan/portrait-original.png", "assets/photos/boiler-up.png", "assets/fonts/Kalam-Regular.ttf", "assets/plan/demo.js"):
+            self.assertFalse((dist / unreferenced).exists(), unreferenced)
+
+    def test_responsive_images_intrinsic_dimensions_and_script_scoping(self):
+        dist = ROOT / "dist"
+        for page_rel in ("index.html", "websites.html", "projects/index.html", "projects/academic-dashboard.html", "projects/archive.html"):
+            parser = Links()
+            parser.feed((dist / page_rel).read_text(encoding="utf-8"))
+            for img in parser.images:
+                if not img.get("src"):
+                    continue
+                self.assertTrue(img.get("width", "").isdigit() and int(img["width"]) > 0, (page_rel, img))
+                self.assertTrue(img.get("height", "").isdigit() and int(img["height"]) > 0, (page_rel, img))
+        for lead_page in ("websites.html", "projects/index.html", "projects/academic-dashboard.html"):
+            parser = Links()
+            parser.feed((dist / lead_page).read_text(encoding="utf-8"))
+            content_imgs = [img for img in parser.images if img.get("src", "").startswith(("/assets/projects/", "/assets/archive/"))]
+            self.assertTrue(content_imgs, lead_page)
+            first = content_imgs[0]
+            self.assertNotEqual(first.get("loading"), "lazy", lead_page)
+            self.assertEqual(first.get("fetchpriority"), "high", lead_page)
+            self.assertRegex(first.get("srcset", ""), r"-800w\.webp\?v=[0-9a-f]{8} 800w", lead_page)
+        for non_desk in ("about.html", "websites.html", "ai.html", "projects/ai-tools.html", "notes/meat-proxy.html"):
+            self.assertNotIn("/assets/notebook.js", (dist / non_desk).read_text(encoding="utf-8"), non_desk)
+        for desk_page in ("index.html", "home-study.html", "classic.html"):
+            self.assertIn("/assets/notebook.js", (dist / desk_page).read_text(encoding="utf-8"), desk_page)
+
+    def test_versioned_assets_and_cache_headers(self):
+        import re
+        vercel = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+        headers = vercel.get("headers", [])
+        sources = {entry["source"]: dict((h["key"], h["value"]) for h in entry["headers"]) for entry in headers if "has" not in entry}
+        versioned = [entry for entry in headers if entry.get("has")]
+        self.assertTrue(versioned and "immutable" in versioned[0]["headers"][0]["value"])
+        self.assertIn("/assets/(.*)", sources)
+        self.assertIn("max-age=", sources["/assets/(.*)"]["Cache-Control"])
+        self.assertNotIn("max-age=0", sources["/assets/(.*)"]["Cache-Control"])
+        home = (ROOT / "dist/index.html").read_text(encoding="utf-8")
+        self.assertRegex(home, r'href="/assets/site\.css\?v=[0-9a-f]{8}"')
+        self.assertRegex(home, r'src="/assets/plan/demo-art\.js\?v=[0-9a-f]{8}"')
 
 
 class CounterTests(unittest.TestCase):

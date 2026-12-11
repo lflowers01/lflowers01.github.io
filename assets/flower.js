@@ -1,8 +1,20 @@
 'use strict';
 
 // A fresh Blob URL gives each hover its own GIF decoder and restarts frame one.
-const flowerBytes = fetch('/assets/plan/flower-grow.gif?speed=1.5').then(response => { if (!response.ok) throw new Error('Flower GIF unavailable'); return response.arrayBuffer(); });
-flowerBytes.catch(() => {});
+let flowerBytes = null;
+function loadFlowerBytes() {
+  if (!flowerBytes) {
+    flowerBytes = fetch('/assets/plan/flower-grow.gif?speed=1.5').then(response => {
+      if (!response.ok) throw new Error('Flower GIF unavailable');
+      return response.arrayBuffer();
+    });
+    flowerBytes.catch(() => {});
+  }
+  return flowerBytes;
+}
+if (document.readyState === 'complete') setTimeout(loadFlowerBytes, 200);
+else window.addEventListener('load', () => setTimeout(loadFlowerBytes, 200), { once: true });
+
 for (const trigger of document.querySelectorAll('.flower-trigger')) {
   const image = trigger.querySelector('[data-flower]');
   let hovered = false, active = false, completed = false, playbackURL = null, revision = 0, finishTimer;
@@ -15,7 +27,7 @@ for (const trigger of document.querySelectorAll('.flower-trigger')) {
     if (active) return;
     active = true; const version = ++revision;
     try {
-      const bytes = await flowerBytes;
+      const bytes = await loadFlowerBytes();
       if (!active || version !== revision) return;
       playbackURL = URL.createObjectURL(new Blob([bytes], { type: 'image/gif' })); image.src = playbackURL;
       finishTimer = setTimeout(() => {

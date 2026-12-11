@@ -68,6 +68,9 @@ if (noteBoard) {
     const pixel = 2;
     const width = text.clientWidth, height = text.clientHeight;
     if (!width || !height) return;
+    const sig = `${width}x${height}:${document.body.dataset.theme}:${text.textContent}`;
+    if (text._hwSig === sig && text.querySelector('.handwriting-bitmap')) return;
+    text._hwSig = sig;
     let bitmap = text.querySelector('.handwriting-bitmap');
     if (!bitmap) {
       bitmap = document.createElement('canvas');
@@ -237,5 +240,5 @@ if (noteBoard) {
   }, { rootMargin: '350px' });
   inkObserver.observe(noteBoard);
   document.fonts.ready.then(() => { cards.forEach(place); renderHandwriting(); });
-  new MutationObserver(drawInk).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(() => { drawInk(); renderHandwriting(); }).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 }
