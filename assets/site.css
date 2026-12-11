@@ -266,7 +266,9 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 
 /* Formal proof workbench (/projects/wowii-399c): interactive G11 2-domination explorer. */
 .prose code,.g11-workbench code{overflow-wrap:anywhere}
-.proof-actions{margin:-22px 0 32px}
+.proof-disclosure{margin:-16px 0 24px;padding:12px 16px}
+.proof-disclosure p{font-size:13px;line-height:1.65}
+.proof-actions{margin:0 0 28px}
 .g11-workbench{margin:0 0 46px;padding:18px 20px 16px;border:1px solid var(--line);background:var(--surface)}
 .g11-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font:12px/1.6 Departure,monospace;font-variant-numeric:tabular-nums}
 .g11-set{color:var(--ink)}
