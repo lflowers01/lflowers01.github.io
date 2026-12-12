@@ -352,7 +352,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('11,989,762', report)
         self.assertIn('(1, 1)', report)
         self.assertIn('(2, 0)', report)
-        self.assertIn('Submitted to the Palomar Formalization Registry, currently under review.', report)
+        self.assertIn('Submitted to the Palomar Formalization Registry (mechanical verification and editorial review passed with zero issues; registration requested and archival in progress).', report)
         self.assertIn('Author: Lucas Daniel Flowers', report)
         for stale in ('edge-minimal', 'unique coordinatewise', 'first machine-checked', 'd38gd1lrjdnu', '<PALOMAR_ENTRY_ID>'):
             self.assertNotIn(stale, report)
