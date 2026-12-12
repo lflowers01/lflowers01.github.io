@@ -24,7 +24,7 @@ In `formal-conjectures` PR `#9281`, an external computational check reported no 
 
 ## Why it fails at 11 vertices
 
-At *n* = 11, the conjecture breaks. Building past an August 2026 computational 15-edge counterexample (`J?AAD?c{Ds?`, where *γ*₂ = 7 < 8 = *WP* + |*M*|) from AI Village's `graffiti-verification` project, we constructed a minimum-order 31-edge connected 11-vertex graph *G*₁₁ (`graph6` `JoZfnjtrwC?` on `0..10`, interactive above) that simultaneously refutes Conjecture 399c and hits the repaired bound with exact equality:
+At *n* = 11, the conjecture breaks. Building past an August 2026 computational 15-edge counterexample (`J?AAD?c{Ds?`, where *γ*₂ = 7 < 8 = *WP* + |*M*|) from AI Village's `graffiti-verification` project, we constructed a 31-edge connected 11-vertex graph *G*₁₁ (`graph6` `JoZfnjtrwC?` on `0..10`, interactive above) that simultaneously refutes Conjecture 399c and hits the repaired bound with exact equality:
 
 - **Welsh–Powell term:** Its sorted degree sequence is `(1, 3, 3, 6, 7, 7, 7, 7, 7, 7, 7)`. At *k* = 4, `4 + 6 = 10 ≤ 11`; for *k* ≥ 5, `k + 7 ≥ 12 > 11`, so *WP*(*G*₁₁ᶜ) = 4.
 - **Local independence locus:** Pendant leaf `10` has only neighbor `6`, giving neighborhood independence `1`, while every other vertex contains a non-adjacent pair among its neighbors (`≥ 2`). So *M*(*G*₁₁) = `{10}` and |*M*(*G*₁₁)| = 1.
