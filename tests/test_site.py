@@ -327,6 +327,7 @@ class SiteTests(unittest.TestCase):
         self.assertRegex(home, r'src="/assets/plan/demo-art\.js\?v=[0-9a-f]{8}"')
 
     def test_wowii_399c_formal_proof_project(self):
+        import hashlib
         dist = ROOT / "dist"
         home = (dist / "index.html").read_text(encoding="utf-8")
         projects = (dist / "projects/index.html").read_text(encoding="utf-8")
@@ -338,14 +339,25 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="/projects/wowii-399c"', listing)
             self.assertLess(listing.index('href="/projects/ai-tools"'), listing.index('href="/projects/wowii-399c"'))
             self.assertIn('src="/assets/projects/wowii-399c.webp"', listing)
-        self.assertTrue((dist / "assets/projects/wowii-399c-disproof.pdf").is_file())
+        pdf_dist = dist / "assets/projects/wowii-399c-disproof.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            hashlib.sha256((ROOT / "assets/projects/wowii-399c-disproof.pdf").read_bytes()).hexdigest(),
+        )
         self.assertIn('href="/assets/projects/wowii-399c-disproof.pdf" target="_blank" rel="noopener"', report)
         self.assertIn('href="https://github.com/lflowers01/wowii-399c" target="_blank" rel="noopener"', report)
-        self.assertIn('href="https://github.com/lflowers01/wowii-399c/blob/main/Solution.lean" target="_blank" rel="noopener"', report)
-        self.assertIn('Made by Gemini 4 Carbon (including this page), orchestrated by Lucas Flowers', report)
-        self.assertIn('and this page were all made by Gemini 4 Carbon, orchestrated by Lucas Flowers.', report)
-        self.assertIn('was made by <strong>Gemini 4 Carbon</strong>', report)
-        self.assertIn('orchestrated and directed by <strong>Lucas Flowers</strong>', report)
+        self.assertIn('href="https://github.com/lflowers01/wowii-399c/blob/96a841ed3ceae3c4ec9c400d0ada11f866f512b8/Solution.lean" target="_blank" rel="noopener"', report)
+        self.assertIn('96a841e', report)
+        self.assertIn('11,989,762', report)
+        self.assertIn('(1, 1)', report)
+        self.assertIn('(2, 0)', report)
+        self.assertIn('Submitted to the Palomar Formalization Registry, currently under review.', report)
+        self.assertIn('Author: Lucas Daniel Flowers', report)
+        for stale in ('edge-minimal', 'unique coordinatewise', 'first machine-checked', 'd38gd1lrjdnu', '<PALOMAR_ENTRY_ID>'):
+            self.assertNotIn(stale, report)
+        self.assertNotIn('11.7M', home)
+        self.assertNotIn('11.7M', projects)
         self.assertIn('JoZfnjtrwC?', report)
         self.assertIn('id="g11-workbench"', report)
         for v in range(11):

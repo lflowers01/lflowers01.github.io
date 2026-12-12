@@ -37,7 +37,13 @@ async def run_checks(base_url: str):
         await page.wait_for_url(base_url + "/projects/wowii-399c")
         await page.evaluate("document.fonts.ready")
 
-        # Default witness {0, 1, 2, 3, 10}: |D| = 5, valid 2-dominating set, exact SVG edge-node alignment
+        # Default witness {0, 1, 2, 3, 10}: |D| = 5, valid 2-dominating set, exact SVG edge-node alignment, updated copy
+        body_text = await page.locator("main").inner_text()
+        assert "11,989,762" in body_text
+        assert "(2, 0)" in body_text
+        assert "Submitted to the Palomar Formalization Registry, currently under review." in body_text
+        for forbidden in ("edge-minimal", "unique coordinatewise", "first machine-checked", "d38gd1lrjdnu"):
+            assert forbidden not in body_text, forbidden
         workbench = page.locator("#g11-workbench")
         assert await workbench.is_visible()
         assert await page.evaluate('''() => {
