@@ -450,7 +450,8 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('href="/projects/oeis-a355350"', listing)
         self.assertIn('href="/projects/oeis-a355350"', proofs_html)
         self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/non-nested-matching"'))
-        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/oeis-a355350"'))
+        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'))
+        self.assertLess(proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'), proofs_html.index('href="/projects/oeis-a355350"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/wowii-399c"'))
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
@@ -547,8 +548,69 @@ class SiteTests(unittest.TestCase):
         for stale in ('5066371', 'Arxiv.\u00ab2511.02892\u00bb', '4n - 6 for all n >= 4', '4n \u2212 6 for all n \u2265 4', '593', 'fartpad'):
             self.assertNotIn(stale, nnm_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/karpov-karabekyan-scoring-range.html"):
             self.assertNotIn("/assets/non-nested-matching.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_karpov_karabekyan_scoring_range_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        sr_path = dist / "projects/karpov-karabekyan-scoring-range.html"
+        self.assertTrue(sr_path.is_file())
+        sr_html = sr_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/karpov-karabekyan-scoring-range</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/karpov-karabekyan-scoring-range"', listing)
+        self.assertIn('href="/projects/karpov-karabekyan-scoring-range"', proofs_html)
+        main_body = sr_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Submitted to Palomar (intake in progress)', main_body)
+        self.assertIn('Submitted to Palomar (intake in progress)', proofs_html)
+        self.assertIn('Daniel Karabekyan', main_body)
+        self.assertIn('PALOMAR-2026-11-06-000015-v1', main_body)
+        sr_entry = proofs_html.split('id="karpov-karabekyan-scoring-range"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', sr_entry)
+        self.assertNotIn('PALOMAR-', sr_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        for decl in (
+            'ScoringRange.kApproval_attainable_iff',
+            'ScoringRange.twoValued_attainable_iff',
+            'ScoringRange.kApproval_duality_iff',
+            'ScoringRange.kApproval_parity_refutation_even',
+            'ScoringRange.kApproval_parity_refutation_odd',
+            'ScoringRange.kApproval_strictOrder_iff',
+            'ScoringRange.kApproval_twoLevel_one_pred_iff',
+            'ScoringRange.kApproval_universal_electorate_iff',
+            'ScoringRange.kApproval_gcd_complete_eventually',
+            'ScoringRange.pluralityWithVeto_attainable_one_iff',
+            'ScoringRange.pluralityWithVeto_attainable_iff',
+            'ScoringRange.pluralityWithVeto_strictOrder_iff',
+            'ScoringRange.positional_strictOrder_int_lower_bound',
+            'ScoringRange.positional_strictOrder_support_lower_bound',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, sr_html)
+        pdf_dist = dist / "assets/projects/karpov-karabekyan-scoring-range.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "47f7d1d39bf310209c568233d4b779c43cebc902ba91517d7e3cac776b85fa3c",
+        )
+        self.assertIn('href="/assets/projects/karpov-karabekyan-scoring-range.pdf" target="_blank" rel="noopener"', sr_html)
+        self.assertIn('href="https://github.com/lflowers01/karpov-karabekyan-scoring-range" target="_blank" rel="noopener"', sr_html)
+        self.assertIn('href="https://github.com/lflowers01/karpov-karabekyan-scoring-range/blob/b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1/Solution.lean" target="_blank" rel="noopener"', sr_html)
+        self.assertIn('href="https://arxiv.org/abs/2612.15764v1" target="_blank" rel="noopener"', sr_html)
+        self.assertIn('b2da118', sr_html)
+        self.assertIn('id="sr-workbench"', sr_html)
+        self.assertLess(sr_html.index('class="proof-glance-box"'), sr_html.index('id="sr-workbench"'))
+        self.assertRegex(sr_html, r'src="/assets/karpov-karabekyan-scoring-range\.js\?v=[0-9a-f]{8}"')
+        for stale in ('ed23425', 'Ruben Karabekyan', 'world-first', 'first-ever', 'cryptographic priority', '<PALOMAR_ENTRY_ID>', 'fartpad'):
+            self.assertNotIn(stale, sr_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html"):
+            self.assertNotIn("/assets/karpov-karabekyan-scoring-range.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html

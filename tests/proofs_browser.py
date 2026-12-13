@@ -42,6 +42,8 @@ async def run_checks(base_url: str):
         assert "@" not in catalog_text
         assert "OEIS A355350" in catalog_text
         assert "Ordered Non-Nested Matching Ramsey Numbers" in catalog_text
+        assert "Scoring Rule Weak-Order Ranges" in catalog_text
+        assert "Submitted to Palomar (intake in progress)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
@@ -210,8 +212,50 @@ async def run_checks(base_url: str):
         await page.locator('[data-nnm-preset="p-h7-qual"]').click()
         assert await page.locator("#nnmVerdictOut").get_attribute("data-valid") == "true"
 
-        # 3. Responsive, touch-target & theme checks across /projects/formal-proofs, /projects/oeis-a278847, /projects/oeis-a355350, and /projects/non-nested-matching at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a355350", "/projects/non-nested-matching"):
+        # 2d. Navigate into karpov-karabekyan-scoring-range proof page and exercise voting explorer
+        await page.goto(base_url + "/projects/karpov-karabekyan-scoring-range")
+        await page.evaluate("document.fonts.ready")
+        sr_text = await page.locator("main").inner_text()
+        assert "@" not in sr_text
+        assert "Alexander Karpov" in sr_text
+        assert "Daniel Karabekyan" in sr_text
+        assert "Ruben Karabekyan" not in sr_text
+        assert "Submitted to Palomar (intake in progress)" in sr_text
+        assert "Registered on Palomar" not in sr_text
+        assert "14 comparator-audited declarations" in sr_text
+        await page.locator(".proof-decls details summary").click()
+        assert "ScoringRange.pluralityWithVeto_attainable_iff" in (await page.locator("main").inner_text())
+
+        # Default Plurality (m=3, k=1) at n=3 on [1, 2]: Frobenius obstruction (blocked), n=2 and n=4 attainable
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "false"
+        await page.locator('[data-sr-n="2"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "true"
+        assert await page.locator(".sr-ballot-table").is_visible()
+        await page.locator('[data-sr-n="4"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "true"
+
+        # Reversal duality between Plurality (m=4, k=1) and Veto (m=4, k=3) at n=2
+        await page.locator('[data-sr-rule="plur4"]').click()
+        await page.locator('[data-sr-n="2"]').click()
+        await page.locator('[data-sr-pat="3,1"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "true"
+        await page.locator('[data-sr-rule="veto4"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "false"
+        await page.locator('[data-sr-pat="1,3"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "true"
+
+        # Best-worst (0, 1, 1, 2) on m=4: n=1 realizes only [1, 2, 1]; strict [1, 1, 1, 1] unlocks at n=3
+        await page.locator('[data-sr-rule="bw4"]').click()
+        await page.locator('[data-sr-n="1"]').click()
+        await page.locator('[data-sr-pat="1,2,1"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "true"
+        await page.locator('[data-sr-pat="1,1,1,1"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "false"
+        await page.locator('[data-sr-n="3"]').click()
+        assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "true"
+
+        # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
+        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -234,6 +278,9 @@ async def run_checks(base_url: str):
         await nojs.goto(base_url + "/projects/non-nested-matching")
         assert await nojs.locator("#nnmArcSvg").is_visible()
         assert await nojs.locator('a[href="/assets/projects/non-nested-matching.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/karpov-karabekyan-scoring-range")
+        assert await nojs.locator("#srStaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/karpov-karabekyan-scoring-range.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

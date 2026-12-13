@@ -559,3 +559,31 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .nnm-sw-ins{background:var(--accent);border:1.5px solid var(--accent)}
 .nnm-sw-hole{background:color-mix(in srgb,var(--copper) 20%,var(--surface));border:1.6px dashed var(--copper)}
 @media(prefers-reduced-motion:reduce){.nnm-pill,.nnm-vbtn{transition:none}}
+
+/* Positional Scoring Rule Weak-Order Range & Ballot Explorer (/projects/karpov-karabekyan-scoring-range). */
+.sr-controls{display:flex;flex-direction:column;gap:4px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.sr-rules,.sr-voters{margin:0;gap:0 10px}
+.sr-rules button,.sr-voters button{font-size:12px;padding-inline:6px;min-width:44px}
+.sr-patterns-box{padding:12px 0;border-bottom:1px solid var(--line)}
+.sr-subhead{font:12px/1.5 Departure,monospace;color:var(--soft);margin-bottom:8px}
+.sr-chip-grid{display:flex;flex-wrap:wrap;gap:6px}
+.sr-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:12px/1.2 Departure,monospace;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.sr-chip i{font-style:normal;font-size:12px;color:var(--accent)}
+.sr-chip[data-att="true"]{border-color:color-mix(in srgb,var(--accent) 52%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.sr-chip[data-att="false"]{border-color:color-mix(in srgb,var(--copper) 48%,var(--line));color:var(--soft)}
+.sr-chip[data-att="false"] i{color:var(--copper)}
+.sr-chip:hover{border-color:var(--ink)}
+.sr-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.sr-chip[aria-pressed="true"] i{color:var(--bg)}
+.sr-chip[data-att="false"][aria-pressed="true"]{border-color:var(--copper);background:var(--copper);color:var(--bg)}
+.sr-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sr-profile-wrap{overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line)}
+.sr-blocked-box{padding:10px 12px;border:1px dashed var(--copper);background:color-mix(in srgb,var(--copper) 7%,var(--bg));font:13.5px/1.6 Verdana,Tahoma,sans-serif;color:var(--ink)}
+.sr-ballot-table th,.sr-ballot-table td{text-align:center!important}
+.sr-ballot-table th:first-child,.sr-ballot-table td:first-child,.sr-ballot-table th:last-child,.sr-ballot-table td.sr-row-note{text-align:left!important}
+.sr-ballot-table td[data-pts="1"],.sr-ballot-table td[data-pts="2"]{color:var(--accent)}
+.sr-ballot-table td[data-pts="0"]{color:var(--soft)}
+.sr-sum-row td{border-bottom:0;color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.sr-row-note{color:var(--soft)}
+.sr-legend{margin:10px 0 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.sr-chip{transition:none}}
