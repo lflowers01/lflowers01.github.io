@@ -1,11 +1,22 @@
 ---
-title: Conjecture 399c
+title: WOWII Conjecture 399c
 date: '2026-12-11'
-tag: Formal proof
-status: Lean 4 · Mathlib
+area: Graph theory · Combinatorics
 summary: 'Lucas Daniel Flowers (with Gemini 4 Carbon) formally disproved WOWII Conjecture 399c at n = 11 via a 31-edge equality witness and proved the sharp replacement bound in Lean 4.'
-role: Lucas Daniel Flowers (formalized with Gemini 4 Carbon, Google Antigravity)
+problem: 'Does every simple connected graph G on n > 2 vertices satisfy γ₂(G) ≤ (2/3) WP(Gᶜ) + 2|M(G)|?'
+posed_by: 'Ermelinda DeLaViña / Graffiti.pc (Written on the Wall II, January 2010; formalized in google-deepmind/formal-conjectures)'
+result: 'Disproved via an 11-vertex, 31-edge connected witness G₁₁ (γ₂ = 5 > 14/3), with sharp universal repair γ₂(G) ≤ WP(Gᶜ) + |M(G)| proved for every nonempty finite simple graph.'
+verification: 'Verified in Lean 4 (kernel-checked, comparator-audited)'
+toolchain: 'Lean v4.36.0 · Mathlib v4.36.0 · 0 sorry · 0 native_decide'
+declarations:
+  - WrittenOnTheWallII.GraphConjecture399c.conjecture399c
+  - WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c
+palomar_status: Registration requested, archival in progress
 repo: https://github.com/lflowers01/wowii-399c
+commit: 96a841ed3ceae3c4ec9c400d0ada11f866f512b8
+pdf: /assets/projects/wowii-399c-disproof.pdf
+author: Lucas Daniel Flowers
+ai_system: Gemini 4 Carbon (Google Antigravity)
 image: /assets/projects/wowii-399c.webp
 image_alt: Structural diagram of the 11-vertex, 31-edge counterexample graph G11 with 5-vertex 2-dominating set {0, 1, 2, 3, 10} refuting Conjecture 399c (5 > 14/3) and meeting the repaired bound WP + |M| = 5
 ---
@@ -38,7 +49,7 @@ Dropping connectivity and *n* > 2 altogether, every nonempty finite simple graph
 
 > *γ*₂(*G*) ≤ *WP*(*G*ᶜ) + 1 ≤ *WP*(*G*ᶜ) + |*M*(*G*)|
 
-The proof is direct: write *w* = *WP*(*G*ᶜ). When *w* + 1 < *n*, maximality of *w* forces (*w* + 1) + *d*_{w+1} > *n*, so at least *n* − *w* vertices have degree at least *n* − *w*. Deleting any *n* − *w* − 1 of those high-degree vertices leaves a set *D* of size *w* + 1 in which every deleted vertex retains at least `(*n* − *w*) − (*n* − *w* − 2) = 2` neighbors in *D*. Since *M*(*G*) is nonempty, `1 ≤ |M(G)|`.
+The proof is direct: write *w* = *WP*(*G*ᶜ). When *w* + 1 < *n*, maximality of *w* forces `w + 1 + d_{w+1} > n`, so at least *n* − *w* vertices have degree at least *n* − *w*. Deleting any *n* − *w* − 1 of those high-degree vertices leaves a set *D* of size *w* + 1 in which every deleted vertex retains at least `(n − w) − (n − w − 2) = 2` neighbors in *D*. Since *M*(*G*) is nonempty, `1 ≤ |M(G)|`.
 
 On *G*₁₁, this bound holds with exact equality (`5 = 4 + 1`). Together with `Kₙ` (forcing `C ≥ 0`), *H*ₚ (forcing `c ≥ 1`), and *G*₁₁ (forcing `4c + C ≥ 5`), the coordinatewise minimal feasible integer coefficient pairs `(c, C)` for `c WP(Gᶜ) + C|M(G)|` are `(1, 1)` and `(2, 0)` (with `C = 1` the least feasible integer coefficient of `|M(G)|` at `c = 1`).
 

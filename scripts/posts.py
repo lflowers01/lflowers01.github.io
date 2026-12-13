@@ -22,7 +22,18 @@ def load_posts(directory, kind):
                 text = text[match.end():].strip()
             if not isinstance(meta, dict):
                 raise ValueError('Front matter must contain field: value pairs')
-            allowed = {'title', 'date', 'summary', 'draft'} | ({'x', 'y'} if kind == 'notes' else {'status', 'role', 'repo', 'image', 'image_alt', 'tag'})
+            allowed = (
+                {'title', 'date', 'summary', 'draft'}
+                | (
+                    {'x', 'y'} if kind == 'notes'
+                    else {
+                        'area', 'problem', 'posed_by', 'result', 'verification', 'toolchain',
+                        'declarations', 'palomar_status', 'palomar_url', 'repo', 'commit',
+                        'pdf', 'author', 'ai_system', 'image', 'image_alt',
+                    } if kind == 'proofs'
+                    else {'status', 'role', 'repo', 'image', 'image_alt', 'tag'}
+                )
+            )
             if set(meta) - allowed:
                 raise ValueError('Unknown fields: ' + ', '.join(map(str, set(meta) - allowed)))
             if type(meta.get('draft', False)) is not bool:
@@ -30,8 +41,8 @@ def load_posts(directory, kind):
             if meta.get('draft'):
                 continue
             slug = re.sub(r'[^a-z0-9]+', '-', path.stem.lower()).strip('-')
-            if kind == 'projects' and slug == 'ai-tools':
-                raise ValueError('ai-tools is reserved for the AI tools collection')
+            if kind in ('projects', 'proofs') and slug in {'ai-tools', 'formal-proofs'}:
+                raise ValueError(f'{slug} is reserved for a collection page')
             if not slug or slug in {'index', 'archive'} or slug in ids:
                 raise ValueError('Use a unique filename other than index.md or archive.md')
             ids.add(slug)
@@ -58,6 +69,44 @@ def load_posts(directory, kind):
                 for axis in ('x', 'y'):
                     if entry[axis] is not None and (type(entry[axis]) not in (int, float) or not 0 <= entry[axis] <= 1):
                         raise ValueError(f'{axis} must be a number between 0 and 1')
+            elif kind == 'proofs':
+                decls = meta.get('declarations', [])
+                if not isinstance(decls, list) or not decls or not all(isinstance(d, str) and d.strip() for d in decls):
+                    raise ValueError('declarations must be a nonempty list of Lean theorem names')
+                entry.update(
+                    area=meta.get('area', 'Mathematics'),
+                    problem=meta.get('problem', ''),
+                    posed_by=meta.get('posed_by', ''),
+                    result=meta.get('result', ''),
+                    verification=meta.get('verification', 'Verified in Lean 4 (kernel-checked, comparator-audited)'),
+                    toolchain=meta.get('toolchain', 'Lean v4.36.0 · Mathlib v4.36.0'),
+                    declarations=decls,
+                    palomar_status=meta.get('palomar_status', 'Registration pending'),
+                    palomar_url=meta.get('palomar_url', ''),
+                    repo=meta.get('repo', ''),
+                    commit=str(meta.get('commit', '')),
+                    pdf=meta.get('pdf', ''),
+                    author=meta.get('author', 'Lucas Daniel Flowers'),
+                    ai_system=meta.get('ai_system', 'Gemini 4 Carbon (Google Antigravity)'),
+                    image=meta.get('image', ''),
+                    imageAlt=meta.get('image_alt', title),
+                )
+                req_str = ('area', 'problem', 'posed_by', 'result', 'verification', 'toolchain', 'palomar_status', 'repo', 'author', 'ai_system')
+                if not all(isinstance(entry[k], str) and entry[k].strip() for k in req_str):
+                    raise ValueError('Proof metadata fields must be nonempty text')
+                if not all(isinstance(entry[k], str) for k in ('palomar_url', 'commit', 'pdf', 'image', 'imageAlt')):
+                    raise ValueError('Optional proof fields must be text')
+                if entry['commit'] and not re.fullmatch(r'[0-9a-f]{7,40}', entry['commit']):
+                    raise ValueError('commit must be a lowercase hex git SHA')
+                for key in ('repo', 'palomar_url'):
+                    value = entry[key]
+                    if key == 'repo' or value:
+                        if not (urlsplit(value).scheme == 'https' and urlsplit(value).netloc):
+                            raise ValueError(f'{key} must be an HTTPS URL')
+                for key in ('pdf', 'image'):
+                    value = entry[key]
+                    if value and not (value.startswith('/assets/') and '..' not in value.split('/')):
+                        raise ValueError(f'{key} must be an /assets/ path')
             else:
                 entry.update(status=meta.get('status', 'In progress'), role=meta.get('role', 'Design and development'), repo=meta.get('repo', ''), image=meta.get('image', ''), imageAlt=meta.get('image_alt', title), tag=meta.get('tag', ''))
                 if not all(isinstance(entry[k], str) for k in ('status', 'role', 'repo', 'image', 'imageAlt', 'tag')):

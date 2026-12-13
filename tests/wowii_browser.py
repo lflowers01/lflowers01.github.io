@@ -26,22 +26,26 @@ async def run_checks(base_url: str):
         page.on("pageerror", lambda err: errors.append(str(err)))
         await page.route("**/api/visits", lambda route: route.fulfill(json={"visits": 123}))
 
-        # Homepage Projects mat surfaces Conjecture 399c right after AI tools and navigates cleanly
+        # Homepage Projects mat surfaces Formal proofs collection -> /projects/formal-proofs -> /projects/wowii-399c
         await page.goto(base_url + "/")
         await page.evaluate("document.fonts.ready")
-        card = page.locator('.study-project-list .project-card[href="/projects/wowii-399c"]')
+        card = page.locator('.study-project-list .project-card[href="/projects/formal-proofs"]')
         assert await card.count() == 1
         await card.focus()
         assert "is-selected" in (await card.get_attribute("class"))
         await card.click()
+        await page.wait_for_url(base_url + "/projects/formal-proofs")
+        await page.evaluate("document.fonts.ready")
+        await page.locator('a[href="/projects/wowii-399c"]').first.click()
         await page.wait_for_url(base_url + "/projects/wowii-399c")
         await page.evaluate("document.fonts.ready")
 
         # Default witness {0, 1, 2, 3, 10}: |D| = 5, valid 2-dominating set, exact SVG edge-node alignment, updated copy
         body_text = await page.locator("main").inner_text()
+        assert "@" not in body_text
         assert "11,989,762" in body_text
         assert "(2, 0)" in body_text
-        assert "Submitted to the Palomar Formalization Registry, currently under review." in body_text
+        assert "Submitted to the Palomar Formalization Registry (mechanical verification and editorial review passed with zero issues; registration requested and archival in progress)." in body_text
         for forbidden in ("edge-minimal", "unique coordinatewise", "first machine-checked", "d38gd1lrjdnu"):
             assert forbidden not in body_text, forbidden
         workbench = page.locator("#g11-workbench")

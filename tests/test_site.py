@@ -331,14 +331,20 @@ class SiteTests(unittest.TestCase):
         dist = ROOT / "dist"
         home = (dist / "index.html").read_text(encoding="utf-8")
         projects = (dist / "projects/index.html").read_text(encoding="utf-8")
+        proofs_index = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
         report_path = dist / "projects/wowii-399c.html"
         self.assertTrue(report_path.is_file())
         report = report_path.read_text(encoding="utf-8")
         self.assertIn('/projects/wowii-399c</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn('/projects/formal-proofs</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
         for listing in (home, projects):
-            self.assertIn('href="/projects/wowii-399c"', listing)
-            self.assertLess(listing.index('href="/projects/ai-tools"'), listing.index('href="/projects/wowii-399c"'))
-            self.assertIn('src="/assets/projects/wowii-399c.webp"', listing)
+            self.assertIn('href="/projects/formal-proofs"', listing)
+            self.assertLess(listing.index('href="/projects/ai-tools"'), listing.index('href="/projects/formal-proofs"'))
+            self.assertNotIn('href="/projects/wowii-399c"', listing)
+            self.assertNotIn('href="/projects/oeis-a278847"', listing)
+        self.assertIn('src="/assets/projects/formal-proofs.webp"', home)
+        self.assertIn('href="/projects/wowii-399c"', proofs_index)
+        self.assertIn('href="/projects/oeis-a278847"', proofs_index)
         pdf_dist = dist / "assets/projects/wowii-399c-disproof.pdf"
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
@@ -373,8 +379,48 @@ class SiteTests(unittest.TestCase):
         for u, v in expected_edges:
             self.assertIn(f'data-edge="{u}-{v}"', report)
         self.assertRegex(report, r'src="/assets/wowii-399c\.js\?v=[0-9a-f]{8}"')
-        for other in ("index.html", "about.html", "websites.html", "projects/ai-tools.html"):
+        for other in ("index.html", "about.html", "websites.html", "projects/ai-tools.html", "projects/formal-proofs.html", "projects/oeis-a278847.html"):
             self.assertNotIn("/assets/wowii-399c.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_formal_proofs_collection_and_oeis_a278847(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        a278_path = dist / "projects/oeis-a278847.html"
+        self.assertTrue(a278_path.is_file())
+        a278_html = a278_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/oeis-a278847</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn('href="/projects/" aria-current="page"', proofs_html)
+        self.assertIn('href="/projects/" aria-current="page"', a278_html)
+        self.assertIn('href="/projects/formal-proofs"', a278_html)
+        for page_html in (proofs_html, a278_html):
+            main_body = page_html.split('<main', 1)[1].split('</main>', 1)[0]
+            self.assertNotIn('@', main_body)
+            self.assertNotIn('mailto:', main_body)
+            self.assertIn('Verified in Lean 4 (kernel-checked, comparator-audited)', main_body)
+            self.assertIn('Registration pending', main_body)
+            self.assertIn('Lucas Daniel Flowers', main_body)
+            self.assertIn('Gemini 4 Carbon', main_body)
+        for decl in (
+            'OeisA278847.conjecture_1',
+            'OeisA278847.dvd_iff_not_prime',
+            'OeisA278847.evenPowMatrix_permanent_dvd_of_composite',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, a278_html)
+        pdf_dist = dist / "assets/projects/oeis-a278847.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            hashlib.sha256((ROOT / "assets/projects/oeis-a278847.pdf").read_bytes()).hexdigest(),
+        )
+        self.assertIn('href="/assets/projects/oeis-a278847.pdf" target="_blank" rel="noopener"', a278_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a278847" target="_blank" rel="noopener"', a278_html)
+        self.assertIn('6951658', a278_html)
+        self.assertIn('id="a278847-workbench"', a278_html)
+        self.assertRegex(a278_html, r'src="/assets/oeis-a278847\.js\?v=[0-9a-f]{8}"')
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "notes/fifty-years-out.html"):
+            self.assertNotIn("/assets/oeis-a278847.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_fifty_years_out_forecast_note(self):
         dist = ROOT / "dist"

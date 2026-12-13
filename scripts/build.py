@@ -169,6 +169,52 @@ def tool_entry(tool):
 </article>'''
 
 
+def proof_glance_dl(proof, include_decls=True):
+    decls = ", ".join(f"<code>{escape(d)}</code>" for d in proof["declarations"])
+    decl_row = f"<div><dt>Comparator targets</dt><dd class=\"proof-decls\">{decls}</dd></div>" if include_decls else ""
+    palomar_dd = (
+        f'<a href="{escape(proof["palomar_url"], quote=True)}">{escape(proof["palomar_status"])} ↗</a>'
+        if proof["palomar_url"] else escape(proof["palomar_status"])
+    )
+    return f'''<dl class="tool-details proof-details">
+  <div><dt>Problem</dt><dd>{escape(proof["problem"])}</dd></div>
+  <div><dt>Posed by</dt><dd>{escape(proof["posed_by"])}</dd></div>
+  <div><dt>Result</dt><dd>{escape(proof["result"])}</dd></div>
+  <div><dt>Verification</dt><dd>{escape(proof["verification"])} &middot; <span class="proof-toolchain">{escape(proof["toolchain"])}</span></dd></div>
+  {decl_row}
+  <div><dt>Palomar</dt><dd>{palomar_dd}</dd></div>
+  <div><dt>Author</dt><dd>{escape(proof["author"])} <span class="proof-ai-credit">(formalized with {escape(proof["ai_system"])})</span></dd></div>
+</dl>'''
+
+
+def proof_entry(proof):
+    slug = escape(proof["id"])
+    repo = escape(proof["repo"], quote=True)
+    commit_link = (
+        f'<a href="{repo}/tree/{escape(proof["commit"], quote=True)}">Commit {escape(proof["commit"][:7])} ↗</a>'
+        if proof["commit"] else ""
+    )
+    pdf_link = f'<a href="{escape(proof["pdf"], quote=True)}">Paper (PDF)</a>' if proof["pdf"] else ""
+    palomar_link = (
+        f'<a href="{escape(proof["palomar_url"], quote=True)}">Palomar entry ↗</a>'
+        if proof["palomar_url"]
+        else '<a href="https://palomar-registry.org/">Palomar Registry ↗</a>'
+    )
+    return f'''<article class="tool-entry proof-entry" id="{slug}">
+  <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{escape(proof["date"])}</div>
+  <h2><a class="proof-title-link" href="/projects/{slug}.html">{escape(proof["title"])}</a></h2>
+  <p>{escape(proof["summary"])}</p>
+  {proof_glance_dl(proof)}
+  <div class="tool-actions">
+    <a href="/projects/{slug}.html">Read the proof</a>
+    {pdf_link}
+    <a href="{repo}">Repository ↗</a>
+    {commit_link}
+    {palomar_link}
+  </div>
+</article>'''
+
+
 def build():
     site = json.loads(read("content/site.json"))
     base = site["url"].rstrip("/")
@@ -177,6 +223,14 @@ def build():
     assert site["counterEndpoint"].startswith(("/api/", "https://"))
     site['notes'] = load_posts(ROOT / 'content/notes', 'notes')
     site['projects'] = load_posts(ROOT / 'content/projects', 'projects')
+    site['proofs'] = load_posts(ROOT / 'content/proofs', 'proofs')
+    project_ids = {p['id'] for p in site['projects']}
+    for proof in site['proofs']:
+        if proof['id'] in project_ids:
+            raise ValueError(f"Duplicate slug across projects and proofs: {proof['id']}")
+        for asset_key in ('image', 'pdf'):
+            if proof[asset_key].startswith('/assets/') and not (ROOT / proof[asset_key].lstrip('/')).is_file():
+                raise ValueError(f"Proof {proof['id']}: {asset_key} does not exist: {proof[asset_key]}")
     tools = json.loads(read("content/tools.json"))
     validate_tools(tools)
     for project in site['projects']:
@@ -312,9 +366,15 @@ def build():
         "id": "ai-tools", "title": "AI tools", "tag": "Collection", "image": "", "status": "", "date": "",
         "summary": "MCP servers, agent skills and apps I built, with install instructions.",
     }
+    proofs_project = {
+        "id": "formal-proofs", "title": "Formal proofs", "tag": "Collection", "image": "",
+        "status": f"{len(site['proofs'])} proofs · Lean 4", "date": "",
+        "summary": "Machine-checked Lean 4 proofs and disproofs in combinatorics and number theory, with companion papers.",
+    }
     featured_tools = project_card(dict(tools_project, image="/assets/projects/ai-tools.webp"), "Browse the tools")
+    featured_proofs = project_card(dict(proofs_project, image="/assets/projects/formal-proofs.webp"), "Browse the proofs")
     standalone_projects = [project for project in site["projects"] if project["id"] != "academic-dashboard"]
-    featured_values = dict(home_values, projects=featured_tools + "".join(map(project_card, standalone_projects[:2])))
+    featured_values = dict(home_values, projects=featured_tools + featured_proofs + "".join(map(project_card, standalone_projects[:1])))
     page('index.html', 'Lucas Flowers | Artificial Intelligence', 'Lucas Flowers is an AI major at Purdue University, minoring in electrical and computer engineering, in the John Martinson Honors College. Projects in AI, robotics, embedded systems and web development.', fill(read('templates/home.html'), featured_values), True)
     pages['index.html'] = (pages['index.html']
         .replace('</head>', '<link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/home-study.css"><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
@@ -358,7 +418,12 @@ def build():
     page("projects/archive.html", "High school archive — Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
     archive_list = f'<details class="archive-list"><summary><h2>High school archive</h2><span class="archive-count">{len(archive)} projects</span></summary><p>Earlier work, kept for the record. Select a project to read about it.</p><ol class="entry-list">' + "".join(f'<li><a href="/projects/archive.html#{e["id"]}"><time>{escape(e["period"])}</time><h3>{escape(e["title"])}</h3><p>{escape(e["summary"])}</p><span class="row-arrow" aria-hidden="true">→</span></a></li>' for e in archive) + "</ol></details>"
     tools_card = project_card(tools_project, "Browse the tools")
-    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + "".join(project_card(p, eager=(i == 0)) for i, p in enumerate(standalone_projects)) + archive_list))
+    proofs_card = project_card(proofs_project, "Browse the proofs")
+    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + proofs_card + "".join(project_card(p, eager=(i == 0)) for i, p in enumerate(standalone_projects)) + archive_list))
+    proofs_intro = "Machine-checked mathematics in Lean 4 and Mathlib, with kernel-audited declarations and companion papers."
+    proofs_content = fill(read("templates/formal-proofs.html"), {"entries": "".join(map(proof_entry, site["proofs"]))})
+    page("projects/formal-proofs.html", "Formal proofs — Lucas Flowers", proofs_intro,
+         reading("Formal proofs", proofs_intro, proofs_content, "/projects/", "All projects"))
     tools_intro = "Tools I built for AI agents and everyday work. Each one lives on GitHub with its own instructions."
     tool_filters = "".join(
         f'<button type="button" data-tool-filter="{kind}" aria-pressed="{str(kind == "all").lower()}">{label}</button>'
@@ -384,6 +449,14 @@ def build():
         extra_js = f'<script src="/assets/{project["id"]}.js" defer></script>' if (ROOT / f"assets/{project['id']}.js").is_file() else ""
         content = meta + shot + markdown(project["body"]) + (f'<p><a href="{escape(project["repo"], quote=True)}" target="_blank" rel="noopener">Source ↗</a></p>' if project["repo"] else "") + extra_js
         page(f"projects/{project['id']}.html", project["title"] + " — Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"))
+
+    for proof in site["proofs"]:
+        glance = f'<section class="proof-glance-box" aria-label="Formalization summary">{proof_glance_dl(proof)}</section>'
+        figure_tpl = ROOT / f"templates/{proof['id']}-figure.html"
+        shot = read(f"templates/{proof['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(proof["image"], proof["imageAlt"], sizes="(max-width: 700px) 92vw, 838px", eager=True)}</figure>' if proof.get("image") else "")
+        extra_js = f'<script src="/assets/{proof["id"]}.js" defer></script>' if (ROOT / f"assets/{proof['id']}.js").is_file() else ""
+        content = shot + glance + markdown(proof["body"]) + extra_js
+        page(f"projects/{proof['id']}.html", proof["title"] + " — Lucas Flowers", proof["summary"], reading(proof["title"], escape(proof["summary"]), content, "/projects/formal-proofs.html", "Formal proofs"))
 
     page("about.html", "About — Lucas Flowers", "Lucas Flowers, AI major at Purdue University, minoring in electrical and computer engineering.", reading("Hi, I'm Lucas.", "Artificial Intelligence at Purdue University, minoring in electrical and computer engineering.", '''<figure class="about-portrait"><img src="/assets/portrait.webp" width="420" height="630" alt="Lucas Flowers"></figure>
 <p>I'm from Phoenix and I'm in my first year at Purdue. I'm studying AI, minoring in electrical and computer engineering, and part of the John Martinson Honors College.</p>
