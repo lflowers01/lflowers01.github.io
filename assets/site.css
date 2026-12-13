@@ -439,6 +439,13 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .proof-details dd a{color:var(--ink)}
 .proof-toolchain,.proof-ai-credit{color:var(--soft)}
 .prose .proof-decls code{font:12px/1.6 Departure,monospace;color:var(--accent)}
+.proof-decls details>summary{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer;list-style:none;font:12px/1.5 Departure,monospace;color:var(--accent)}
+@media(max-width:700px),(pointer:coarse){.proof-decls details>summary{min-height:44px}}
+.proof-decls details>summary::-webkit-details-marker{display:none}
+.proof-decls details>summary::before{content:'+';color:var(--copper)}
+.proof-decls details[open]>summary::before{content:'-'}
+.proof-decls details>summary:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.proof-decls-list{margin-top:4px;line-height:1.6}
 .proof-glance-box{margin:0 0 38px;padding:18px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none}
 .proof-glance-box .proof-details{margin:0;gap:6px}
 .proof-glance-box .proof-actions{margin:8px 0 0}

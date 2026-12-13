@@ -132,7 +132,9 @@ async def run_checks(base_url: str):
         assert "Paul D. Hanna" in a355_text
         assert "Palomar submission pending" in a355_text
         assert "Registered on Palomar" not in a355_text
-        assert "OeisA355350.hanna_column_5_sigma1" in a355_text
+        assert "12 comparator-audited declarations" in a355_text
+        await page.locator(".proof-decls details summary").click()
+        assert "OeisA355350.hanna_column_5_sigma1" in (await page.locator("main").inner_text())
 
         # Default cell (n=4, k=3) at r=0: T(4,3) = 10 vs p_9(1) = 9 (+1 defect)
         assert await page.locator("#hannaValOut").inner_text() == "10"

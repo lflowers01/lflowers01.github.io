@@ -173,8 +173,15 @@ EXT_ICON = '<span aria-hidden="true">\u2197</span><span class="sr-only"> (opens 
 
 
 def proof_glance_dl(proof, include_decls=True, include_author=True):
-    decls = ", ".join(f"<code>{escape(d)}</code>" for d in proof["declarations"])
-    decl_row = f'<div><dt>Theorems</dt><dd class="proof-decls">{decls}</dd></div>' if include_decls else ""
+    decl_items = [f"<code>{escape(d)}</code>" for d in proof["declarations"]]
+    if len(decl_items) > 4:
+        decls_html = (
+            f'<details class="proof-decls-disclosure"><summary>{len(decl_items)} comparator-audited declarations</summary>'
+            f'<div class="proof-decls-list">{", ".join(decl_items)}</div></details>'
+        )
+    else:
+        decls_html = ", ".join(decl_items)
+    decl_row = f'<div><dt>Theorems</dt><dd class="proof-decls">{decls_html}</dd></div>' if include_decls else ""
     palomar_dd = (
         f'<a href="{escape(proof["palomar_url"], quote=True)}">{escape(proof["palomar_status"])} {EXT_ICON}</a>'
         if proof["palomar_url"] else escape(proof["palomar_status"])
