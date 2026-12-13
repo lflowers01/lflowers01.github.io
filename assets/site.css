@@ -469,3 +469,43 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
   .a278847-grid{grid-template-columns:1fr;gap:16px}
   .a278847-stats{grid-template-columns:1fr}
 }
+
+/* OEIS A355350 triangle & quasimodular divisor-sum defect workbench (/projects/oeis-a355350). */
+.a355350-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 18px;padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.a355350-params,.a355350-spots{margin:0;gap:0 8px}
+.a355350-params button,.a355350-spots button{font-size:12px;padding-inline:6px;min-width:44px}
+.a355350-tri-wrap{overflow-x:auto;padding:14px 0 12px;border-bottom:1px solid var(--line);scrollbar-color:var(--line) var(--surface);scrollbar-width:thin}
+.a355350-tri{width:100%;min-width:610px;border-collapse:separate;border-spacing:3px;font:12px/1.3 Departure,monospace;font-variant-numeric:tabular-nums}
+.a355350-tri th{padding:5px 6px;color:var(--soft);font-weight:400;font-size:12px;text-align:right;white-space:nowrap}
+.a355350-tri th.a355350-row-hd{text-align:left;width:48px;color:var(--soft)}
+.a355350-tri th[data-col-regime="pure"]{color:var(--accent)}
+.a355350-tri th[data-col-regime="defect"]{color:var(--copper)}
+.a355350-tri td{padding:0;vertical-align:middle}
+.a355350-tri td.a355350-empty{background:transparent}
+.a355350-cell{display:flex;align-items:center;justify-content:flex-end;width:100%;min-width:60px;min-height:44px;padding:4px 7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:12px/1.2 Departure,monospace;font-variant-numeric:tabular-nums;text-align:right;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.a355350-cell[data-regime="pure"]{border-color:color-mix(in srgb,var(--accent) 44%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.a355350-cell[data-regime="defect"]{border-color:color-mix(in srgb,var(--copper) 52%,var(--line));background:color-mix(in srgb,var(--copper) 9%,var(--bg))}
+.a355350-cell:hover{border-color:var(--ink)}
+.a355350-cell[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.a355350-cell[data-regime="defect"][aria-pressed="true"]{border-color:var(--copper);background:var(--copper);color:var(--bg)}
+.a355350-cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px;position:relative;z-index:1}
+.a355350-tri-static{border-collapse:collapse}
+.a355350-tri-static th,.a355350-tri-static td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.a355350-tri-static th:first-child,.a355350-tri-static td:first-child{text-align:left;color:var(--soft)}
+.a355350-tri-static td[data-static-focus="true"]{color:var(--copper);background:color-mix(in srgb,var(--copper) 14%,transparent)}
+.a355350-inspector{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;padding:14px 0 12px;border-bottom:1px solid var(--line);margin:0}
+.a355350-inspector>div{min-width:0}
+.a355350-inspector dt{font:12px/1.45 Departure,monospace;color:var(--soft)}
+.a355350-inspector dd{margin:4px 0 0;font:14px/1.45 Departure,monospace;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.a355350-inspector>div.a355350-decomp{grid-column:1/-1;padding-top:8px;border-top:1px dashed var(--line)}
+.a355350-inspector>div.a355350-decomp dd{font:13.5px/1.65 Verdana,Tahoma,sans-serif;color:var(--ink)}
+.a355350-legend{margin:10px 0 12px}
+.a355350-sw-base{background:var(--bg);border:1.5px solid var(--line)}
+.a355350-sw-pure{background:color-mix(in srgb,var(--accent) 22%,var(--bg));border:1.5px solid var(--accent)}
+.a355350-sw-def{background:color-mix(in srgb,var(--copper) 26%,var(--bg));border:1.5px solid var(--copper)}
+@media(max-width:700px){
+  .a355350-inspector{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a355350-controls{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:420px){.a355350-inspector{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.a355350-cell{transition:none}}

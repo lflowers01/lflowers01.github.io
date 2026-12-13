@@ -433,8 +433,69 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="a278847-workbench"', a278_html)
         self.assertLess(a278_html.index('class="proof-glance-box"'), a278_html.index('id="a278847-workbench"'))
         self.assertRegex(a278_html, r'src="/assets/oeis-a278847\.js\?v=[0-9a-f]{8}"')
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "notes/fifty-years-out.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a355350.html", "notes/fifty-years-out.html"):
             self.assertNotIn("/assets/oeis-a278847.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_oeis_a355350_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        home = (dist / "index.html").read_text(encoding="utf-8")
+        projects = (dist / "projects/index.html").read_text(encoding="utf-8")
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        a355_path = dist / "projects/oeis-a355350.html"
+        self.assertTrue(a355_path.is_file())
+        a355_html = a355_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/oeis-a355350</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing in (home, projects):
+            self.assertNotIn('href="/projects/oeis-a355350"', listing)
+        self.assertIn('href="/projects/oeis-a355350"', proofs_html)
+        self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/oeis-a278847"'))
+        main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Palomar submission pending', main_body)
+        self.assertIn('Palomar submission pending', proofs_html)
+        a355_entry = proofs_html.split('id="oeis-a355350"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', a355_entry)
+        self.assertNotIn('PALOMAR-', a355_entry)
+        self.assertNotIn('zenodo', a355_entry.lower())
+        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertNotIn('PALOMAR-', main_body)
+        self.assertNotIn('formal-conjectures', main_body)
+        for decl in (
+            'OeisA355350.hanna_series_exists_unique',
+            'OeisA355350.hanna_conjecture_C1',
+            'OeisA355350.hanna_conjecture_C2',
+            'OeisA355350.hanna_param_series_exists_unique',
+            'OeisA355350.hanna_param_conjecture_C1',
+            'OeisA355350.hanna_param_conjecture_C2',
+            'OeisA355350.hanna_column_3_sigma1',
+            'OeisA355350.hanna_column_4_sigma1',
+            'OeisA355350.hanna_column_5_sigma1',
+            'OeisA355350.pairedBinomSeries_exists_operatorPoly',
+            'OeisA355350.jacobi_cube_identity',
+            'OeisA355350.hanna_initial_values',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, a355_html)
+        pdf_dist = dist / "assets/projects/oeis-a355350.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            hashlib.sha256((ROOT / "assets/projects/oeis-a355350.pdf").read_bytes()).hexdigest(),
+        )
+        self.assertIn('href="/assets/projects/oeis-a355350.pdf" target="_blank" rel="noopener"', a355_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a355350" target="_blank" rel="noopener"', a355_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a355350/blob/a77a723cb62fcc9ed475869a632bceea6918a6e6/Solution.lean" target="_blank" rel="noopener"', a355_html)
+        self.assertIn('a77a723', a355_html)
+        self.assertIn('id="a355350-workbench"', a355_html)
+        self.assertLess(a355_html.index('class="proof-glance-box"'), a355_html.index('id="a355350-workbench"'))
+        self.assertRegex(a355_html, r'src="/assets/oeis-a355350\.js\?v=[0-9a-f]{8}"')
+        for stale in ('GiugaSequences', 'a355360_conjecture_C1', 'a355360_conjecture_C2', 'T(4, 3) = 9', 'Proposition 4.2', 'Corollary 4.4', 'fartpad'):
+            self.assertNotIn(stale, a355_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html"):
+            self.assertNotIn("/assets/oeis-a355350.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_fifty_years_out_forecast_note(self):
         dist = ROOT / "dist"

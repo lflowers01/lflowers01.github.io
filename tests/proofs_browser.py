@@ -40,6 +40,8 @@ async def run_checks(base_url: str):
 
         catalog_text = await page.locator("main").inner_text()
         assert "@" not in catalog_text
+        assert "OEIS A355350" in catalog_text
+        assert "Palomar submission pending" in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
@@ -122,8 +124,54 @@ async def run_checks(base_url: str):
         row_cursor = await page.evaluate("getComputedStyle(document.querySelector('#permSeqBody tr')).cursor")
         assert row_cursor != "pointer", row_cursor
 
-        # 3. Responsive, touch-target & theme checks across /projects/formal-proofs and /projects/oeis-a278847 at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/oeis-a278847"):
+        # 2b. Navigate into OEIS A355350 proof page and exercise interactive triangle & defect workbench
+        await page.goto(base_url + "/projects/oeis-a355350")
+        await page.evaluate("document.fonts.ready")
+        a355_text = await page.locator("main").inner_text()
+        assert "@" not in a355_text
+        assert "Paul D. Hanna" in a355_text
+        assert "Palomar submission pending" in a355_text
+        assert "Registered on Palomar" not in a355_text
+        assert "OeisA355350.hanna_column_5_sigma1" in a355_text
+
+        # Default cell (n=4, k=3) at r=0: T(4,3) = 10 vs p_9(1) = 9 (+1 defect)
+        assert await page.locator("#hannaValOut").inner_text() == "10"
+        assert await page.locator("#hannaPartOut").inner_text() == "9"
+        assert await page.locator("#hannaVerdictOut").get_attribute("data-valid") == "false"
+
+        # Conjecture C.1 spot (4,1): T(4,1) = p_3(3) = 22
+        await page.locator('[data-hanna-spot="0,4,1"]').click()
+        assert await page.locator("#hannaValOut").inner_text() == "22"
+        assert await page.locator("#hannaPartOut").inner_text() == "22"
+        assert await page.locator("#hannaVerdictOut").get_attribute("data-valid") == "true"
+
+        # Conjecture C.2 spot (5,2): T(5,2) = p_6(3) = 98
+        await page.locator('[data-hanna-spot="0,5,2"]').click()
+        assert await page.locator("#hannaValOut").inner_text() == "98"
+        assert await page.locator("#hannaVerdictOut").get_attribute("data-valid") == "true"
+
+        # Switch parameter to r = 1 (OEIS A355360): T_1(5,2) = 2 * p_6(3) = 196
+        await page.locator('[data-hanna-r="1"]').click()
+        assert await page.locator("#hannaValOut").inner_text() == "196"
+        assert await page.locator("#hannaPartOut").inner_text() == "196"
+
+        # Switch parameter to r = -1: Column 2 vanishes identically, T_{-1}(5,2) = 0
+        await page.locator('[data-hanna-r="-1"]').click()
+        assert await page.locator("#hannaValOut").inner_text() == "0"
+        assert await page.locator("#hannaPartOut").inner_text() == "0"
+
+        # Column 5 spot (7,5) at r = 0: T(7,5) = 246 vs p_15(2) = 135 (+111 defect) and keyboard arrow navigation
+        await page.locator('[data-hanna-spot="0,7,5"]').click()
+        assert await page.locator("#hannaValOut").inner_text() == "246"
+        assert await page.locator("#hannaPartOut").inner_text() == "135"
+        assert await page.locator("#hannaVerdictOut").get_attribute("data-valid") == "false"
+        cell_7_5 = page.locator('.a355350-cell[data-cell-n="7"][data-cell-k="5"]')
+        await cell_7_5.focus()
+        await page.keyboard.press("ArrowLeft")
+        assert await page.locator("#hannaValOut").inner_text() == "910"
+
+        # 3. Responsive, touch-target & theme checks across /projects/formal-proofs, /projects/oeis-a278847, and /projects/oeis-a355350 at 320, 390, 768, 1440px
+        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a355350"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -140,6 +188,9 @@ async def run_checks(base_url: str):
         await nojs.goto(base_url + "/projects/oeis-a278847")
         assert await nojs.locator("#permSeqTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/oeis-a278847.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/oeis-a355350")
+        assert await nojs.locator("#hannaStaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/oeis-a355350.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors
