@@ -4,7 +4,7 @@ title: WOWII Conjecture 399c
 date: '2026-12-11'
 area: Graph theory
 summary: 'Lucas Daniel Flowers (with Gemini 4 Carbon) formally disproved WOWII Conjecture 399c at n = 11 via a 31-edge equality witness and proved the sharp replacement bound in Lean 4, registered on Palomar.'
-problem: 'Does every simple connected graph G on n > 2 vertices satisfy γ₂(G) ≤ (2/3) WP(Gᶜ) + 2|M(G)|?'
+problem: 'Does every simple connected graph G on n > 2 vertices have 2-domination number γ₂(G) at most (2/3) WP(Gᶜ) + 2|M(G)|, where WP(Gᶜ) is the Welsh–Powell complement coloring bound and M(G) is the set of vertices with smallest neighborhood independence?'
 posed_by: 'Ermelinda DeLaViña / Graffiti.pc (Written on the Wall II, January 2010; formalized in google-deepmind/formal-conjectures)'
 result: 'Disproved via an 11-vertex, 31-edge connected witness G₁₁ (γ₂ = 5 > 14/3), with sharp universal repair γ₂(G) ≤ WP(Gᶜ) + |M(G)| proved for every nonempty finite simple graph.'
 verification: 'Verified in Lean 4 (kernel-checked, comparator-audited)'

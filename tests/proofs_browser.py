@@ -41,7 +41,7 @@ async def run_checks(base_url: str):
         catalog_text = await page.locator("main").inner_text()
         assert "@" not in catalog_text
         assert "OEIS A355350" in catalog_text
-        assert "Palomar submission pending" in catalog_text
+        assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
@@ -130,7 +130,7 @@ async def run_checks(base_url: str):
         a355_text = await page.locator("main").inner_text()
         assert "@" not in a355_text
         assert "Paul D. Hanna" in a355_text
-        assert "Palomar submission pending" in a355_text
+        assert "Submitted to Palomar (review complete; registration pending)" in a355_text
         assert "Registered on Palomar" not in a355_text
         assert "12 comparator-audited declarations" in a355_text
         await page.locator(".proof-decls details summary").click()

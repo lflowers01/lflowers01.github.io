@@ -271,6 +271,10 @@ def proof_entry(proof):
         f'<a href="{escape("https://doi.org/" + proof["doi"], quote=True)}">DOI {EXT_ICON}</a>'
         if proof.get("doi") else ""
     )
+    source_link = (
+        f'<a href="{escape(proof["source_url"], quote=True)}">{escape(proof["source_label"])} {EXT_ICON}</a>'
+        if proof.get("source_url") else ""
+    )
     return f'''<article class="tool-entry proof-entry" id="{slug}">
   <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{escape(proof["date"])}{meta_status}</div>
   <h2><a class="proof-title-link" href="/projects/{slug}.html">{escape(proof["title"])}</a></h2>
@@ -281,6 +285,7 @@ def proof_entry(proof):
     {pdf_link}
     {palomar_link}
     {doi_link}
+    {source_link}
     <a href="{repo}">Repository {EXT_ICON}</a>
     {commit_link}
   </div>

@@ -454,8 +454,8 @@ class SiteTests(unittest.TestCase):
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Palomar submission pending', main_body)
-        self.assertIn('Palomar submission pending', proofs_html)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
         a355_entry = proofs_html.split('id="oeis-a355350"', 1)[1].split('</article>', 1)[0]
         self.assertNotIn('Registered on Palomar', a355_entry)
         self.assertNotIn('PALOMAR-', a355_entry)
