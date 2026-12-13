@@ -358,10 +358,20 @@ class SiteTests(unittest.TestCase):
         self.assertIn('11,989,762', report)
         self.assertIn('(1, 1)', report)
         self.assertIn('(2, 0)', report)
-        self.assertIn('PALOMAR-2026-12-13-000030', report)
+        for surface in (report, proofs_index):
+            self.assertIn('Registered on Palomar', surface)
+            self.assertIn('PALOMAR-2026-12-13-000030', surface)
+            self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000030" target="_blank" rel="noopener"', surface)
+            self.assertIn('10.5281/zenodo.25149401', surface)
+            self.assertIn('href="https://doi.org/10.5281/zenodo.25149401" target="_blank" rel="noopener"', surface)
+            self.assertIn('href="https://github.com/lflowers01/wowii-399c/releases/tag/v1.0.0" target="_blank" rel="noopener"', surface)
+            self.assertIn('href="https://github.com/google-deepmind/formal-conjectures/pull/10437" target="_blank" rel="noopener"', surface)
+            self.assertIn('open (under review)', surface)
+            self.assertIn('href="https://github.com/google-deepmind/formal-conjectures/issues/10208" target="_blank" rel="noopener"', surface)
         self.assertIn('Author: Lucas Daniel Flowers', report)
-        for stale in ('edge-minimal', 'unique coordinatewise', 'first machine-checked', 'd38gd1lrjdnu', '<PALOMAR_ENTRY_ID>'):
+        for stale in ('edge-minimal', 'unique coordinatewise', 'first machine-checked', 'd38gd1lrjdnu', '<PALOMAR_ENTRY_ID>', 'Registration requested', 'accepted by DeepMind'):
             self.assertNotIn(stale, report)
+            self.assertNotIn(stale, proofs_index)
         self.assertNotIn('11.7M', home)
         self.assertNotIn('11.7M', projects)
         self.assertIn('JoZfnjtrwC?', report)

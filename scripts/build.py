@@ -179,6 +179,28 @@ def proof_glance_dl(proof, include_decls=True, include_author=True):
         f'<a href="{escape(proof["palomar_url"], quote=True)}">{escape(proof["palomar_status"])} {EXT_ICON}</a>'
         if proof["palomar_url"] else escape(proof["palomar_status"])
     )
+    repo = escape(proof["repo"], quote=True)
+    sha = escape(proof["commit"], quote=True)
+    archive_parts = []
+    if proof.get("doi"):
+        doi_href = escape("https://doi.org/" + proof["doi"], quote=True)
+        archive_parts.append(f'Zenodo DOI <a href="{doi_href}">{escape(proof["doi"])} {EXT_ICON}</a>')
+    if proof.get("release_tag"):
+        tag_href = f'{repo}/releases/tag/{escape(proof["release_tag"], quote=True)}'
+        commit_note = (
+            f' (locked commit <a href="{repo}/tree/{sha}"><code>{sha[:7]}</code> {EXT_ICON}</a>)'
+            if sha else ""
+        )
+        archive_parts.append(f'GitHub release <a href="{tag_href}">{escape(proof["release_tag"])} {EXT_ICON}</a>{commit_note}')
+    archive_row = f'<div><dt>Archive</dt><dd>{" &middot; ".join(archive_parts)}</dd></div>' if archive_parts else ""
+    upstream_row = ""
+    if proof.get("upstream_url"):
+        up_main = f'<a href="{escape(proof["upstream_url"], quote=True)}">{escape(proof["upstream_status"])} {EXT_ICON}</a>'
+        up_issue = (
+            f' &middot; <a href="{escape(proof["upstream_issue_url"], quote=True)}">{escape(proof["upstream_issue_label"])} {EXT_ICON}</a>'
+            if proof.get("upstream_issue_url") else ""
+        )
+        upstream_row = f'<div><dt>Upstream</dt><dd>{up_main}{up_issue}</dd></div>'
     author_row = (
         f'<div><dt>Author</dt><dd>{escape(proof["author"])} <span class="proof-ai-credit">(formalized with {escape(proof["ai_system"])})</span></dd></div>'
         if include_author else ""
@@ -190,6 +212,8 @@ def proof_glance_dl(proof, include_decls=True, include_author=True):
   <div><dt>Verification</dt><dd>{escape(proof["verification"])} &middot; <span class="proof-toolchain">{escape(proof["toolchain"])}</span></dd></div>
   {decl_row}
   <div><dt>Palomar</dt><dd>{palomar_dd}</dd></div>
+  {archive_row}
+  {upstream_row}
   {author_row}
 </dl>'''
 
@@ -200,10 +224,15 @@ def proof_detail_actions(proof):
     links = []
     if proof["pdf"]:
         links.append(f'<a href="{escape(proof["pdf"], quote=True)}">Read the paper (PDF)</a>')
+    if proof["palomar_url"]:
+        links.append(f'<a href="{escape(proof["palomar_url"], quote=True)}">Palomar entry {EXT_ICON}</a>')
+    if proof.get("doi"):
+        links.append(f'<a href="{escape("https://doi.org/" + proof["doi"], quote=True)}">DOI {EXT_ICON}</a>')
     if sha:
         links.append(f'<a href="{repo}/blob/{sha}/Solution.lean">Solution.lean {EXT_ICON}</a>')
         links.append(f'<a href="{repo}/blob/{sha}/Challenge.lean">Challenge.lean {EXT_ICON}</a>')
-        links.append(f'<a href="{repo}/tree/{sha}">Commit {sha[:7]} {EXT_ICON}</a>')
+        if not proof.get("release_tag"):
+            links.append(f'<a href="{repo}/tree/{sha}">Commit {sha[:7]} {EXT_ICON}</a>')
     if proof.get("source_url"):
         links.append(f'<a href="{escape(proof["source_url"], quote=True)}">{escape(proof["source_label"])} {EXT_ICON}</a>')
     links.append(f'<a href="{repo}">GitHub {EXT_ICON}</a>')
@@ -213,9 +242,10 @@ def proof_detail_actions(proof):
 def proof_entry(proof):
     slug = escape(proof["id"])
     repo = escape(proof["repo"], quote=True)
+    meta_status = " / Registered on Palomar" if proof["palomar_url"] else ""
     commit_link = (
         f'<a href="{repo}/tree/{escape(proof["commit"], quote=True)}">Commit {escape(proof["commit"][:7])} {EXT_ICON}</a>'
-        if proof["commit"] else ""
+        if proof["commit"] and not proof.get("release_tag") else ""
     )
     pdf_link = f'<a href="{escape(proof["pdf"], quote=True)}">Paper (PDF)</a>' if proof["pdf"] else ""
     palomar_link = (
@@ -223,17 +253,22 @@ def proof_entry(proof):
         if proof["palomar_url"]
         else f'<a href="https://palomar-registry.org/">Palomar Registry {EXT_ICON}</a>'
     )
+    doi_link = (
+        f'<a href="{escape("https://doi.org/" + proof["doi"], quote=True)}">DOI {EXT_ICON}</a>'
+        if proof.get("doi") else ""
+    )
     return f'''<article class="tool-entry proof-entry" id="{slug}">
-  <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{escape(proof["date"])}</div>
+  <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{escape(proof["date"])}{meta_status}</div>
   <h2><a class="proof-title-link" href="/projects/{slug}.html">{escape(proof["title"])}</a></h2>
   <p>{escape(proof["summary"])}</p>
   {proof_glance_dl(proof)}
   <div class="tool-actions">
     <a href="/projects/{slug}.html">Read the proof</a>
     {pdf_link}
+    {palomar_link}
+    {doi_link}
     <a href="{repo}">Repository {EXT_ICON}</a>
     {commit_link}
-    {palomar_link}
   </div>
 </article>'''
 
@@ -392,7 +427,7 @@ def build():
     proofs_project = {
         "id": "formal-proofs", "title": "Formal proofs", "tag": "Collection", "image": "",
         "status": "", "date": "",
-        "summary": "Machine-checked Lean 4 proofs and disproofs in combinatorics and number theory, with companion papers.",
+        "summary": "Machine-checked Lean 4 proofs and disproofs, with companion papers and Palomar Registry entries.",
     }
     featured_tools = project_card(dict(tools_project, image="/assets/projects/ai-tools.webp"), "Browse the tools")
     featured_proofs = project_card(dict(proofs_project, image="/assets/projects/formal-proofs.webp"), "Browse the proofs")

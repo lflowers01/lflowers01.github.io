@@ -28,9 +28,10 @@ def load_posts(directory, kind):
                     {'x', 'y'} if kind == 'notes'
                     else {
                         'area', 'problem', 'posed_by', 'result', 'verification', 'toolchain',
-                        'declarations', 'palomar_status', 'palomar_url', 'repo', 'commit',
-                        'pdf', 'author', 'ai_system', 'disclosure', 'source_label', 'source_url',
-                        'image', 'image_alt',
+                        'declarations', 'palomar_status', 'palomar_url', 'release_tag', 'doi',
+                        'upstream_status', 'upstream_url', 'upstream_issue_label', 'upstream_issue_url',
+                        'repo', 'commit', 'pdf', 'author', 'ai_system', 'disclosure',
+                        'source_label', 'source_url', 'image', 'image_alt',
                     } if kind == 'proofs'
                     else {'status', 'role', 'repo', 'image', 'image_alt', 'tag'}
                 )
@@ -84,6 +85,12 @@ def load_posts(directory, kind):
                     declarations=decls,
                     palomar_status=meta.get('palomar_status', 'Registration pending'),
                     palomar_url=meta.get('palomar_url', ''),
+                    release_tag=meta.get('release_tag', ''),
+                    doi=meta.get('doi', ''),
+                    upstream_status=meta.get('upstream_status', ''),
+                    upstream_url=meta.get('upstream_url', ''),
+                    upstream_issue_label=meta.get('upstream_issue_label', ''),
+                    upstream_issue_url=meta.get('upstream_issue_url', ''),
                     repo=meta.get('repo', ''),
                     commit=str(meta.get('commit', '')),
                     pdf=meta.get('pdf', ''),
@@ -105,13 +112,25 @@ def load_posts(directory, kind):
                 req_str = ('area', 'problem', 'posed_by', 'result', 'verification', 'toolchain', 'palomar_status', 'repo', 'author', 'ai_system')
                 if not all(isinstance(entry[k], str) and entry[k].strip() for k in req_str):
                     raise ValueError('Proof metadata fields must be nonempty text')
-                if not all(isinstance(entry[k], str) for k in ('palomar_url', 'commit', 'pdf', 'source_label', 'source_url', 'image', 'imageAlt')):
+                opt_str = (
+                    'palomar_url', 'release_tag', 'doi', 'upstream_status', 'upstream_url',
+                    'upstream_issue_label', 'upstream_issue_url', 'commit', 'pdf',
+                    'source_label', 'source_url', 'image', 'imageAlt',
+                )
+                if not all(isinstance(entry[k], str) for k in opt_str):
                     raise ValueError('Optional proof fields must be text')
-                if bool(entry['source_label'].strip()) != bool(entry['source_url'].strip()):
-                    raise ValueError('source_label and source_url must be provided together')
+                for lk, uk in (
+                    ('source_label', 'source_url'),
+                    ('upstream_status', 'upstream_url'),
+                    ('upstream_issue_label', 'upstream_issue_url'),
+                ):
+                    if bool(entry[lk].strip()) != bool(entry[uk].strip()):
+                        raise ValueError(f'{lk} and {uk} must be provided together')
+                if entry['doi'] and not re.fullmatch(r'10\.\d{4,9}/[^\s"<>]+', entry['doi']):
+                    raise ValueError('doi must be a bare DOI identifier')
                 if entry['commit'] and not re.fullmatch(r'[0-9a-f]{7,40}', entry['commit']):
                     raise ValueError('commit must be a lowercase hex git SHA')
-                for key in ('repo', 'palomar_url', 'source_url'):
+                for key in ('repo', 'palomar_url', 'source_url', 'upstream_url', 'upstream_issue_url'):
                     value = entry[key]
                     if key == 'repo' or value:
                         if not (urlsplit(value).scheme == 'https' and urlsplit(value).netloc):

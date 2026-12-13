@@ -45,8 +45,13 @@ async def run_checks(base_url: str):
         assert "@" not in body_text
         assert "11,989,762" in body_text
         assert "(2, 0)" in body_text
-        assert "Submitted to the Palomar Formalization Registry (mechanical verification and editorial review passed with zero issues; registration requested and archival in progress)." in body_text
-        for forbidden in ("edge-minimal", "unique coordinatewise", "first machine-checked", "d38gd1lrjdnu"):
+        assert "Registered on Palomar" in body_text
+        assert "PALOMAR-2026-12-13-000030" in body_text
+        assert "10.5281/zenodo.25149401" in body_text
+        assert "v1.0.0" in body_text
+        assert "PR #10437 open (under review)" in body_text
+        assert "#10208" in body_text
+        for forbidden in ("edge-minimal", "unique coordinatewise", "first machine-checked", "d38gd1lrjdnu", "Registration requested", "accepted by DeepMind"):
             assert forbidden not in body_text, forbidden
         workbench = page.locator("#g11-workbench")
         assert await workbench.is_visible()

@@ -43,6 +43,10 @@ async def run_checks(base_url: str):
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
+        assert "Registered on Palomar" in catalog_text
+        assert "PALOMAR-2026-12-13-000030" in catalog_text
+        assert "10.5281/zenodo.25149401" in catalog_text
+        assert "PR #10437 open (under review)" in catalog_text
         assert "Registration pending" in catalog_text
 
         # Catalog heading hover stays --ink, uses a 1px underline, and suppresses reading-page h2::after

@@ -2,7 +2,7 @@
 title: WOWII Conjecture 399c
 date: '2026-12-11'
 area: Graph theory
-summary: 'Lucas Daniel Flowers (with Gemini 4 Carbon) formally disproved WOWII Conjecture 399c at n = 11 via a 31-edge equality witness and proved the sharp replacement bound in Lean 4.'
+summary: 'Lucas Daniel Flowers (with Gemini 4 Carbon) formally disproved WOWII Conjecture 399c at n = 11 via a 31-edge equality witness and proved the sharp replacement bound in Lean 4, registered on Palomar.'
 problem: 'Does every simple connected graph G on n > 2 vertices satisfy γ₂(G) ≤ (2/3) WP(Gᶜ) + 2|M(G)|?'
 posed_by: 'Ermelinda DeLaViña / Graffiti.pc (Written on the Wall II, January 2010; formalized in google-deepmind/formal-conjectures)'
 result: 'Disproved via an 11-vertex, 31-edge connected witness G₁₁ (γ₂ = 5 > 14/3), with sharp universal repair γ₂(G) ≤ WP(Gᶜ) + |M(G)| proved for every nonempty finite simple graph.'
@@ -11,8 +11,14 @@ toolchain: 'Lean v4.36.0 · Mathlib v4.36.0 · 0 sorry · 0 native_decide'
 declarations:
   - WrittenOnTheWallII.GraphConjecture399c.conjecture399c
   - WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c
-palomar_status: Registered (PALOMAR-2026-12-13-000030)
+palomar_status: Registered on Palomar (PALOMAR-2026-12-13-000030, version 1)
 palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000030
+release_tag: v1.0.0
+doi: 10.5281/zenodo.25149401
+upstream_status: 'formal-conjectures PR #10437 open (under review)'
+upstream_url: https://github.com/google-deepmind/formal-conjectures/pull/10437
+upstream_issue_label: 'issue #10208 updated'
+upstream_issue_url: https://github.com/google-deepmind/formal-conjectures/issues/10208
 repo: https://github.com/lflowers01/wowii-399c
 commit: 96a841ed3ceae3c4ec9c400d0ada11f866f512b8
 pdf: /assets/projects/wowii-399c-disproof.pdf
@@ -60,7 +66,8 @@ On *G*₁₁, this bound holds with exact equality (`5 = 4 + 1`). Together with 
 Both main theorems are verified from scratch in Lean `v4.36.0` against Mathlib `v4.36.0` at commit [`96a841e`](https://github.com/lflowers01/wowii-399c/commit/96a841ed3ceae3c4ec9c400d0ada11f866f512b8):
 
 - [`Challenge.lean`](https://github.com/lflowers01/wowii-399c/blob/96a841ed3ceae3c4ec9c400d0ada11f866f512b8/Challenge.lean) imports Mathlib and copies `IsKDominating`, `kDominationNumber`, `degreeSequence`, and `indepNeighborsCard` verbatim from `google-deepmind/formal-conjectures` (`85d07e565cad`).
-- [`Solution.lean`](https://github.com/lflowers01/wowii-399c/blob/96a841ed3ceae3c4ec9c400d0ada11f866f512b8/Solution.lean) proves `WrittenOnTheWallII.GraphConjecture399c.conjecture399c` (the negation specialized to `α : Type`) and `repaired_conjecture399c` with **zero `sorry`**, **zero `native_decide`**, and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited locally with [`leanprover/comparator`](https://github.com/leanprover/comparator). Registered on the [Palomar Formalization Registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000030) (`PALOMAR-2026-12-13-000030`).
+- [`Solution.lean`](https://github.com/lflowers01/wowii-399c/blob/96a841ed3ceae3c4ec9c400d0ada11f866f512b8/Solution.lean) proves `WrittenOnTheWallII.GraphConjecture399c.conjecture399c` (the negation specialized to `α : Type`) and `repaired_conjecture399c` with **zero `sorry`**, **zero `native_decide`**, and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited locally with [`leanprover/comparator`](https://github.com/leanprover/comparator).
+- **Registry, archive & upstream status:** Registered on the [Palomar Formalization Registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000030) as `PALOMAR-2026-12-13-000030` (version 1), released on GitHub at [`v1.0.0`](https://github.com/lflowers01/wowii-399c/releases/tag/v1.0.0) on locked commit [`96a841e`](https://github.com/lflowers01/wowii-399c/commit/96a841ed3ceae3c4ec9c400d0ada11f866f512b8), and archived on Zenodo at DOI [`10.5281/zenodo.25149401`](https://doi.org/10.5281/zenodo.25149401). Upstream `google-deepmind/formal-conjectures` [PR `#10437`](https://github.com/google-deepmind/formal-conjectures/pull/10437) is open (under review), and [issue `#10208`](https://github.com/google-deepmind/formal-conjectures/issues/10208) is updated.
 
 ## Credits & prior work
 
