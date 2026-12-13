@@ -41,6 +41,7 @@ async def run_checks(base_url: str):
         catalog_text = await page.locator("main").inner_text()
         assert "@" not in catalog_text
         assert "OEIS A355350" in catalog_text
+        assert "Ordered Non-Nested Matching Ramsey Numbers" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
@@ -173,8 +174,44 @@ async def run_checks(base_url: str):
         await page.keyboard.press("ArrowLeft")
         assert await page.locator("#hannaValOut").inner_text() == "910"
 
-        # 3. Responsive, touch-target & theme checks across /projects/formal-proofs, /projects/oeis-a278847, and /projects/oeis-a355350 at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a355350"):
+        # 2c. Navigate into non-nested-matching proof page and exercise 3-mode chord explorer
+        await page.goto(base_url + "/projects/non-nested-matching")
+        await page.evaluate("document.fonts.ready")
+        nnm_text = await page.locator("main").inner_text()
+        assert "@" not in nnm_text
+        assert "J\u00e1nos Bar\u00e1t" in nnm_text
+        assert "Submitted to Palomar (registration pending)" in nnm_text
+        assert "Registered on Palomar" not in nnm_text
+        assert "6 comparator-audited declarations" in nnm_text
+        await page.locator(".proof-decls details summary").click()
+        assert "NonNestedMatching.ramsey_non_nested_offdiag_five" in (await page.locator("main").inner_text())
+
+        # Mode 1 (K7 single-hole prefix): default Branch 1 (hole p=5), Branch 2 (red 5-matching), Branch 7 (hole p=4)
+        assert await page.locator("#nnmCol1Out").inner_text() == "Safe (2, 2)-prefix S"
+        assert await page.locator("#nnmVerdictOut").get_attribute("data-valid") == "true"
+        await page.locator('[data-nnm-preset="k7-b2"]').click()
+        assert await page.locator("#nnmCol1Out").inner_text() == "Direct red 5-matching"
+        await page.locator('[data-nnm-preset="k7-b7"]').click()
+        assert "hole p = 4" in (await page.locator("#nnmStateOut").inner_text())
+
+        # Mode 2 (K5 5-cycle vs K4 Cockayne-Lorimer lower-bound blocker)
+        await page.locator('[data-nnm-mode="k5"]').click()
+        assert "forced" in (await page.locator("#nnmStateOut").inner_text())
+        assert await page.locator("#nnmVerdictOut").get_attribute("data-valid") == "true"
+        await page.locator('[data-nnm-preset="k4-block"]').click()
+        assert await page.locator("#nnmVerdictOut").get_attribute("data-valid") == "false"
+
+        # Mode 3 (G_polar(4) safe-horizon barrier across |S|=2, |S|=5, |S|=7)
+        await page.locator('[data-nnm-mode="polar"]').click()
+        assert await page.locator("#nnmVerdictOut").get_attribute("data-valid") == "false"
+        assert "2(a + b) = 0" in (await page.locator("#nnmVerdictOut").inner_text())
+        await page.locator('[data-nnm-preset="p-h5-viol"]').click()
+        assert await page.locator("#nnmCol2Out").inner_text() == "6 vs 5"
+        await page.locator('[data-nnm-preset="p-h7-qual"]').click()
+        assert await page.locator("#nnmVerdictOut").get_attribute("data-valid") == "true"
+
+        # 3. Responsive, touch-target & theme checks across /projects/formal-proofs, /projects/oeis-a278847, /projects/oeis-a355350, and /projects/non-nested-matching at 320, 390, 768, 1440px
+        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a355350", "/projects/non-nested-matching"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -194,6 +231,9 @@ async def run_checks(base_url: str):
         await nojs.goto(base_url + "/projects/oeis-a355350")
         assert await nojs.locator("#hannaStaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/oeis-a355350.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/non-nested-matching")
+        assert await nojs.locator("#nnmArcSvg").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/non-nested-matching.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

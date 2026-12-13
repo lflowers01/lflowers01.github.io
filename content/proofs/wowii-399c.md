@@ -1,5 +1,5 @@
 ---
-rank: 3
+rank: 4
 title: WOWII Conjecture 399c
 date: '2026-12-11'
 area: Graph theory

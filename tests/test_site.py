@@ -449,7 +449,8 @@ class SiteTests(unittest.TestCase):
         for listing in (home, projects):
             self.assertNotIn('href="/projects/oeis-a355350"', listing)
         self.assertIn('href="/projects/oeis-a355350"', proofs_html)
-        self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/oeis-a355350"'))
+        self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/non-nested-matching"'))
+        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/oeis-a355350"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/wowii-399c"'))
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
@@ -495,8 +496,59 @@ class SiteTests(unittest.TestCase):
         for stale in ('GiugaSequences', 'a355360_conjecture_C1', 'a355360_conjecture_C2', 'T(4, 3) = 9', 'Proposition 4.2', 'Corollary 4.4', 'fartpad'):
             self.assertNotIn(stale, a355_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/non-nested-matching.html"):
             self.assertNotIn("/assets/oeis-a355350.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_non_nested_matching_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        nnm_path = dist / "projects/non-nested-matching.html"
+        self.assertTrue(nnm_path.is_file())
+        nnm_html = nnm_path.read_text(encoding="utf-8")
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/non-nested-matching"', listing)
+        self.assertIn('href="/projects/non-nested-matching"', proofs_html)
+        main_body = nnm_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Submitted to Palomar (registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (registration pending)', proofs_html)
+        nnm_entry = proofs_html.split('id="non-nested-matching"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', nnm_entry)
+        self.assertNotIn('PALOMAR-', nnm_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertNotIn('PALOMAR-', main_body)
+        for decl in (
+            'NonNestedMatching.ramsey_non_nested.variants.three_mul_sub_one_le_five',
+            'NonNestedMatching.ramsey_non_nested_offdiag_four',
+            'NonNestedMatching.ramsey_non_nested_offdiag_five',
+            'NonNestedMatching.ramsey_non_nested_offdiag_le_five',
+            'NonNestedMatching.hasMonoNonNestedMatching_four_mul_sub_six',
+            'NonNestedMatching.ramsey_non_nested_bounds',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, nnm_html)
+        pdf_dist = dist / "assets/projects/non-nested-matching.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "671340ed7ecebad17a10e1403a553a0e3b2397a1cc7942881eab03ed5bf1612e",
+        )
+        self.assertIn('href="/assets/projects/non-nested-matching.pdf" target="_blank" rel="noopener"', nnm_html)
+        self.assertIn('href="https://github.com/lflowers01/non-nested-matching" target="_blank" rel="noopener"', nnm_html)
+        self.assertIn('href="https://github.com/lflowers01/non-nested-matching/blob/396056f4fa277c73f3d45e2f1d2a0366bffa60a4/Solution.lean" target="_blank" rel="noopener"', nnm_html)
+        self.assertIn('href="https://arxiv.org/abs/2511.02892v1" target="_blank" rel="noopener"', nnm_html)
+        self.assertIn('396056f', nnm_html)
+        self.assertIn('id="nnm-workbench"', nnm_html)
+        self.assertLess(nnm_html.index('class="proof-glance-box"'), nnm_html.index('id="nnm-workbench"'))
+        self.assertRegex(nnm_html, r'src="/assets/non-nested-matching\.js\?v=[0-9a-f]{8}"')
+        for stale in ('5066371', 'Arxiv.\u00ab2511.02892\u00bb', '4n - 6 for all n >= 4', '4n \u2212 6 for all n \u2265 4', '593', 'fartpad'):
+            self.assertNotIn(stale, nnm_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html"):
+            self.assertNotIn("/assets/non-nested-matching.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html
