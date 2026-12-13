@@ -29,7 +29,8 @@ def load_posts(directory, kind):
                     else {
                         'area', 'problem', 'posed_by', 'result', 'verification', 'toolchain',
                         'declarations', 'palomar_status', 'palomar_url', 'repo', 'commit',
-                        'pdf', 'author', 'ai_system', 'image', 'image_alt',
+                        'pdf', 'author', 'ai_system', 'disclosure', 'source_label', 'source_url',
+                        'image', 'image_alt',
                     } if kind == 'proofs'
                     else {'status', 'role', 'repo', 'image', 'image_alt', 'tag'}
                 )
@@ -88,17 +89,29 @@ def load_posts(directory, kind):
                     pdf=meta.get('pdf', ''),
                     author=meta.get('author', 'Lucas Daniel Flowers'),
                     ai_system=meta.get('ai_system', 'Gemini 4 Carbon (Google Antigravity)'),
+                    disclosure=meta.get('disclosure', ''),
+                    source_label=meta.get('source_label', ''),
+                    source_url=meta.get('source_url', ''),
                     image=meta.get('image', ''),
                     imageAlt=meta.get('image_alt', title),
                 )
+                if not isinstance(entry['disclosure'], str):
+                    raise ValueError('disclosure must be text')
+                if not entry['disclosure'].strip():
+                    entry['disclosure'] = (
+                        f"Author: {entry['author']}. Formalized in Lean 4 with {entry['ai_system']} "
+                        f"under the direction and responsibility of {entry['author']}."
+                    )
                 req_str = ('area', 'problem', 'posed_by', 'result', 'verification', 'toolchain', 'palomar_status', 'repo', 'author', 'ai_system')
                 if not all(isinstance(entry[k], str) and entry[k].strip() for k in req_str):
                     raise ValueError('Proof metadata fields must be nonempty text')
-                if not all(isinstance(entry[k], str) for k in ('palomar_url', 'commit', 'pdf', 'image', 'imageAlt')):
+                if not all(isinstance(entry[k], str) for k in ('palomar_url', 'commit', 'pdf', 'source_label', 'source_url', 'image', 'imageAlt')):
                     raise ValueError('Optional proof fields must be text')
+                if bool(entry['source_label'].strip()) != bool(entry['source_url'].strip()):
+                    raise ValueError('source_label and source_url must be provided together')
                 if entry['commit'] and not re.fullmatch(r'[0-9a-f]{7,40}', entry['commit']):
                     raise ValueError('commit must be a lowercase hex git SHA')
-                for key in ('repo', 'palomar_url'):
+                for key in ('repo', 'palomar_url', 'source_url'):
                     value = entry[key]
                     if key == 'repo' or value:
                         if not (urlsplit(value).scheme == 'https' and urlsplit(value).netloc):

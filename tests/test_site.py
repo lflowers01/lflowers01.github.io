@@ -414,10 +414,14 @@ class SiteTests(unittest.TestCase):
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
             hashlib.sha256((ROOT / "assets/projects/oeis-a278847.pdf").read_bytes()).hexdigest(),
         )
+        self.assertIn('Audited with leanprover/comparator', proofs_html)
+        self.assertIn('(opens in a new tab)', proofs_html)
         self.assertIn('href="/assets/projects/oeis-a278847.pdf" target="_blank" rel="noopener"', a278_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a278847" target="_blank" rel="noopener"', a278_html)
         self.assertIn('6951658', a278_html)
+        self.assertIn('data-perm-n="0"', a278_html)
         self.assertIn('id="a278847-workbench"', a278_html)
+        self.assertLess(a278_html.index('class="proof-glance-box"'), a278_html.index('id="a278847-workbench"'))
         self.assertRegex(a278_html, r'src="/assets/oeis-a278847\.js\?v=[0-9a-f]{8}"')
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "notes/fifty-years-out.html"):
             self.assertNotIn("/assets/oeis-a278847.js", (dist / other).read_text(encoding="utf-8"))

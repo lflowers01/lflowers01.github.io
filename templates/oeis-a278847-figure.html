@@ -1,29 +1,19 @@
-<aside class="tools-skill-pack proof-disclosure" aria-label="Disclosure">
-  <p>Author: Lucas Daniel Flowers. Disclosure: Candidate screening, proof construction, Lean 4 formalization, manuscript drafting, and this interactive page were carried out with Gemini 4 Carbon (Google Antigravity), with read-only pre-submission review checks by OpenAI Codex CLI, under the direction and responsibility of Lucas Daniel Flowers.</p>
-</aside>
-<div class="tool-actions proof-actions">
-  <a href="/assets/projects/oeis-a278847.pdf">Read the paper (PDF)</a>
-  <a href="https://github.com/lflowers01/oeis-a278847/blob/6951658a72039727ca5f383a3024914ee3663bb9/Solution.lean">Solution.lean &#8599;</a>
-  <a href="https://github.com/lflowers01/oeis-a278847/blob/6951658a72039727ca5f383a3024914ee3663bb9/Challenge.lean">Challenge.lean &#8599;</a>
-  <a href="https://github.com/lflowers01/oeis-a278847/tree/6951658a72039727ca5f383a3024914ee3663bb9">Commit 6951658 &#8599;</a>
-  <a href="https://oeis.org/A278847">OEIS A278847 &#8599;</a>
-  <a href="https://github.com/lflowers01/oeis-a278847">GitHub &#8599;</a>
-</div>
 <figure id="a278847-workbench" class="g11-workbench a278847-workbench">
   <noscript><style>#a278847-workbench [data-a278847-controls]{display:none!important}</style></noscript>
   <div class="g11-bar" role="status" aria-live="polite">
-    <span class="g11-set" id="permFormulaOut">M = [i<sup>2</sup> + j<sup>2</sup>]<sub>1..4</sub> &middot; modulus 2n + 1 = 9 (composite, 3<sup>2</sup>)</span>
-    <span class="g11-verdict" id="permVerdictOut" data-valid="true">per(M) = 620,964 &equiv; 0 (mod 9) &middot; divisible</span>
+    <span class="g11-set" id="permFormulaOut">M = [i<sup>2</sup> + j<sup>2</sup>]<sub>1..4</sub> / modulus 2n + 1 = 9 (composite, 3<sup>2</sup>)</span>
+    <span class="g11-verdict" id="permVerdictOut" data-valid="true">per(M) = 620,964 : 0 mod 9 (divisible)</span>
   </div>
   <div class="a278847-controls" data-a278847-controls>
     <div class="tools-filters g11-presets" role="group" aria-label="Matrix family preset">
       <button type="button" data-perm-preset="sun" aria-pressed="true"><span>A278847: i<sup>2</sup> + j<sup>2</sup></span></button>
       <button type="button" data-perm-preset="fourth" aria-pressed="false"><span>General: i<sup>4</sup> + 2j<sup>4</sup></span></button>
-      <button type="button" data-perm-preset="diff" aria-pressed="false"><span>Signed: i<sup>2</sup> &minus; j<sup>2</sup></span></button>
+      <button type="button" data-perm-preset="diff" aria-pressed="false"><span>Signed: i<sup>2</sup> - j<sup>2</sup></span></button>
       <button type="button" data-perm-preset="odd" aria-pressed="false">Boundary (odd k=1): i + j</button>
       <button type="button" data-perm-preset="zero" aria-pressed="false">Boundary (2r=0): 1 + 1</button>
     </div>
     <div class="tools-filters a278847-orders" role="group" aria-label="Matrix order n">
+      <button type="button" data-perm-n="0" aria-pressed="false">n=0 (m=1)</button>
       <button type="button" data-perm-n="1" aria-pressed="false">n=1 (m=3)</button>
       <button type="button" data-perm-n="2" aria-pressed="false">n=2 (m=5)</button>
       <button type="button" data-perm-n="3" aria-pressed="false">n=3 (m=7)</button>
@@ -35,7 +25,7 @@
   </div>
   <div class="a278847-grid" id="permMainGrid" data-a278847-controls>
     <div class="a278847-matrix-box">
-      <div class="a278847-subhead" id="permMatrixLabel">4 &times; 4 matrix entries M<sub>i,j</sub></div>
+      <div class="a278847-subhead" id="permMatrixLabel">4 x 4 matrix entries M<sub>i,j</sub></div>
       <div class="a278847-table-wrap">
         <table class="a278847-matrix" id="permMatrixTable" aria-label="Selected matrix entries">
           <tbody>
@@ -47,12 +37,12 @@
         </table>
       </div>
     </div>
-    <div class="a278847-Readout">
+    <div class="a278847-readout">
       <dl class="a278847-stats">
         <div><dt>Permanent per(M)</dt><dd id="permValOut">620,964</dd></div>
-        <div><dt>Modulus m = 2n + 1</dt><dd id="permModOut">9 = 3&sup2; (composite)</dd></div>
+        <div><dt>Modulus m = 2n + 1</dt><dd id="permModOut">9 (composite, 3<sup>2</sup>)</dd></div>
         <div><dt>Residue per(M) mod m</dt><dd id="permResOut">0 (9 divides per(M))</dd></div>
-        <div><dt>Regime</dt><dd id="permNoteOut">First composite modulus (n = 4, m = 9): 620,964 = 9 &times; 68,996, while 620,964 &equiv; 18 (mod 81).</dd></div>
+        <div><dt>Regime</dt><dd id="permNoteOut">Smallest composite modulus (n = 4, m = 9): 620,964 = 9 &times; 68,996, while 620,964 &equiv; 18 (mod 81).</dd></div>
       </dl>
     </div>
   </div>
@@ -69,7 +59,7 @@
         <tr data-seq-n="4" data-current="true"><td>4</td><td>9</td><td>composite, 3<sup>2</sup></td><td>620,964</td><td>0</td></tr>
         <tr data-seq-n="5"><td>5</td><td>11</td><td>prime</td><td>246,796,680</td><td>9</td></tr>
         <tr data-seq-n="6"><td>6</td><td>13</td><td>prime</td><td>174,252,885,732</td><td>3</td></tr>
-        <tr data-seq-n="7"><td>7</td><td>15</td><td>composite, 3&middot;5</td><td>199,381,727,959,680</td><td>0</td></tr>
+        <tr data-seq-n="7"><td>7</td><td>15</td><td>composite, 3 x 5</td><td>199,381,727,959,680</td><td>0</td></tr>
       </tbody>
     </table>
   </div>

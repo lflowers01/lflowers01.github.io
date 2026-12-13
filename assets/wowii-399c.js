@@ -63,21 +63,21 @@
         else delete line.dataset.focus;
       }
 
-      setOut.textContent = `D = {${ordered.join(', ')}} \u00b7 |D| = ${ordered.length}`;
+      setOut.textContent = `D = {${ordered.join(', ')}} / |D| = ${ordered.length}`;
       if (uncovered.length === 0) {
         verdictOut.dataset.valid = 'true';
         verdictOut.textContent = ordered.length === 5
           ? 'Valid 2-dominating set (exceeds 14/3; meets WP + |M| = 5)'
-          : `Valid 2-dominating set (|D| = ${ordered.length}; minimum on G11 is 5)`;
+          : `Valid 2-dominating set (|D| = ${ordered.length}; least size on G11 is 5)`;
       } else {
         verdictOut.dataset.valid = 'false';
         if (uncovered.length === 1) {
           const { v, count } = uncovered[0];
-          verdictOut.textContent = `Not 2-dominating \u2014 vertex ${v} has ${count}/2 neighbors in D`;
+          verdictOut.textContent = `Not 2-dominating: vertex ${v} has ${count}/2 neighbors in D`;
         } else {
           const sample = uncovered.slice(0, 3).map(item => item.v).join(', ');
           const more = uncovered.length > 3 ? ', ...' : '';
-          verdictOut.textContent = `Not 2-dominating \u2014 ${uncovered.length} vertices short (${sample}${more})`;
+          verdictOut.textContent = `Not 2-dominating: ${uncovered.length} vertices short (${sample}${more})`;
         }
       }
 

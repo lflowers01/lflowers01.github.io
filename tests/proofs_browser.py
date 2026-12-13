@@ -45,6 +45,34 @@ async def run_checks(base_url: str):
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
         assert "Registration pending" in catalog_text
 
+        # Catalog heading hover stays --ink, uses a 1px underline, and suppresses reading-page h2::after
+        title_link = page.locator('.proof-entry h2 a.proof-title-link').first
+        await title_link.hover()
+        await page.wait_for_timeout(80)
+        hover_check = await page.evaluate('''() => {
+            const a = document.querySelector('.proof-entry h2 a.proof-title-link');
+            const h2 = a.closest('h2');
+            const bodyInk = getComputedStyle(document.body).getPropertyValue('--ink').trim();
+            const probe = document.createElement('span');
+            probe.style.color = bodyInk;
+            document.body.appendChild(probe);
+            const expectedInk = getComputedStyle(probe).color;
+            probe.remove();
+            const sa = getComputedStyle(a);
+            const afterContent = getComputedStyle(h2, '::after').content;
+            return {
+                color: sa.color,
+                expectedInk,
+                line: sa.textDecorationLine,
+                thickness: sa.textDecorationThickness,
+                afterContent,
+            };
+        }''')
+        assert hover_check["color"] == hover_check["expectedInk"], hover_check
+        assert hover_check["line"] == "underline", hover_check
+        assert hover_check["thickness"] == "1px", hover_check
+        assert hover_check["afterContent"] == "none", hover_check
+
         # 2. Navigate into OEIS A278847 proof page and exercise interactive permanent explorer
         await page.locator('a[href="/projects/oeis-a278847"]').first.click()
         await page.wait_for_url(base_url + "/projects/oeis-a278847")
@@ -80,10 +108,22 @@ async def run_checks(base_url: str):
         assert await page.locator("#permValOut").inner_text() == "384"
         assert await page.locator("#permVerdictOut").get_attribute("data-valid") == "false"
 
-        # 3. Responsive & theme checks across /projects/formal-proofs and /projects/oeis-a278847 at 320, 390, 768, 1440px
+        # Empty permanent order n = 0 (m = 1): per(M) = 1 == 0 (mod 1)
+        await page.locator('[data-perm-preset="sun"]').click()
+        await page.locator('[data-perm-n="0"]').click()
+        assert await page.locator("#permValOut").inner_text() == "1"
+        assert await page.locator("#permVerdictOut").get_attribute("data-valid") == "true"
+
+        # Read-only sequence table rows do not pretend to be mouse-only buttons
+        row_cursor = await page.evaluate("getComputedStyle(document.querySelector('#permSeqBody tr')).cursor")
+        assert row_cursor != "pointer", row_cursor
+
+        # 3. Responsive, touch-target & theme checks across /projects/formal-proofs and /projects/oeis-a278847 at 320, 390, 768, 1440px
         for route in ("/projects/formal-proofs", "/projects/oeis-a278847"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
+            back_box = await page.locator(".reading-page .back-link").bounding_box()
+            assert back_box["height"] >= 44, (route, back_box)
             for width in (320, 390, 768, 1440):
                 await page.set_viewport_size({"width": width, "height": 900})
                 for theme in ("oled", "forest"):

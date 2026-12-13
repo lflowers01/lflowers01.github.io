@@ -93,9 +93,15 @@ async def run_checks(base_url: str):
         await page.locator('[data-g11-preset="witness"]').click()
         assert await page.locator('[data-vertex][aria-pressed="true"]').count() == 5
 
-        # Responsive & theme checks across 320, 390, 768, 1440px
+        # Responsive, touch-target, legend & theme checks across 320, 390, 768, 1440px
+        back_box = await page.locator(".reading-page .back-link").bounding_box()
+        assert back_box["height"] >= 44, back_box
         for width in (320, 390, 768, 1440):
             await page.set_viewport_size({"width": width, "height": 900})
+            assert await page.locator(".g11-legend").is_visible(), width
+            if width >= 390:
+                v0_box = await page.locator('[data-vertex="0"]').bounding_box()
+                assert v0_box["width"] >= 44 and v0_box["height"] >= 44, (width, v0_box)
             for theme in ("oled", "forest"):
                 await page.evaluate("(t) => { document.body.dataset.theme = t; }", theme)
                 await page.wait_for_timeout(80)

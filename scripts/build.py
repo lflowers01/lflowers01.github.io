@@ -169,12 +169,19 @@ def tool_entry(tool):
 </article>'''
 
 
-def proof_glance_dl(proof, include_decls=True):
+EXT_ICON = '<span aria-hidden="true">\u2197</span><span class="sr-only"> (opens in a new tab)</span>'
+
+
+def proof_glance_dl(proof, include_decls=True, include_author=True):
     decls = ", ".join(f"<code>{escape(d)}</code>" for d in proof["declarations"])
-    decl_row = f"<div><dt>Comparator targets</dt><dd class=\"proof-decls\">{decls}</dd></div>" if include_decls else ""
+    decl_row = f'<div><dt>Theorems</dt><dd class="proof-decls">{decls}</dd></div>' if include_decls else ""
     palomar_dd = (
-        f'<a href="{escape(proof["palomar_url"], quote=True)}">{escape(proof["palomar_status"])} ↗</a>'
+        f'<a href="{escape(proof["palomar_url"], quote=True)}">{escape(proof["palomar_status"])} {EXT_ICON}</a>'
         if proof["palomar_url"] else escape(proof["palomar_status"])
+    )
+    author_row = (
+        f'<div><dt>Author</dt><dd>{escape(proof["author"])} <span class="proof-ai-credit">(formalized with {escape(proof["ai_system"])})</span></dd></div>'
+        if include_author else ""
     )
     return f'''<dl class="tool-details proof-details">
   <div><dt>Problem</dt><dd>{escape(proof["problem"])}</dd></div>
@@ -183,22 +190,38 @@ def proof_glance_dl(proof, include_decls=True):
   <div><dt>Verification</dt><dd>{escape(proof["verification"])} &middot; <span class="proof-toolchain">{escape(proof["toolchain"])}</span></dd></div>
   {decl_row}
   <div><dt>Palomar</dt><dd>{palomar_dd}</dd></div>
-  <div><dt>Author</dt><dd>{escape(proof["author"])} <span class="proof-ai-credit">(formalized with {escape(proof["ai_system"])})</span></dd></div>
+  {author_row}
 </dl>'''
+
+
+def proof_detail_actions(proof):
+    repo = escape(proof["repo"], quote=True)
+    sha = escape(proof["commit"], quote=True)
+    links = []
+    if proof["pdf"]:
+        links.append(f'<a href="{escape(proof["pdf"], quote=True)}">Read the paper (PDF)</a>')
+    if sha:
+        links.append(f'<a href="{repo}/blob/{sha}/Solution.lean">Solution.lean {EXT_ICON}</a>')
+        links.append(f'<a href="{repo}/blob/{sha}/Challenge.lean">Challenge.lean {EXT_ICON}</a>')
+        links.append(f'<a href="{repo}/tree/{sha}">Commit {sha[:7]} {EXT_ICON}</a>')
+    if proof.get("source_url"):
+        links.append(f'<a href="{escape(proof["source_url"], quote=True)}">{escape(proof["source_label"])} {EXT_ICON}</a>')
+    links.append(f'<a href="{repo}">GitHub {EXT_ICON}</a>')
+    return f'<div class="tool-actions proof-actions">{"".join(links)}</div>'
 
 
 def proof_entry(proof):
     slug = escape(proof["id"])
     repo = escape(proof["repo"], quote=True)
     commit_link = (
-        f'<a href="{repo}/tree/{escape(proof["commit"], quote=True)}">Commit {escape(proof["commit"][:7])} ↗</a>'
+        f'<a href="{repo}/tree/{escape(proof["commit"], quote=True)}">Commit {escape(proof["commit"][:7])} {EXT_ICON}</a>'
         if proof["commit"] else ""
     )
     pdf_link = f'<a href="{escape(proof["pdf"], quote=True)}">Paper (PDF)</a>' if proof["pdf"] else ""
     palomar_link = (
-        f'<a href="{escape(proof["palomar_url"], quote=True)}">Palomar entry ↗</a>'
+        f'<a href="{escape(proof["palomar_url"], quote=True)}">Palomar entry {EXT_ICON}</a>'
         if proof["palomar_url"]
-        else '<a href="https://palomar-registry.org/">Palomar Registry ↗</a>'
+        else f'<a href="https://palomar-registry.org/">Palomar Registry {EXT_ICON}</a>'
     )
     return f'''<article class="tool-entry proof-entry" id="{slug}">
   <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{escape(proof["date"])}</div>
@@ -208,7 +231,7 @@ def proof_entry(proof):
   <div class="tool-actions">
     <a href="/projects/{slug}.html">Read the proof</a>
     {pdf_link}
-    <a href="{repo}">Repository ↗</a>
+    <a href="{repo}">Repository {EXT_ICON}</a>
     {commit_link}
     {palomar_link}
   </div>
@@ -368,7 +391,7 @@ def build():
     }
     proofs_project = {
         "id": "formal-proofs", "title": "Formal proofs", "tag": "Collection", "image": "",
-        "status": f"{len(site['proofs'])} proofs · Lean 4", "date": "",
+        "status": "", "date": "",
         "summary": "Machine-checked Lean 4 proofs and disproofs in combinatorics and number theory, with companion papers.",
     }
     featured_tools = project_card(dict(tools_project, image="/assets/projects/ai-tools.webp"), "Browse the tools")
@@ -451,11 +474,12 @@ def build():
         page(f"projects/{project['id']}.html", project["title"] + " — Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"))
 
     for proof in site["proofs"]:
-        glance = f'<section class="proof-glance-box" aria-label="Formalization summary">{proof_glance_dl(proof)}</section>'
+        disclosure = f'<aside class="tools-skill-pack proof-disclosure" aria-label="Disclosure"><p>{escape(proof["disclosure"])}</p></aside>'
+        glance = f'<section class="proof-glance-box" aria-label="Formalization summary">{proof_glance_dl(proof, include_author=False)}{proof_detail_actions(proof)}</section>'
         figure_tpl = ROOT / f"templates/{proof['id']}-figure.html"
         shot = read(f"templates/{proof['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(proof["image"], proof["imageAlt"], sizes="(max-width: 700px) 92vw, 838px", eager=True)}</figure>' if proof.get("image") else "")
         extra_js = f'<script src="/assets/{proof["id"]}.js" defer></script>' if (ROOT / f"assets/{proof['id']}.js").is_file() else ""
-        content = shot + glance + markdown(proof["body"]) + extra_js
+        content = disclosure + glance + shot + markdown(proof["body"]) + extra_js
         page(f"projects/{proof['id']}.html", proof["title"] + " — Lucas Flowers", proof["summary"], reading(proof["title"], escape(proof["summary"]), content, "/projects/formal-proofs.html", "Formal proofs"))
 
     page("about.html", "About — Lucas Flowers", "Lucas Flowers, AI major at Purdue University, minoring in electrical and computer engineering.", reading("Hi, I'm Lucas.", "Artificial Intelligence at Purdue University, minoring in electrical and computer engineering.", '''<figure class="about-portrait"><img src="/assets/portrait.webp" width="420" height="630" alt="Lucas Flowers"></figure>

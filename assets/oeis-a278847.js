@@ -31,7 +31,7 @@
         describe: 'Even-power generalization (2r = 4, d = 2): every composite 2n + 1 divides per(M).',
       },
       diff: {
-        html: 'i<sup>2</sup> &minus; j<sup>2</sup>',
+        html: 'i<sup>2</sup> - j<sup>2</sup>',
         exp: 2n,
         d: -1n,
         covered: true,
@@ -61,7 +61,7 @@
       4: { m: 9n, typeHtml: 'composite, 3<sup>2</sup>', composite: true },
       5: { m: 11n, typeHtml: 'prime', composite: false },
       6: { m: 13n, typeHtml: 'prime', composite: false },
-      7: { m: 15n, typeHtml: 'composite, 3&middot;5', composite: true },
+      7: { m: 15n, typeHtml: 'composite, 3 x 5', composite: true },
     };
 
     const state = { preset: 'sun', n: 4 };
@@ -112,22 +112,27 @@
       const rem = modNonNeg(perm, info.m);
       const divides = rem === 0n;
 
-      formulaOut.innerHTML = `M = [${p.html}]<sub>1..${n}</sub> &middot; modulus 2n + 1 = ${info.m} (${info.typeHtml})`;
+      const rangeSub = n === 0 ? '0x0' : `1..${n}`;
+      formulaOut.innerHTML = `M = [${p.html}]<sub>${rangeSub}</sub> / modulus 2n + 1 = ${info.m} (${info.typeHtml})`;
       verdictOut.dataset.valid = String(divides);
-      verdictOut.innerHTML = divides
-        ? `per(M) = ${fmtBig(perm)} &equiv; 0 (mod ${info.m}) &middot; divisible`
-        : `per(M) = ${fmtBig(perm)} &equiv; ${rem} (mod ${info.m}) &middot; nonzero residue`;
+      verdictOut.textContent = divides
+        ? `per(M) = ${fmtBig(perm)} : 0 mod ${info.m} (divisible)`
+        : `per(M) = ${fmtBig(perm)} : ${rem} mod ${info.m} (nonzero residue)`;
 
-      matrixLabel.innerHTML = `${n} &times; ${n} matrix entries M<sub>i,j</sub>`;
-      const rowsHtml = [];
-      for (let i = 1; i <= n; i++) {
-        const cells = [];
-        for (let j = 1; j <= n; j++) {
-          cells.push(`<td>${entryAt(state.preset, i, j).toString()}</td>`);
+      matrixLabel.innerHTML = `${n} x ${n} matrix entries M<sub>i,j</sub>`;
+      if (n === 0) {
+        matrixTable.innerHTML = '<tbody><tr><td class="a278847-empty">0 x 0 empty matrix (per = 1)</td></tr></tbody>';
+      } else {
+        const rowsHtml = [];
+        for (let i = 1; i <= n; i++) {
+          const cells = [];
+          for (let j = 1; j <= n; j++) {
+            cells.push(`<td>${entryAt(state.preset, i, j).toString()}</td>`);
+          }
+          rowsHtml.push(`<tr>${cells.join('')}</tr>`);
         }
-        rowsHtml.push(`<tr>${cells.join('')}</tr>`);
+        matrixTable.innerHTML = `<tbody>${rowsHtml.join('')}</tbody>`;
       }
-      matrixTable.innerHTML = `<tbody>${rowsHtml.join('')}</tbody>`;
 
       valOut.textContent = fmtBig(perm);
       modOut.innerHTML = `${info.m} (${info.typeHtml})`;
@@ -136,11 +141,11 @@
         : `${rem} (${info.m} does not divide per(M))`;
 
       if (state.preset === 'sun' && n === 4) {
-        noteOut.textContent = 'First composite modulus (n = 4, m = 9): 620,964 = 9 \u00d7 68,996, while 620,964 \u2261 18 (mod 81).';
+        noteOut.textContent = 'Smallest composite modulus (n = 4, m = 9): 620,964 = 9 \u00d7 68,996, while 620,964 \u2261 18 (mod 81).';
       } else if (!p.covered && n === 4) {
         noteOut.textContent = p.describe;
       } else if (info.composite && p.covered) {
-        noteOut.textContent = `Composite modulus 2n + 1 = ${info.m}: guaranteed 0 mod ${info.m} by Theorem 1.1.`;
+        noteOut.textContent = `Composite modulus 2n + 1 = ${info.m}: divisible by ${info.m} under Theorem 1.1.`;
       } else {
         noteOut.textContent = p.describe;
       }
@@ -181,16 +186,6 @@
         render();
       });
     }
-
-    seqBody.addEventListener('click', event => {
-      const tr = event.target.closest('[data-seq-n]');
-      if (!tr) return;
-      const nextN = Number(tr.dataset.seqN);
-      if (nextN >= 1 && nextN <= 7) {
-        state.n = nextN;
-        render();
-      }
-    });
 
     render();
   }

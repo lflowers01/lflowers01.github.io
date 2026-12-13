@@ -1,7 +1,7 @@
 ---
 title: WOWII Conjecture 399c
 date: '2026-12-11'
-area: Graph theory · Combinatorics
+area: Graph theory
 summary: 'Lucas Daniel Flowers (with Gemini 4 Carbon) formally disproved WOWII Conjecture 399c at n = 11 via a 31-edge equality witness and proved the sharp replacement bound in Lean 4.'
 problem: 'Does every simple connected graph G on n > 2 vertices satisfy γ₂(G) ≤ (2/3) WP(Gᶜ) + 2|M(G)|?'
 posed_by: 'Ermelinda DeLaViña / Graffiti.pc (Written on the Wall II, January 2010; formalized in google-deepmind/formal-conjectures)'
@@ -17,6 +17,7 @@ commit: 96a841ed3ceae3c4ec9c400d0ada11f866f512b8
 pdf: /assets/projects/wowii-399c-disproof.pdf
 author: Lucas Daniel Flowers
 ai_system: Gemini 4 Carbon (Google Antigravity)
+disclosure: 'Author: Lucas Daniel Flowers. Disclosure: Witness construction, proof development, Lean 4 formalization, manuscript preparation, and this interactive page were carried out with Gemini 4 Carbon (Google Antigravity) under the direction and responsibility of Lucas Daniel Flowers.'
 image: /assets/projects/wowii-399c.webp
 image_alt: Structural diagram of the 11-vertex, 31-edge counterexample graph G11 with 5-vertex 2-dominating set {0, 1, 2, 3, 10} refuting Conjecture 399c (5 > 14/3) and meeting the repaired bound WP + |M| = 5
 ---
