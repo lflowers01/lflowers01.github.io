@@ -136,9 +136,10 @@ async def run_checks(base_url: str):
         await page.locator(".proof-decls details summary").click()
         assert "OeisA355350.hanna_column_5_sigma1" in (await page.locator("main").inner_text())
 
-        # Default cell (n=4, k=3) at r=0: T(4,3) = 10 vs p_9(1) = 9 (+1 defect)
+        # Default cell (n=4, k=3) at r=0: T(4,3) = 10 vs p_9(1) = 9 (+1 above pure-partition count)
         assert await page.locator("#hannaValOut").inner_text() == "10"
         assert await page.locator("#hannaPartOut").inner_text() == "9"
+        assert "1 more than the pure-partition count" in (await page.locator("#hannaVerdictOut").inner_text())
         assert await page.locator("#hannaVerdictOut").get_attribute("data-valid") == "false"
 
         # Conjecture C.1 spot (4,1): T(4,1) = p_3(3) = 22

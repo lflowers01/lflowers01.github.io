@@ -23,8 +23,15 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+def allow_sub_sup(html_str):
+    parts = re.split(r"(<pre\b.*?</pre>)", html_str, flags=re.S)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = re.sub(r"&lt;(/?su[bp])&gt;", r"<\1>", parts[idx])
+    return "".join(parts)
+
+
 def markdown(text):
-    return MarkdownIt('commonmark', {'html': False}).render(text).strip()
+    return allow_sub_sup(MarkdownIt('commonmark', {'html': False}).render(text).strip())
 
 
 def fill(template, values):
@@ -213,9 +220,9 @@ def proof_glance_dl(proof, include_decls=True, include_author=True):
         if include_author else ""
     )
     return f'''<dl class="tool-details proof-details">
-  <div><dt>Problem</dt><dd>{escape(proof["problem"])}</dd></div>
+  <div><dt>Problem</dt><dd>{allow_sub_sup(escape(proof["problem"]))}</dd></div>
   <div><dt>Posed by</dt><dd>{escape(proof["posed_by"])}</dd></div>
-  <div><dt>Result</dt><dd>{escape(proof["result"])}</dd></div>
+  <div><dt>Result</dt><dd>{allow_sub_sup(escape(proof["result"]))}</dd></div>
   <div><dt>Verification</dt><dd>{escape(proof["verification"])} &middot; <span class="proof-toolchain">{escape(proof["toolchain"])}</span></dd></div>
   {decl_row}
   <div><dt>Palomar</dt><dd>{palomar_dd}</dd></div>

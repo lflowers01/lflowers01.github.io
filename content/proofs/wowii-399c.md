@@ -57,7 +57,7 @@ Dropping connectivity and *n* > 2 altogether, every nonempty finite simple graph
 
 > *γ*₂(*G*) ≤ *WP*(*G*ᶜ) + 1 ≤ *WP*(*G*ᶜ) + |*M*(*G*)|
 
-The proof is direct: write *w* = *WP*(*G*ᶜ). When *w* + 1 < *n*, maximality of *w* forces `w + 1 + d_{w+1} > n`, so at least *n* − *w* vertices have degree at least *n* − *w*. Deleting any *n* − *w* − 1 of those high-degree vertices leaves a set *D* of size *w* + 1 in which every deleted vertex retains at least `(n − w) − (n − w − 2) = 2` neighbors in *D*. Since *M*(*G*) is nonempty, `1 ≤ |M(G)|`.
+The proof is direct: write *w* = *WP*(*G*ᶜ). When *w* + 1 < *n*, maximality of *w* forces *w* + 1 + *d*<sub>*w*+1</sub> > *n*, so at least *n* − *w* vertices have degree at least *n* − *w*. Deleting any *n* − *w* − 1 of those high-degree vertices leaves a set *D* of size *w* + 1 in which every deleted vertex retains at least `(n − w) − (n − w − 2) = 2` neighbors in *D*. Since *M*(*G*) is nonempty, `1 ≤ |M(G)|`.
 
 On *G*₁₁, this bound holds with exact equality (`5 = 4 + 1`). Together with `Kₙ` (forcing `C ≥ 0`), *H*ₚ (forcing `c ≥ 1`), and *G*₁₁ (forcing `4c + C ≥ 5`), the coordinatewise minimal feasible integer coefficient pairs `(c, C)` for `c WP(Gᶜ) + C|M(G)|` are `(1, 1)` and `(2, 0)` (with `C = 1` the least feasible integer coefficient of `|M(G)|` at `c = 1`).
 

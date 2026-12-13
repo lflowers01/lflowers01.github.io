@@ -2,7 +2,7 @@
   <noscript><style>#a355350-workbench [data-a355350-js]{display:none!important}</style></noscript>
   <div class="g11-bar" role="status" aria-live="polite">
     <span class="g11-set" id="hannaCellOut">r = 0 (OEIS A355350) / cell (n = 4, k = 3) : T(4, 3) = 10</span>
-    <span class="g11-verdict" id="hannaVerdictOut" data-valid="false">Quasimodular defect +1 above p<sub>9</sub>(1) = 9</span>
+    <span class="g11-verdict" id="hannaVerdictOut" data-valid="false">1 more than the pure-partition count p<sub>9</sub>(1) = 9</span>
   </div>
   <div class="a355350-controls" data-a355350-js>
     <div class="tools-filters a355350-params" role="group" aria-label="Parameter r in Hanna family">
@@ -20,8 +20,9 @@
       <button type="button" data-hanna-spot="0,7,5" aria-pressed="false">Col 5 (7,5)</button>
     </div>
   </div>
+  <div class="a355350-scroll-hint" data-a355350-js aria-hidden="true">Scroll sideways for columns k = 0..8 &#8594;</div>
   <div class="a355350-tri-wrap" data-a355350-js>
-    <table class="a355350-tri" id="hannaTriTable" aria-label="Interactive triangle T_r(n, k) for rows n from 0 to 8">
+    <table class="a355350-tri" id="hannaTriTable" aria-label="Interactive coefficient triangle for rows n from 0 to 8">
       <thead id="hannaTriHead"></thead>
       <tbody id="hannaTriBody"></tbody>
     </table>
@@ -48,16 +49,16 @@
   <dl class="a355350-inspector">
     <div><dt id="hannaValLabel">Triangle entry T(4, 3)</dt><dd id="hannaValOut">10</dd></div>
     <div><dt id="hannaPartLabel">Pure partition p<sub>9</sub>(1)</dt><dd id="hannaPartOut">9</dd></div>
-    <div><dt id="hannaDiffLabel">Quasimodular defect</dt><dd id="hannaDiffOut">+1 (sigma_1 tail)</dd></div>
+    <div><dt id="hannaDiffLabel">Difference T - p<sub>9</sub>(1)</dt><dd id="hannaDiffOut">+1 (divisor-sum tail)</dd></div>
     <div><dt>Lean theorem</dt><dd id="hannaThmOut"><code>hanna_column_3_sigma1</code></dd></div>
     <div class="a355350-decomp">
       <dt>Exact identity &amp; divisor-sum decomposition</dt>
-      <dd id="hannaDecompOut">Column 3 onset at r = 0: T(4, 3) = p<sub>9</sub>(1) + &sigma;<sub>1</sub>(1) p<sub>9</sub>(0) = 9 + 1 &times; 1 = 10, breaking the naive pure-power pattern A<sub>k</sub>(x) = A<sub>1</sub>(x)<sup>k</sup> (audited in <code>hanna_initial_values</code> and <code>T_four_three_ne_p9_one</code>).</dd>
+      <dd id="hannaDecompOut">Column 3 onset at r = 0: T(4, 3) = p<sub>9</sub>(1) + &sigma;<sub>1</sub>(1) p<sub>9</sub>(0) = 9 + 1 &times; 1 = 10, 1 more than the pure-partition count p<sub>9</sub>(1) = 9 (audited in <code>hanna_initial_values</code> and <code>T_four_three_ne_p9_one</code>).</dd>
     </div>
   </dl>
   <div class="g11-legend a355350-legend" aria-hidden="true">
-    <span><i class="g11-swatch a355350-sw-pure"></i>Columns 1-2: exact colored-partition multiple</span>
-    <span><i class="g11-swatch a355350-sw-def"></i>Columns k &gt;= 3: divisor-sum (sigma_1) departure</span>
+    <span><i class="g11-swatch a355350-sw-pure"></i>Columns 1-2: exact colored-partition count</span>
+    <span><i class="g11-swatch a355350-sw-def"></i>Columns k &gt;= 3: exceeds pure-partition count</span>
     <span><i class="g11-swatch a355350-sw-base"></i>Boundary / diagonal entry (T = 1 or 0)</span>
   </div>
   <figcaption>Bivariate coefficient explorer for x y A<sub>r</sub>(x, y)<sup>r</sup> = &sum;<sub>m &isin; &Zopf;</sub> (&minus;1)<sup>m</sup> x<sup>m(m+1)/2</sup> A<sub>r</sub>(x, y)<sup>m</sup> across rows 0 &le; n &le; 8. Columns k = 1 and k = 2 satisfy T<sub>r</sub>(n, 1) = p<sub>3</sub>(n &minus; 1) and T<sub>r</sub>(n, 2) = (r + 1) p<sub>6</sub>(n &minus; 2) for every integer r; starting at (n, k) = (4, 3), Euler-operator derivatives of Jacobi's cube series add explicit &sigma;<sub>1</sub> divisor-sum convolutions. Select any parameter r or triangle cell (arrow keys move across cells).</figcaption>

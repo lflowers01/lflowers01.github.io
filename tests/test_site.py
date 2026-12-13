@@ -497,6 +497,30 @@ class SiteTests(unittest.TestCase):
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html"):
             self.assertNotIn("/assets/oeis-a355350.js", (dist / other).read_text(encoding="utf-8"))
 
+    def test_proof_pages_readable_math_and_short_titles(self):
+        import html as _html
+        import re as _re
+        dist = ROOT / "dist"
+        raw_math = _re.compile(r"_\{|\^\(|\^\{|sigma_|\b[A-Za-z]_[A-Za-z0-9]\b")
+        proofs = load_posts(ROOT / "content/proofs", "proofs")
+        self.assertGreaterEqual(len(proofs), 3)
+        for proof in proofs:
+            slug = proof["id"]
+            page_html = (dist / f"projects/{slug}.html").read_text(encoding="utf-8")
+            main_html = _re.search(r"<main\b.*?</main>", page_html, _re.S | _re.I).group(0)
+            h1_html = _re.search(r"<h1[^>]*>(.*?)</h1>", main_html, _re.S).group(1)
+            title = _html.unescape(_re.sub(r"<[^>]+>", "", h1_html)).strip()
+            self.assertLessEqual(len(title), 48, f"{slug}: title too long ({len(title)} chars): {title!r}")
+            cleaned = _re.sub(r"<(script|style|noscript|details)\b.*?</\1>", " ", main_html, flags=_re.S | _re.I)
+            visible_text = _html.unescape(_re.sub(r"<[^>]+>", " ", cleaned))
+            hits = sorted(set(raw_math.findall(visible_text)))
+            self.assertEqual(hits, [], f"{slug}: raw math notation visible: {hits}")
+        index_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        index_main = _re.search(r"<main\b.*?</main>", index_html, _re.S | _re.I).group(0)
+        index_clean = _re.sub(r"<(script|style|noscript|details)\b.*?</\1>", " ", index_main, flags=_re.S | _re.I)
+        index_text = _html.unescape(_re.sub(r"<[^>]+>", " ", index_clean))
+        self.assertEqual(sorted(set(raw_math.findall(index_text))), [])
+
     def test_fifty_years_out_forecast_note(self):
         dist = ROOT / "dist"
         home = (dist / "index.html").read_text(encoding="utf-8")

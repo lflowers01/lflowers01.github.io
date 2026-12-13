@@ -5,7 +5,6 @@
   if (root) {
     const MAX_N = 8;
 
-    // Exact verified coefficients T_r(n, k) for r in {-2, -1, 0, 1, 2}, 0 <= k <= n <= 8
     const TABLES = {
       '-2': [
         [1],
@@ -64,7 +63,6 @@
       ],
     };
 
-    // Colored partition counts p_{3k}(m) for 1 <= k <= 8, 0 <= m <= 8
     const P3K = {
       1: [1, 3, 9, 22, 51, 108, 221, 429, 810],
       2: [1, 6, 27, 98, 315, 918, 2492, 6372, 15525],
@@ -113,12 +111,14 @@
       return `r = ${r}`;
     }
 
-    function tSymPlain(r) {
-      return r === 0 ? 'T' : `T_${r}`;
-    }
-
     function tSymHtml(r) {
       return r === 0 ? 'T' : `T<sub>${r}</sub>`;
+    }
+
+    function plainDiffSummary(diff, colors, m, pVal) {
+      if (diff === 0) return `Matches pure-partition count p<sub>${colors}</sub>(${m}) = ${fmt(pVal)}`;
+      const dir = diff > 0 ? 'more' : 'less';
+      return `${fmt(Math.abs(diff))} ${dir} than the pure-partition count p<sub>${colors}</sub>(${m}) = ${fmt(pVal)}`;
     }
 
     function cellRegime(r, n, k) {
@@ -153,7 +153,7 @@
             const val = rows[n][k];
             const regime = cellRegime(state.r, n, k);
             const pressed = n === state.n && k === state.k;
-            const label = `${tSymPlain(state.r)}(${n}, ${k}) = ${fmt(val)}`;
+            const label = `Row n=${n}, column k=${k}: ${fmt(val)}`;
             tds.push(
               `<td><button type="button" class="a355350-cell" data-cell-n="${n}" data-cell-k="${k}" data-regime="${regime}" aria-pressed="${pressed}" aria-label="${label}">${fmt(val)}</button></td>`
             );
@@ -167,7 +167,6 @@
     function updateInspector() {
       const { r, n, k } = state;
       const tVal = TABLES[String(r)][n][k];
-      const tPlain = tSymPlain(r);
       const tHtml = tSymHtml(r);
 
       cellOut.innerHTML = `${rTag(r)} / cell (n = ${n}, k = ${k}) : ${tHtml}(${n}, ${k}) = ${fmt(tVal)}`;
@@ -178,8 +177,8 @@
         const expected = n === 0 ? 1 : 0;
         verdictOut.dataset.valid = 'true';
         verdictOut.innerHTML = n === 0
-          ? `Automatic unit constant term A<sub>${r}</sub>(0, 0) = 1`
-          : `Column 0 specialization A<sub>${r}</sub>(x, 0) = 1 : ${tHtml}(${n}, 0) = 0`;
+          ? `Unit constant term A<sub>${r}</sub>(0, 0) = 1`
+          : `Column 0 baseline A<sub>${r}</sub>(x, 0) = 1 : ${tHtml}(${n}, 0) = 0`;
         partLabel.innerHTML = 'Column 0 baseline [x<sup>n</sup>] 1';
         partOut.textContent = String(expected);
         diffLabel.textContent = 'Difference';
@@ -203,7 +202,7 @@
         partLabel.innerHTML = `3-colored partitions p<sub>3</sub>(${m})`;
         partOut.textContent = fmt(pVal);
         diffLabel.innerHTML = `Difference ${tHtml} - p<sub>3</sub>`;
-        diffOut.textContent = '0 (exact match for all r)';
+        diffOut.textContent = '0 (exact for all r)';
         thmOut.innerHTML = r === 0
           ? '<code>hanna_conjecture_C1</code>'
           : '<code>hanna_param_conjecture_C1</code>';
@@ -216,26 +215,25 @@
         verdictOut.dataset.valid = 'true';
         verdictOut.innerHTML = r === 0
           ? `Exact Column 2 match: p<sub>6</sub>(${m}) = ${fmt(pVal)} (OEIS A023005)`
-          : `Universal Column 2 scale: (r + 1) p<sub>6</sub>(${m}) = ${r + 1} x ${fmt(pVal)} = ${fmt(scaled)}`;
-        partLabel.innerHTML = r === 0 ? `6-colored partitions p<sub>6</sub>(${m})` : `Scaled (r + 1) p<sub>6</sub>(${m})`;
+          : `Exact Column 2 multiple: (r + 1) p<sub>6</sub>(${m}) = ${r + 1} x ${fmt(pVal)} = ${fmt(scaled)}`;
+        partLabel.innerHTML = r === 0 ? `6-colored partitions p<sub>6</sub>(${m})` : `Multiple (r + 1) p<sub>6</sub>(${m})`;
         partOut.textContent = fmt(scaled);
         diffLabel.innerHTML = `Difference ${tHtml} - (r+1)p<sub>6</sub>`;
-        diffOut.textContent = '0 (S_2 = -S_1 cancels theta)';
+        diffOut.textContent = '0 (exact for all r)';
         thmOut.innerHTML = r === 0
           ? '<code>hanna_conjecture_C2</code>'
           : '<code>hanna_param_conjecture_C2</code>';
         const extra = r === -1
-          ? ' At r = &minus;1, the factor r + 1 = 0 annihilates Column 2 identically.'
+          ? ' At r = &minus;1, the factor r + 1 = 0 makes Column 2 vanish identically.'
           : (r === 1 ? ' At r = 1, (r + 1) = 2 recovers the sibling OEIS A355360 Column 2 identity 2 p<sub>6</sub>(n &minus; 2).' : '');
-        decompOut.innerHTML = `Because C(m, 2) &minus; C(&minus;1 &minus; m, 2) = &minus;(2m + 1), the second paired series satisfies S<sub>2</sub>(x) = &minus;J(x) with zero derivative defect, giving ${tHtml}(${n}, 2) = (${r} + 1) p<sub>6</sub>(${m}) = ${fmt(scaled)}.${extra}`;
+        decompOut.innerHTML = `Because C(m, 2) &minus; C(&minus;1 &minus; m, 2) = &minus;(2m + 1), the second paired series satisfies S<sub>2</sub>(x) = &minus;J(x) with zero derivative tail, giving ${tHtml}(${n}, 2) = (${r} + 1) p<sub>6</sub>(${m}) = ${fmt(scaled)}.${extra}`;
         return;
       }
 
-      // Columns k >= 3: compare against pure 3k-colored partitions p_{3k}(n - k)
       const diff = tVal - pVal;
       partLabel.innerHTML = `Pure partition p<sub>${colors}</sub>(${m})`;
       partOut.textContent = fmt(pVal);
-      diffLabel.innerHTML = `Defect ${tHtml} - p<sub>${colors}</sub>(${m})`;
+      diffLabel.innerHTML = `Difference ${tHtml} - p<sub>${colors}</sub>(${m})`;
 
       if (r === 0 && k === 3) {
         const terms = [];
@@ -243,15 +241,13 @@
           terms.push(`&sigma;<sub>1</sub>(${u}) p<sub>9</sub>(${m - u}) [${SIGMA1[u]}&times;${fmt(P3K[3][m - u])}]`);
         }
         verdictOut.dataset.valid = diff === 0 ? 'true' : 'false';
-        verdictOut.innerHTML = diff === 0
-          ? `Diagonal entry (n = 3, k = 3): T(3, 3) = p<sub>9</sub>(0) = 1`
-          : `Quasimodular defect ${fmtSigned(diff)} above p<sub>9</sub>(${m}) = ${fmt(pVal)}`;
-        diffOut.textContent = diff === 0 ? '0 (diagonal m = 0)' : `${fmtSigned(diff)} (sigma_1 tail)`;
+        verdictOut.innerHTML = plainDiffSummary(diff, 9, m, pVal);
+        diffOut.textContent = diff === 0 ? '0 (diagonal entry)' : `${fmtSigned(diff)} (divisor-sum tail)`;
         thmOut.innerHTML = '<code>hanna_column_3_sigma1</code>';
         decompOut.innerHTML = m === 0
-          ? `Diagonal onset m = n &minus; 3 = 0: T(3, 3) = p<sub>9</sub>(0) = 1 with empty &sigma;<sub>1</sub> sum.`
+          ? `Diagonal entry m = n &minus; 3 = 0: T(3, 3) = p<sub>9</sub>(0) = 1 with empty &sigma;<sub>1</sub> sum.`
           : (n === 4
-              ? `Column 3 onset at r = 0: T(4, 3) = p<sub>9</sub>(1) + &sigma;<sub>1</sub>(1) p<sub>9</sub>(0) = 9 + 1 &times; 1 = 10, breaking the naive pure-power pattern A<sub>k</sub>(x) = A<sub>1</sub>(x)<sup>k</sup> (audited in <code>hanna_initial_values</code> and <code>T_four_three_ne_p9_one</code>).`
+              ? `Column 3 onset at r = 0: T(4, 3) = p<sub>9</sub>(1) + &sigma;<sub>1</sub>(1) p<sub>9</sub>(0) = 9 + 1 &times; 1 = 10, 1 more than the pure-partition count p<sub>9</sub>(1) = 9 (audited in <code>hanna_initial_values</code> and <code>T_four_three_ne_p9_one</code>).`
               : `Exact Column 3 convolution: T(${n}, 3) = p<sub>9</sub>(${m}) + ${terms.join(' + ')} = ${fmt(pVal)} + ${fmt(diff)} = ${fmt(tVal)}.`);
         return;
       }
@@ -262,13 +258,11 @@
           terms.push(`&sigma;<sub>1</sub>(${u}) p<sub>12</sub>(${m - u}) [${SIGMA1[u]}&times;${fmt(P3K[4][m - u])}]`);
         }
         verdictOut.dataset.valid = diff === 0 ? 'true' : 'false';
-        verdictOut.innerHTML = diff === 0
-          ? `Diagonal entry (n = 4, k = 4): T(4, 4) = p<sub>12</sub>(0) = 1`
-          : `Quasimodular defect ${fmtSigned(diff)} = 3 x ${fmt(diff / 3)} above p<sub>12</sub>(${m})`;
-        diffOut.textContent = diff === 0 ? '0 (diagonal m = 0)' : `${fmtSigned(diff)} (3 * sigma_1 tail)`;
+        verdictOut.innerHTML = plainDiffSummary(diff, 12, m, pVal);
+        diffOut.textContent = diff === 0 ? '0 (diagonal entry)' : `${fmtSigned(diff)} (3 x divisor-sum tail)`;
         thmOut.innerHTML = '<code>hanna_column_4_sigma1</code>';
         decompOut.innerHTML = m === 0
-          ? `Diagonal onset m = n &minus; 4 = 0: T(4, 4) = p<sub>12</sub>(0) = 1 with empty &sigma;<sub>1</sub> sum.`
+          ? `Diagonal entry m = n &minus; 4 = 0: T(4, 4) = p<sub>12</sub>(0) = 1 with empty &sigma;<sub>1</sub> sum.`
           : `Exact Column 4 convolution (A<sub>4</sub> = (1 + 3&Sigma;<sub>1</sub>) x<sup>4</sup> P<sub>12</sub>): T(${n}, 4) = p<sub>12</sub>(${m}) + 3(${terms.join(' + ')}) = ${fmt(pVal)} + 3 &times; ${fmt(diff / 3)} = ${fmt(tVal)}.`;
         return;
       }
@@ -280,28 +274,25 @@
           c5Terms.push(`c<sub>5</sub>(${u}) p<sub>15</sub>(${m - u}) [${c5}&times;${fmt(P3K[5][m - u])}]`);
         }
         verdictOut.dataset.valid = diff === 0 ? 'true' : 'false';
-        verdictOut.innerHTML = diff === 0
-          ? `Diagonal entry (n = 5, k = 5): T(5, 5) = p<sub>15</sub>(0) = 1`
-          : `Weight-4 defect ${fmtSigned(diff)} above p<sub>15</sub>(${m}) (10 * T(${n}, 5) = ${fmt(10 * tVal)})`;
-        diffOut.textContent = diff === 0 ? '0 (diagonal m = 0)' : `${fmtSigned(diff)} (weight <= 4)`;
+        verdictOut.innerHTML = plainDiffSummary(diff, 15, m, pVal);
+        diffOut.textContent = diff === 0 ? '0 (diagonal entry)' : `${fmtSigned(diff)} (divisor-sum tail)`;
         thmOut.innerHTML = '<code>hanna_column_5_sigma1</code>';
         decompOut.innerHTML = m === 0
-          ? `Diagonal onset m = n &minus; 5 = 0: 10 T(5, 5) = 10 p<sub>15</sub>(0) = 10, so T(5, 5) = 1.`
+          ? `Diagonal entry m = n &minus; 5 = 0: 10 T(5, 5) = 10 p<sub>15</sub>(0) = 10, so T(5, 5) = 1.`
           : `Lean proves 10 T(${n}, 5) = 10 p<sub>15</sub>(${m}) + &sum;<sub>u=1..${m}</sub> ((59 + u)&sigma;<sub>1</sub>(u) + 27(&sigma;<sub>1</sub>&#8727;&sigma;<sub>1</sub>)(u)) p<sub>15</sub>(${m}&minus;u) = ${fmt(10 * tVal)}; via Corollary 4.2 (informal), T(${n}, 5) = p<sub>15</sub>(${m}) + ${c5Terms.join(' + ')} = ${fmt(tVal)}.`;
         return;
       }
 
-      // Either r == 0 with k >= 6, or r != 0 with k >= 3
       verdictOut.dataset.valid = diff === 0 ? 'true' : 'false';
       verdictOut.innerHTML = r === 0
-        ? (diff === 0 ? `Diagonal entry T(${n}, ${k}) = 1` : `Higher-column recurrence (Prop. 4.1, informal): T - p<sub>${colors}</sub>(${m}) = ${fmtSigned(diff)}`)
+        ? plainDiffSummary(diff, colors, m, pVal)
         : `Parameterized family (r = ${r}): ${tHtml}(${n}, ${k}) = ${fmt(tVal)} vs p<sub>${colors}</sub>(${m}) = ${fmt(pVal)}`;
       diffOut.textContent = fmtSigned(diff);
       thmOut.innerHTML = r === 0
         ? '<code>pairedBinomSeries_exists_operatorPoly</code>'
         : '<code>hanna_param_series_exists_unique</code>';
       decompOut.innerHTML = r === 0
-        ? `At r = 0 and k = ${k}, Proposition 4.1 (informal, checked through n = 28, k = 6 in <code>verify/check_a355350.py</code>) determines A<sub>${k}</sub>(x) recursively from S<sub>2</sub>..S<sub>${k}</sub> in even quasimodular weight &le; ${2 * Math.floor((k - 1) / 2)}, giving T(${n}, ${k}) = ${fmt(tVal)}.`
+        ? `At r = 0 and k = ${k}, Proposition 4.1 (informal, checked through n = 28, k = 6 in <code>verify/check_a355350.py</code>) determines A<sub>${k}</sub>(x) recursively from S<sub>2</sub>..S<sub>${k}</sub> in even weight &le; ${2 * Math.floor((k - 1) / 2)}, giving T(${n}, ${k}) = ${fmt(tVal)}.`
         : `Existence and uniqueness in &Zopf;&#10214;x, y&#10215; for r = ${r} (<code>hanna_param_series_exists_unique</code>): while Columns 1 and 2 obey universal p<sub>3</sub> and (r + 1) p<sub>6</sub> laws, Column ${k} combines x y A<sub>${r}</sub><sup>${r}</sup> with the Euler-operator hierarchy to give ${tHtml}(${n}, ${k}) = ${fmt(tVal)}.`;
     }
 
