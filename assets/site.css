@@ -587,3 +587,32 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .sr-row-note{color:var(--soft)}
 .sr-legend{margin:10px 0 12px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.sr-chip{transition:none}}
+
+/* OEIS A161800-A161804 2-Adic Valuation-Weight & Theta Dissection Explorer (/projects/oeis-a161800). */
+.a161800-controls{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.a161800-modes,.a161800-presets{margin:0;gap:0 10px}
+.a161800-modes button,.a161800-presets button{font-size:12px;padding-inline:6px;min-width:44px}
+.a161800-steppers{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:2px}
+.a161800-stepper{display:inline-flex;align-items:center;gap:6px}
+.a161800-slabel{font:12px/1 Departure,monospace;color:var(--soft);margin-right:2px}
+.a161800-sbtn{min-width:44px;min-height:44px;padding:4px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:12px/1 Departure,monospace;cursor:pointer;transition:border-color .15s,color .15s}
+.a161800-sbtn:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+.a161800-sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.a161800-stepper output{display:inline-block;min-width:3ch;text-align:center;font:13px/1 Departure,monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.a161800-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.a161800-lane{padding:10px 12px;border:1px solid var(--line);background:var(--bg);min-width:0}
+.a161800-lane[data-lane-state="active"]{border-color:color-mix(in srgb,var(--accent) 46%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.a161800-lane[data-lane-state="broken"]{border-color:color-mix(in srgb,var(--copper) 56%,var(--line));background:color-mix(in srgb,var(--copper) 8%,var(--bg))}
+.a161800-lane-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;font:12px/1.4 Departure,monospace;color:var(--soft);margin-bottom:5px}
+.a161800-lane-head i{font-style:normal;color:var(--accent)}
+.a161800-lane[data-lane-state="zero"] .a161800-lane-head i{color:var(--soft)}
+.a161800-lane[data-lane-state="broken"] .a161800-lane-head i{color:var(--copper)}
+.a161800-lane-poly{font:12.5px/1.55 Departure,monospace;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.a161800-lane[data-lane-state="zero"] .a161800-lane-poly{color:var(--soft)}
+.a161800-ratio-box{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.a161800-ratio-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;font:12px/1.5 Departure,monospace;font-variant-numeric:tabular-nums}
+.a161800-rlabel{color:var(--soft)}
+.a161800-rval{color:var(--ink);overflow-wrap:anywhere}
+.a161800-legend{margin:10px 0 12px;font-size:12px}
+@media(max-width:700px){.a161800-lanes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.a161800-sbtn{transition:none}}

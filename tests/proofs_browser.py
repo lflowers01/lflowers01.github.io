@@ -43,6 +43,8 @@ async def run_checks(base_url: str):
         assert "OEIS A355350" in catalog_text
         assert "Ordered Non-Nested Matching Ramsey Numbers" in catalog_text
         assert "Scoring Rule Weak-Order Ranges" in catalog_text
+        assert "OEIS A161800" in catalog_text
+        assert "Submitted to Palomar (review in progress)" in catalog_text
         assert "Submitted to Palomar (intake in progress)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "OEIS A278847" in catalog_text
@@ -254,8 +256,47 @@ async def run_checks(base_url: str):
         await page.locator('[data-sr-n="3"]').click()
         assert await page.locator("#srVerdictOut").get_attribute("data-valid") == "true"
 
+        # 2e. Navigate into oeis-a161800 proof page and exercise 2-adic/3-adic dissection explorer
+        await page.goto(base_url + "/projects/oeis-a161800")
+        await page.evaluate("document.fonts.ready")
+        a161_text = await page.locator("main").inner_text()
+        assert "@" not in a161_text
+        assert "Paul D. Hanna" in a161_text
+        assert "Submitted to Palomar (review in progress)" in a161_text
+        assert "Registered on Palomar" not in a161_text
+        assert "14 comparator-audited declarations" in a161_text
+        await page.locator(".proof-decls details summary").click()
+        assert "OeisA161800.universal_p_adic_hanna_transform" in (await page.locator("main").inner_text())
+
+        # Default Hanna (2, 4, 8): integer series, Q2=Q3=0, Q1/Q0 matches A127392
+        assert await page.locator("#a161VerdictOut").get_attribute("data-valid") == "true"
+        targ_ratio = await page.locator("#a161TargRatio").inner_text()
+        assert await page.locator("#a161CompRatio").inner_text() == targ_ratio
+
+        # Truncated integer (2, 4, 0): Q0/Q1 change yet Q1/Q0 stays locked to A127392
+        await page.locator('[data-a161-preset="trunc"]').click()
+        assert await page.locator("#a161VerdictOut").get_attribute("data-valid") == "true"
+        assert await page.locator("#a161CompRatio").inner_text() == targ_ratio
+
+        # Non-integral Dold break (2, 4, 2): fractions appear, yet Q1/Q0 still matches A127392!
+        await page.locator('[data-a161-preset="dold"]').click()
+        assert await page.locator("#a161VerdictOut").get_attribute("data-valid") == "false"
+        assert "fractions" in (await page.locator("#a161K3V").inner_text())
+        assert await page.locator("#a161CompRatio").inner_text() == targ_ratio
+
+        # Base psi (1, 1, 1): mod-4 vanishing fails
+        await page.locator('[data-a161-preset="psi"]').click()
+        assert "Fails" in (await page.locator("#a161K1V").inner_text())
+
+        # Sister A161803 and 3-adic A161804 modes
+        await page.locator('[data-a161-mode="a161803"]').click()
+        assert "a(3) = -2" in (await page.locator("#a161K2V").inner_text())
+        await page.locator('[data-a161-mode="p3"]').click()
+        assert "3 / 3 conjectures proved" in (await page.locator("#a161K3V").inner_text())
+        assert "A132977" in (await page.locator("#a161RatioBox").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range"):
+        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -281,6 +322,9 @@ async def run_checks(base_url: str):
         await nojs.goto(base_url + "/projects/karpov-karabekyan-scoring-range")
         assert await nojs.locator("#srStaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/karpov-karabekyan-scoring-range.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/oeis-a161800")
+        assert await nojs.locator("#a161StaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/oeis-a161800.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

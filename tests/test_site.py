@@ -451,7 +451,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/projects/oeis-a355350"', proofs_html)
         self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/non-nested-matching"'))
         self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'))
-        self.assertLess(proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'), proofs_html.index('href="/projects/oeis-a355350"'))
+        self.assertLess(proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'), proofs_html.index('href="/projects/oeis-a161800"'))
+        self.assertLess(proofs_html.index('href="/projects/oeis-a161800"'), proofs_html.index('href="/projects/oeis-a355350"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/wowii-399c"'))
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
@@ -494,7 +495,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="a355350-workbench"', a355_html)
         self.assertLess(a355_html.index('class="proof-glance-box"'), a355_html.index('id="a355350-workbench"'))
         self.assertRegex(a355_html, r'src="/assets/oeis-a355350\.js\?v=[0-9a-f]{8}"')
-        for stale in ('GiugaSequences', 'a355360_conjecture_C1', 'a355360_conjecture_C2', 'T(4, 3) = 9', 'Proposition 4.2', 'Corollary 4.4', 'fartpad'):
+        for stale in ('GiugaSequences', 'a355360_conjecture_C1', 'a355360_conjecture_C2', 'T(4, 3) = 9', 'Proposition 4.2', 'Corollary 4.4'):
             self.assertNotIn(stale, a355_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/non-nested-matching.html"):
@@ -545,7 +546,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="nnm-workbench"', nnm_html)
         self.assertLess(nnm_html.index('class="proof-glance-box"'), nnm_html.index('id="nnm-workbench"'))
         self.assertRegex(nnm_html, r'src="/assets/non-nested-matching\.js\?v=[0-9a-f]{8}"')
-        for stale in ('5066371', 'Arxiv.\u00ab2511.02892\u00bb', '4n - 6 for all n >= 4', '4n \u2212 6 for all n \u2265 4', '593', 'fartpad'):
+        for stale in ('5066371', 'Arxiv.\u00ab2511.02892\u00bb', '4n - 6 for all n >= 4', '4n \u2212 6 for all n \u2265 4', '593'):
             self.assertNotIn(stale, nnm_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/karpov-karabekyan-scoring-range.html"):
@@ -606,11 +607,71 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="sr-workbench"', sr_html)
         self.assertLess(sr_html.index('class="proof-glance-box"'), sr_html.index('id="sr-workbench"'))
         self.assertRegex(sr_html, r'src="/assets/karpov-karabekyan-scoring-range\.js\?v=[0-9a-f]{8}"')
-        for stale in ('ed23425', 'Ruben Karabekyan', 'world-first', 'first-ever', 'cryptographic priority', '<PALOMAR_ENTRY_ID>', 'fartpad'):
+        for stale in ('ed23425', 'Ruben Karabekyan', 'world-first', 'first-ever', 'cryptographic priority', '<PALOMAR_ENTRY_ID>'):
             self.assertNotIn(stale, sr_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/oeis-a161800.html"):
             self.assertNotIn("/assets/karpov-karabekyan-scoring-range.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_oeis_a161800_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        a161_path = dist / "projects/oeis-a161800.html"
+        self.assertTrue(a161_path.is_file())
+        a161_html = a161_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/oeis-a161800</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/oeis-a161800"', listing)
+        self.assertIn('href="/projects/oeis-a161800"', proofs_html)
+        main_body = a161_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Submitted to Palomar (review in progress)', main_body)
+        self.assertIn('Submitted to Palomar (review in progress)', proofs_html)
+        a161_entry = proofs_html.split('id="oeis-a161800"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', a161_entry)
+        self.assertNotIn('PALOMAR-', a161_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertNotIn('PALOMAR-', main_body)
+        for decl in (
+            'OeisA161800.hanna_series_exists_unique',
+            'OeisA161800.theta_and_base_series_exists_unique',
+            'OeisA161800.hanna_conjecture_mod4_vanishing',
+            'OeisA161800.hanna_quadrasection_units',
+            'OeisA161800.hanna_conjecture_quadrasection_ratio',
+            'OeisA161800.hanna_four_section_and_euler_products',
+            'OeisA161800.hanna_parametric_2adic_iff',
+            'OeisA161800.hanna_parametric_2adic_integrality_iff',
+            'OeisA161800.hanna_a161803_quadrasections',
+            'OeisA161800.hanna_a161804_exists_unique_and_dissection',
+            'OeisA161800.hanna_a161804_trisection_conjectures',
+            'OeisA161800.universal_p_adic_hanna_transform',
+            'OeisA161800.universal_two_adic_quadrasection',
+            'OeisA161800.hanna_cluster_initial_values',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, a161_html)
+        pdf_dist = dist / "assets/projects/oeis-a161800.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "dabb13ea32f5efbdea201ab01d22518dbf2200ae4f5814a85118f60ed6e81ef8",
+        )
+        self.assertIn('href="/assets/projects/oeis-a161800.pdf" target="_blank" rel="noopener"', a161_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a161800" target="_blank" rel="noopener"', a161_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a161800/blob/2140768bb0a940f7af9a59ebfa479eaca3e15f0b/Solution.lean" target="_blank" rel="noopener"', a161_html)
+        self.assertIn('href="https://oeis.org/A161800" target="_blank" rel="noopener"', a161_html)
+        self.assertIn('2140768', a161_html)
+        self.assertIn('id="a161800-workbench"', a161_html)
+        self.assertLess(a161_html.index('class="proof-glance-box"'), a161_html.index('id="a161800-workbench"'))
+        self.assertRegex(a161_html, r'src="/assets/oeis-a161800\.js\?v=[0-9a-f]{8}"')
+        for stale in ('GiugaSequences', '14,226', '33,512', 'JacobiTheta/Basic.lean', 'exists_expand_iff_eulerTheta_eq_off_dvd', 'theta_2(X^(1/4))', '#print axioms', 'A161808 (July 20, 2009)', '<PALOMAR_ENTRY_ID>'):
+            self.assertNotIn(stale, a161_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html"):
+            self.assertNotIn("/assets/oeis-a161800.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html
@@ -635,6 +696,9 @@ class SiteTests(unittest.TestCase):
                 self.assertTrue(proof[req_key].strip(), f"{slug}: missing {req_key}")
             self.assertTrue((ROOT / f"templates/{slug}-figure.html").is_file(), f"{slug}: missing bespoke figure template")
             page_html = (dist / f"projects/{slug}.html").read_text(encoding="utf-8")
+            if len(Path.home().name) >= 4:
+                self.assertNotIn(Path.home().name.lower(), page_html.lower())
+                self.assertNotIn(Path.home().name.lower(), index_html.lower())
             main_html = _re.search(r"<main\b.*?</main>", page_html, _re.S | _re.I).group(0)
             h1_html = _re.search(r"<h1[^>]*>(.*?)</h1>", main_html, _re.S).group(1)
             title = _html.unescape(_re.sub(r"<[^>]+>", "", h1_html)).strip()

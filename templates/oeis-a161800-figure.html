@@ -1,0 +1,102 @@
+<figure id="a161800-workbench" class="g11-workbench a161800-workbench">
+  <noscript><style>#a161800-workbench [data-a161800-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="a161StateOut">2-adic E<sub>c</sub>(q) / weights (c(0), c(1), c(2)) = (2, 4, 8) (OEIS A161800)</span>
+    <span class="g11-verdict" id="a161VerdictOut" data-valid="true">Integer series; Q<sub>2</sub> = Q<sub>3</sub> = 0 and Q<sub>1</sub> / Q<sub>0</sub> = A127392</span>
+  </div>
+  <div class="a161800-controls" data-a161800-js>
+    <div class="tools-filters a161800-modes" role="group" aria-label="Dissection family">
+      <button type="button" data-a161-mode="p2" aria-pressed="true">2-adic quadrasections (A161800 / E<sub>c</sub>)</button>
+      <button type="button" data-a161-mode="a161803" aria-pressed="false">Sister squares (A161803)</button>
+      <button type="button" data-a161-mode="p3" aria-pressed="false">3-adic trisections (A161804)</button>
+    </div>
+    <div class="tools-filters a161800-presets" id="a161Presets" role="group" aria-label="2-adic weight presets">
+      <button type="button" data-a161-preset="hanna" aria-pressed="true">Hanna (2, 4, 8)</button>
+      <button type="button" data-a161-preset="trunc" aria-pressed="false">Free c(2): (2, 4, 0)</button>
+      <button type="button" data-a161-preset="dold" aria-pressed="false">Dold break: (2, 4, 2)</button>
+      <button type="button" data-a161-preset="psi" aria-pressed="false">Base psi: (1, 1, 1)</button>
+      <button type="button" data-a161-preset="psi2" aria-pressed="false">Square psi<sup>2</sup>: (2, 2, 2)</button>
+    </div>
+    <div class="a161800-steppers" id="a161Steppers" role="group" aria-label="Adjust 2-adic valuation weights">
+      <div class="a161800-stepper">
+        <span class="a161800-slabel">c(0)</span>
+        <button type="button" class="a161800-sbtn" data-a161-step="0,-1" aria-label="Decrease c(0)">-</button>
+        <output id="a161C0Out">2</output>
+        <button type="button" class="a161800-sbtn" data-a161-step="0,1" aria-label="Increase c(0)">+</button>
+      </div>
+      <div class="a161800-stepper">
+        <span class="a161800-slabel">c(1)</span>
+        <button type="button" class="a161800-sbtn" data-a161-step="1,-1" aria-label="Decrease c(1)">-</button>
+        <output id="a161C1Out">4</output>
+        <button type="button" class="a161800-sbtn" data-a161-step="1,1" aria-label="Increase c(1)">+</button>
+      </div>
+      <div class="a161800-stepper">
+        <span class="a161800-slabel">c(2)</span>
+        <button type="button" class="a161800-sbtn" data-a161-step="2,-2" aria-label="Decrease c(2) by 2">-2</button>
+        <output id="a161C2Out">8</output>
+        <button type="button" class="a161800-sbtn" data-a161-step="2,2" aria-label="Increase c(2) by 2">+2</button>
+      </div>
+    </div>
+  </div>
+  <div class="a161800-lanes" id="a161Lanes" data-a161800-js>
+    <div class="a161800-lane" data-lane-state="active">
+      <div class="a161800-lane-head"><span>Q<sub>0</sub>(X) : n = 4k (A161801)</span><i>nonzero unit</i></div>
+      <div class="a161800-lane-poly">1 - 6X - 8X<sup>2</sup> + 112X<sup>3</sup> - 86X<sup>4</sup></div>
+    </div>
+    <div class="a161800-lane" data-lane-state="active">
+      <div class="a161800-lane-head"><span>Q<sub>1</sub>(X) : n = 4k + 1 (A161802)</span><i>nonzero</i></div>
+      <div class="a161800-lane-poly">2 - 16X + 18X<sup>2</sup> + 176X<sup>3</sup> - 544X<sup>4</sup></div>
+    </div>
+    <div class="a161800-lane" data-lane-state="zero">
+      <div class="a161800-lane-head"><span>Q<sub>2</sub>(X) : n = 4k + 2</span><i>vanishes = 0</i></div>
+      <div class="a161800-lane-poly">0 + 0X + 0X<sup>2</sup> + 0X<sup>3</sup> + 0X<sup>4</sup></div>
+    </div>
+    <div class="a161800-lane" data-lane-state="zero">
+      <div class="a161800-lane-head"><span>Q<sub>3</sub>(X) : n = 4k + 3</span><i>vanishes = 0</i></div>
+      <div class="a161800-lane-poly">0 + 0X + 0X<sup>2</sup> + 0X<sup>3</sup> + 0X<sup>4</sup></div>
+    </div>
+  </div>
+  <div class="a161800-ratio-box" id="a161RatioBox" data-a161800-js>
+    <div class="a161800-ratio-row">
+      <span class="a161800-rlabel">Computed Q<sub>1</sub>(X) / Q<sub>0</sub>(X)</span>
+      <span class="a161800-rval" id="a161CompRatio">2 - 4X + 10X<sup>2</sup> - 20X<sup>3</sup> + 36X<sup>4</sup></span>
+    </div>
+    <div class="a161800-ratio-row">
+      <span class="a161800-rlabel">Jacobi target A127392</span>
+      <span class="a161800-rval" id="a161TargRatio">2 - 4X + 10X<sup>2</sup> - 20X<sup>3</sup> + 36X<sup>4</sup></span>
+    </div>
+  </div>
+  <noscript>
+    <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+    <div class="a278847-strip-wrap">
+      <table class="a278847-strip" id="a161StaticTable" aria-label="Quadrasections of OEIS A161800 through X^4">
+        <thead>
+          <tr><th scope="col">Slice</th><th scope="col">X<sup>0</sup></th><th scope="col">X<sup>1</sup></th><th scope="col">X<sup>2</sup></th><th scope="col">X<sup>3</sup></th><th scope="col">X<sup>4</sup></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Q<sub>0</sub> (4k, A161801)</td><td>1</td><td>-6</td><td>-8</td><td>112</td><td>-86</td></tr>
+          <tr><td>Q<sub>1</sub> (4k+1, A161802)</td><td>2</td><td>-16</td><td>18</td><td>176</td><td>-544</td></tr>
+          <tr><td>Q<sub>2</sub> (4k+2)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>Q<sub>3</sub> (4k+3)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr data-current="true"><td>Q<sub>1</sub> / Q<sub>0</sub> (A127392)</td><td>2</td><td>-4</td><td>10</td><td>-20</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </noscript>
+  <dl class="a355350-inspector a161800-inspector" id="a161Inspector">
+    <div><dt id="a161K1L">Mod-4 vanishing</dt><dd id="a161K1V">Holds (c(0)=2, c(1)=4)</dd></div>
+    <div><dt id="a161K2L">Theta ratio match</dt><dd id="a161K2V">Exact match (A127392)</dd></div>
+    <div><dt id="a161K3L">Dold integrality</dt><dd id="a161K3V">In Z[[q]] (all integer)</dd></div>
+    <div><dt id="a161K4L">Lean theorem</dt><dd id="a161K4V"><code>hanna_four_section_and_euler_products</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="a161DetL">4-section cancellation &amp; Dold congruence check</dt>
+      <dd id="a161DetV">At Hanna's weights c(a) = 2<sup>a+1</sup> = (2, 4, 8, &hellip;), A(q) factors in &Zopf;&#10214;q&#10215; as F(q<sup>4</sup>) &theta;<sub>3</sub>(q) with &theta;<sub>3</sub>(q) = &theta;<sub>3</sub>(q<sup>4</sup>) + q &Theta;<sub>2</sub>(q<sup>4</sup>). Both 4n + 2 and 4n + 3 slices vanish, and F cancels from Q<sub>1</sub> / Q<sub>0</sub> = &Theta;<sub>2</sub> / &theta;<sub>3</sub>. Try <strong>Free c(2): (2, 4, 0)</strong> or <strong>Dold break: (2, 4, 2)</strong> above to watch Q<sub>0</sub> and Q<sub>1</sub> change while Q<sub>1</sub> / Q<sub>0</sub> stays locked to 2 &minus; 4X + 10X<sup>2</sup> &minus; 20X<sup>3</sup> + 36X<sup>4</sup>.</dd>
+    </div>
+  </dl>
+  <div class="g11-legend a161800-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>Surviving theta/eta dissection lane</span>
+    <span><i class="g11-swatch a355350-sw-base"></i>Identically zero mod-4 lane</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>Non-vanishing or non-integral break</span>
+  </div>
+  <figcaption>Exact rational/integer dissection explorer for Paul D. Hanna's 2009 divisor-exponential cluster: 2-adic valuation weights E<sub>c</sub>(q) = exp(&sum;<sub>n &ge; 1</sub> A002129(n) c(v<sub>2</sub>(n)) q<sup>n</sup> / n) through degree 19, unilateral square-sum sister OEIS A161803, and 3-adic trisection OEIS A161804 = M<sub>3</sub>(q<sup>3</sup>) &psi;(q)<sup>3</sup>.</figcaption>
+</figure>
