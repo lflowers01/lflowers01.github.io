@@ -449,7 +449,8 @@ class SiteTests(unittest.TestCase):
         for listing in (home, projects):
             self.assertNotIn('href="/projects/oeis-a355350"', listing)
         self.assertIn('href="/projects/oeis-a355350"', proofs_html)
-        self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/oeis-a278847"'))
+        self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/oeis-a355350"'))
+        self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/wowii-399c"'))
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
@@ -497,29 +498,66 @@ class SiteTests(unittest.TestCase):
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html"):
             self.assertNotIn("/assets/oeis-a355350.js", (dist / other).read_text(encoding="utf-8"))
 
-    def test_proof_pages_readable_math_and_short_titles(self):
+    def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html
         import re as _re
         dist = ROOT / "dist"
         raw_math = _re.compile(r"_\{|\^\(|\^\{|sigma_|\b[A-Za-z]_[A-Za-z0-9]\b")
         proofs = load_posts(ROOT / "content/proofs", "proofs")
         self.assertGreaterEqual(len(proofs), 3)
+        ranks = [p["rank"] for p in proofs]
+        self.assertEqual(ranks, sorted(ranks))
+        self.assertEqual(len(ranks), len(set(ranks)))
+        index_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        positions = [index_html.index(f'id="{p["id"]}"') for p in proofs]
+        self.assertEqual(positions, sorted(positions))
         for proof in proofs:
             slug = proof["id"]
+            for req_key in (
+                "title", "date", "area", "summary", "problem", "posed_by", "result",
+                "verification", "toolchain", "palomar_status", "repo", "commit", "pdf",
+                "author", "ai_system", "disclosure", "source_label", "source_url",
+            ):
+                self.assertTrue(proof[req_key].strip(), f"{slug}: missing {req_key}")
+            self.assertTrue((ROOT / f"templates/{slug}-figure.html").is_file(), f"{slug}: missing bespoke figure template")
             page_html = (dist / f"projects/{slug}.html").read_text(encoding="utf-8")
             main_html = _re.search(r"<main\b.*?</main>", page_html, _re.S | _re.I).group(0)
             h1_html = _re.search(r"<h1[^>]*>(.*?)</h1>", main_html, _re.S).group(1)
             title = _html.unescape(_re.sub(r"<[^>]+>", "", h1_html)).strip()
             self.assertLessEqual(len(title), 48, f"{slug}: title too long ({len(title)} chars): {title!r}")
+            self.assertIn("<figure", main_html, f"{slug}: missing <figure> in <main>")
+            glance = _re.search(r'<section class="proof-glance-box"[^>]*>(.*?)</section>', main_html, _re.S).group(1)
+            for label, href_part in (
+                ("PDF", proof["pdf"]),
+                ("GitHub repo", f'href="{proof["repo"]}"'),
+                ("Solution.lean", "/Solution.lean"),
+                ("Challenge.lean", "/Challenge.lean"),
+                ("Source", f'href="{proof["source_url"]}"'),
+            ):
+                self.assertIn(href_part, glance, f"{slug}: missing top link {label} ({href_part})")
+            h2s = [_html.unescape(_re.sub(r"<[^>]+>", "", h)).strip() for h in _re.findall(r"<h2[^>]*>(.*?)</h2>", main_html, _re.S)]
+            self.assertEqual(h2s[-2:], ["What Lean checks", "Credits & prior work"], f"{slug}: unexpected closing sections {h2s[-2:]}")
+            first_h2 = main_html.find("<h2")
+            writeup_clean = _re.sub(r"<(script|style|noscript|details)\b.*?</\1>", " ", main_html[first_h2:], flags=_re.S | _re.I)
+            writeup_words = len(_html.unescape(_re.sub(r"<[^>]+>", " ", writeup_clean)).split())
+            self.assertTrue(650 <= writeup_words <= 1250, f"{slug}: write-up is {writeup_words} words (expected 650..1250)")
             cleaned = _re.sub(r"<(script|style|noscript|details)\b.*?</\1>", " ", main_html, flags=_re.S | _re.I)
             visible_text = _html.unescape(_re.sub(r"<[^>]+>", " ", cleaned))
             hits = sorted(set(raw_math.findall(visible_text)))
             self.assertEqual(hits, [], f"{slug}: raw math notation visible: {hits}")
-        index_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
         index_main = _re.search(r"<main\b.*?</main>", index_html, _re.S | _re.I).group(0)
         index_clean = _re.sub(r"<(script|style|noscript|details)\b.*?</\1>", " ", index_main, flags=_re.S | _re.I)
         index_text = _html.unescape(_re.sub(r"<[^>]+>", " ", index_clean))
         self.assertEqual(sorted(set(raw_math.findall(index_text))), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            sample = (ROOT / "content/proofs/wowii-399c.md").read_text(encoding="utf-8")
+            (Path(tmp) / "a.md").write_text(_re.sub(r"^rank:\s*\d+\r?\n", "", sample, flags=_re.M), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "rank"):
+                load_posts(tmp, "proofs")
+            (Path(tmp) / "a.md").write_text(sample, encoding="utf-8")
+            (Path(tmp) / "b.md").write_text(sample, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate proof rank"):
+                load_posts(tmp, "proofs")
 
     def test_fifty_years_out_forecast_note(self):
         dist = ROOT / "dist"

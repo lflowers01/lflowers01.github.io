@@ -1,4 +1,5 @@
 ---
+rank: 3
 title: WOWII Conjecture 399c
 date: '2026-12-11'
 area: Graph theory
@@ -25,6 +26,8 @@ pdf: /assets/projects/wowii-399c-disproof.pdf
 author: Lucas Daniel Flowers
 ai_system: Gemini 4 Carbon (Google Antigravity)
 disclosure: 'Author: Lucas Daniel Flowers. Disclosure: Witness construction, proof development, Lean 4 formalization, manuscript preparation, and this interactive page were carried out with Gemini 4 Carbon (Google Antigravity) under the direction and responsibility of Lucas Daniel Flowers.'
+source_label: Written on the Wall II
+source_url: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
 image: /assets/projects/wowii-399c.webp
 image_alt: Structural diagram of the 11-vertex, 31-edge counterexample graph G11 with 5-vertex 2-dominating set {0, 1, 2, 3, 10} refuting Conjecture 399c (5 > 14/3) and meeting the repaired bound WP + |M| = 5
 ---
@@ -61,7 +64,7 @@ The proof is direct: write *w* = *WP*(*G*ᶜ). When *w* + 1 < *n*, maximality of
 
 On *G*₁₁, this bound holds with exact equality (`5 = 4 + 1`). Together with `Kₙ` (forcing `C ≥ 0`), *H*ₚ (forcing `c ≥ 1`), and *G*₁₁ (forcing `4c + C ≥ 5`), the coordinatewise minimal feasible integer coefficient pairs `(c, C)` for `c WP(Gᶜ) + C|M(G)|` are `(1, 1)` and `(2, 0)` (with `C = 1` the least feasible integer coefficient of `|M(G)|` at `c = 1`).
 
-## Machine-checked in Lean 4
+## What Lean checks
 
 Both main theorems are verified from scratch in Lean `v4.36.0` against Mathlib `v4.36.0` at commit [`96a841e`](https://github.com/lflowers01/wowii-399c/commit/96a841ed3ceae3c4ec9c400d0ada11f866f512b8):
 

@@ -27,7 +27,7 @@ def load_posts(directory, kind):
                 | (
                     {'x', 'y'} if kind == 'notes'
                     else {
-                        'area', 'problem', 'posed_by', 'result', 'verification', 'toolchain',
+                        'rank', 'area', 'problem', 'posed_by', 'result', 'verification', 'toolchain',
                         'declarations', 'palomar_status', 'palomar_url', 'release_tag', 'doi',
                         'upstream_status', 'upstream_url', 'upstream_issue_label', 'upstream_issue_url',
                         'repo', 'commit', 'pdf', 'author', 'ai_system', 'disclosure',
@@ -72,10 +72,14 @@ def load_posts(directory, kind):
                     if entry[axis] is not None and (type(entry[axis]) not in (int, float) or not 0 <= entry[axis] <= 1):
                         raise ValueError(f'{axis} must be a number between 0 and 1')
             elif kind == 'proofs':
+                rank = meta.get('rank')
+                if type(rank) is not int or rank < 1:
+                    raise ValueError('rank must be a positive integer (1 = top)')
                 decls = meta.get('declarations', [])
                 if not isinstance(decls, list) or not decls or not all(isinstance(d, str) and d.strip() for d in decls):
                     raise ValueError('declarations must be a nonempty list of Lean theorem names')
                 entry.update(
+                    rank=rank,
                     area=meta.get('area', 'Mathematics'),
                     problem=meta.get('problem', ''),
                     posed_by=meta.get('posed_by', ''),
@@ -109,7 +113,11 @@ def load_posts(directory, kind):
                         f"Author: {entry['author']}. Formalized in Lean 4 with {entry['ai_system']} "
                         f"under the direction and responsibility of {entry['author']}."
                     )
-                req_str = ('area', 'problem', 'posed_by', 'result', 'verification', 'toolchain', 'palomar_status', 'repo', 'author', 'ai_system')
+                req_str = (
+                    'area', 'problem', 'posed_by', 'result', 'verification', 'toolchain',
+                    'palomar_status', 'repo', 'commit', 'pdf', 'author', 'ai_system',
+                    'source_label', 'source_url',
+                )
                 if not all(isinstance(entry[k], str) and entry[k].strip() for k in req_str):
                     raise ValueError('Proof metadata fields must be nonempty text')
                 opt_str = (
@@ -150,7 +158,15 @@ def load_posts(directory, kind):
             entries.append(entry)
         except (ValueError, yaml.YAMLError) as error:
             raise ValueError(f'{path}: {error}') from error
-    entries.sort(key=lambda entry: (-date.fromisoformat(entry['date']).toordinal(), entry['id']))
+    if kind == 'proofs':
+        seen_ranks = set()
+        for entry in entries:
+            if entry['rank'] in seen_ranks:
+                raise ValueError(f"Duplicate proof rank: {entry['rank']}")
+            seen_ranks.add(entry['rank'])
+        entries.sort(key=lambda entry: (entry['rank'], -date.fromisoformat(entry['date']).toordinal(), entry['id']))
+    else:
+        entries.sort(key=lambda entry: (-date.fromisoformat(entry['date']).toordinal(), entry['id']))
     if kind == 'notes':
         for i, entry in enumerate(entries):
             for axis, default in zip(('x', 'y'), ((.08, .85, .42)[i % 3], (.08, .16, .83)[i % 3])):
