@@ -720,7 +720,7 @@ class SiteTests(unittest.TestCase):
             first_h2 = main_html.find("<h2")
             writeup_clean = _re.sub(r"<(script|style|noscript|details)\b.*?</\1>", " ", main_html[first_h2:], flags=_re.S | _re.I)
             writeup_words = len(_html.unescape(_re.sub(r"<[^>]+>", " ", writeup_clean)).split())
-            self.assertTrue(650 <= writeup_words <= 1250, f"{slug}: write-up is {writeup_words} words (expected 650..1250)")
+            self.assertTrue(750 <= writeup_words <= 1150, f"{slug}: write-up is {writeup_words} words (expected 750..1150)")
             cleaned = _re.sub(r"<(script|style|noscript|details)\b.*?</\1>", " ", main_html, flags=_re.S | _re.I)
             visible_text = _html.unescape(_re.sub(r"<[^>]+>", " ", cleaned))
             hits = sorted(set(raw_math.findall(visible_text)))
@@ -733,6 +733,9 @@ class SiteTests(unittest.TestCase):
             sample = (ROOT / "content/proofs/wowii-399c.md").read_text(encoding="utf-8")
             (Path(tmp) / "a.md").write_text(_re.sub(r"^rank:\s*\d+\r?\n", "", sample, flags=_re.M), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "rank"):
+                load_posts(tmp, "proofs")
+            (Path(tmp) / "a.md").write_text(_re.sub(r"^source_url:.*\r?\n", "", sample, flags=_re.M), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Proof metadata|source_label"):
                 load_posts(tmp, "proofs")
             (Path(tmp) / "a.md").write_text(sample, encoding="utf-8")
             (Path(tmp) / "b.md").write_text(sample, encoding="utf-8")

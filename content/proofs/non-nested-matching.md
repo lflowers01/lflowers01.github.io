@@ -29,13 +29,13 @@ source_url: https://arxiv.org/abs/2511.02892v1
 
 ## Ordered chords without nesting
 
-Place *m* vertices in left-to-right order 0 < 1 < … < *m* − 1 along a horizontal spine and draw each edge (*i*, *j*) (*i* < *j*) as an upper chord. Two disjoint chords are **separated** (*j* < *s* or *t* < *i*), **crossing** (*i* < *s* < *j* < *t*), or **nested**, where one chord sits strictly inside the other (*i* < *s* < *t* < *j*). A matching is **non-nested** when no two chords nest—equivalently, sorting its left endpoints automatically sorts its right endpoints in strict increasing order (a 1-queue layout).
+Place *m* vertices in order 0 < 1 < … < *m* − 1 along a horizontal spine and draw each edge (*i*, *j*) (*i* < *j*) as an upper chord. Disjoint chords are **separated**, **crossing**, or **nested**, where one sits strictly inside the other (*i* < *s* < *t* < *j*). A matching is **non-nested** when no two chords nest—equivalently, sorting its left endpoints strictly sorts its right endpoints (a 1-queue layout).
 
-Write *R*\*(*k*, *n*) for the least *m* ensuring every red/blue coloring of ordered *K*<sub>*m*</sub> has a red non-nested *k*-matching or a blue non-nested *n*-matching, and *R*<sub>nn</sub>(*n*) = *R*\*(*n*, *n*) on the diagonal:
+Write *R*\*(*k*, *n*) for the least *m* ensuring every red/blue coloring of ordered *K*<sub>*m*</sub> has a red non-nested *k*-matching or a blue non-nested *n*-matching, and *R*<sub>nn</sub>(*n*) = *R*\*(*n*, *n*):
 
 > 3*n* − 1 ≤ *R*<sub>nn</sub>(*n*) ≤ max(3*n* − 1, 4*n* − 6) &emsp; (*n* ≥ 1).
 
-Cockayne and Lorimer (1975) proved *R*\*(*k*, *n*) ≥ 2*n* + *k* − 1 (1 ≤ *k* ≤ *n*) and *R*<sub>nn</sub>(*n*) ≥ 3*n* − 1. Barát, Gyárfás, and Tóth (2024) proved *R*\*(2, *n*) = 2*n* + 1, *R*\*(3, *n*) = 2*n* + 2, and *R*<sub>nn</sub>(*n*) ≤ 4*n* − 3, conjecturing equality with the lower bounds everywhere (**Conjectures 2.5** and **2.8**; restated on the diagonal by Barát as **Problem 1.1** in [`arXiv:2511.02892`](https://arxiv.org/abs/2511.02892v1)). Unlike non-crossing matchings, deleting an arbitrary chord can expose nested conflicts later along the spine.
+Cockayne and Lorimer (1975) proved *R*\*(*k*, *n*) ≥ 2*n* + *k* − 1 and *R*<sub>nn</sub>(*n*) ≥ 3*n* − 1. Barát, Gyárfás, and Tóth (2024) proved *R*\*(2, *n*) = 2*n* + 1, *R*\*(3, *n*) = 2*n* + 2, and *R*<sub>nn</sub>(*n*) ≤ 4*n* − 3, conjecturing equality with the lower bounds (**Conjectures 2.5** and **2.8**; **Problem 1.1** in [`arXiv:2511.02892`](https://arxiv.org/abs/2511.02892v1)).
 
 ## Exact rows, small diagonals, and the 4n − 6 bound
 
@@ -48,9 +48,9 @@ In [`Solution.lean`](https://github.com/lflowers01/non-nested-matching/blob/3960
 
 ## Single-hole prefixes, row peeling, and the polarized barrier
 
-A chord inside a vertex subset *S* is **safe in *S*** if it never nests with any pair of vertices outside *S*. Whenever *S* holds *S*-safe red and blue non-nested matchings of sizes (*a*, *b*), deleting *S* reduces (*k*, *n*) on *m* vertices directly to (*k* − *a*, *n* − *b*) on *m* − |*S*| vertices. Safety holds not only on contiguous prefixes `{0, …, s − 1}`, but also on **single-hole prefixes** `{0, …, s} \ {p}`: any chord (*u*, *v*) with *u* < *p*, *v* ≤ *s*, and *v* ≠ *p* precedes or straddles the hole *p* without enclosing or sitting inside a pair from `{p} ∪ {s + 1, …, m − 1}`.
+A chord inside *S* is **safe in *S*** if it never nests with any vertex pair outside *S*. Safe red and blue matchings of sizes (*a*, *b*) in *S* reduce (*k*, *n*) on *m* vertices to (*k* − *a*, *n* − *b*) on *m* − |*S*|. Safety holds on contiguous prefixes `{0, …, s − 1}` and on **single-hole prefixes** `{0, …, s} \ {p}` whenever *u* < *p*, *v* ≤ *s*, and *v* ≠ *p*.
 
-Applying this cascade at both ends of the spine either finishes by induction or forces all-red *K*<sub>4</sub> cliques at both ends. For *k* = 4 (*m* ≥ 13), those two red 2-matchings concatenate into a red 4-matching. For *k* = 5 (*m* ≥ 16), querying five cross-edges `(1, 4), (2, 4), (2, 5), (3, 5), (3, 6)` inside *K*<sub>7</sub> (interactive above) splits all 32,768 residual *K*<sub>7</sub> colorings into five red 3-matchings—joining the right-end 2-matching to make 5—and four safe `(2, 2)`-deletions on `{0..5}`, `{0..6} \ {5}`, or `{0..6} \ {4}`. Peeling the safe adjacent pair `{0, 1}` by strong induction on *k* + *l* lifts row *r* = 5 to 4*n* − 6. Conversely, partitioning 3*n* − 1 vertices into *A* (red), *B* (middle parity), and *C* (blue) in *G*<sub>polar</sub>(*n*) traps every safe chord of |*S*| ≤ *n* − 2 inside *A* or *C*, forcing 2(*a* + *b*) ≤ |*S*| and blocking nonempty reductions obeying |*S*| ≤ min(2*a* + *b*, *a* + 2*b*) at fixed horizon *H* (*n* ≥ *H* + 2), without ruling out color-dependent or global strategies.
+Running this cascade at both ends either finishes by induction or forces red *K*<sub>4</sub> cliques at both ends—giving a red 4-matching for *k* = 4 (*m* ≥ 13), and for *k* = 5 (*m* ≥ 16) splitting all 32,768 residual *K*<sub>7</sub> colorings across `(1, 4), (2, 4), (2, 5), (3, 5), (3, 6)` into five red 3-matchings (plus the right-end 2-matching) and four safe `(2, 2)`-deletions on `{0..5}`, `{0..6} \ {5}`, or `{0..6} \ {4}`. Peeling `{0, 1}` lifts row *r* = 5 to 4*n* − 6, while partitioning *G*<sub>polar</sub>(*n*) into *A* (red), *B* (parity), and *C* (blue) traps safe chords of |*S*| ≤ *n* − 2 inside *A* or *C*, forcing 2(*a* + *b*) ≤ |*S*| and excluding nonempty |*S*| ≤ min(2*a* + *b*, *a* + 2*b*) at fixed horizon *H* (*n* ≥ *H* + 2) without ruling out color-dependent or global strategies.
 
 ## What Lean checks
 
