@@ -11,7 +11,8 @@ toolchain: 'Lean v4.36.0 · Mathlib v4.36.0 · 0 sorry · 0 native_decide'
 declarations:
   - WrittenOnTheWallII.GraphConjecture399c.conjecture399c
   - WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c
-palomar_status: Registration requested, archival in progress
+palomar_status: Registered (PALOMAR-2026-12-13-000030)
+palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000030
 repo: https://github.com/lflowers01/wowii-399c
 commit: 96a841ed3ceae3c4ec9c400d0ada11f866f512b8
 pdf: /assets/projects/wowii-399c-disproof.pdf
@@ -59,7 +60,7 @@ On *G*₁₁, this bound holds with exact equality (`5 = 4 + 1`). Together with 
 Both main theorems are verified from scratch in Lean `v4.36.0` against Mathlib `v4.36.0` at commit [`96a841e`](https://github.com/lflowers01/wowii-399c/commit/96a841ed3ceae3c4ec9c400d0ada11f866f512b8):
 
 - [`Challenge.lean`](https://github.com/lflowers01/wowii-399c/blob/96a841ed3ceae3c4ec9c400d0ada11f866f512b8/Challenge.lean) imports Mathlib and copies `IsKDominating`, `kDominationNumber`, `degreeSequence`, and `indepNeighborsCard` verbatim from `google-deepmind/formal-conjectures` (`85d07e565cad`).
-- [`Solution.lean`](https://github.com/lflowers01/wowii-399c/blob/96a841ed3ceae3c4ec9c400d0ada11f866f512b8/Solution.lean) proves `WrittenOnTheWallII.GraphConjecture399c.conjecture399c` (the negation specialized to `α : Type`) and `repaired_conjecture399c` with **zero `sorry`**, **zero `native_decide`**, and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited locally with [`leanprover/comparator`](https://github.com/leanprover/comparator). Submitted to the Palomar Formalization Registry (mechanical verification and editorial review passed with zero issues; registration requested and archival in progress).
+- [`Solution.lean`](https://github.com/lflowers01/wowii-399c/blob/96a841ed3ceae3c4ec9c400d0ada11f866f512b8/Solution.lean) proves `WrittenOnTheWallII.GraphConjecture399c.conjecture399c` (the negation specialized to `α : Type`) and `repaired_conjecture399c` with **zero `sorry`**, **zero `native_decide`**, and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), audited locally with [`leanprover/comparator`](https://github.com/leanprover/comparator). Registered on the [Palomar Formalization Registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000030) (`PALOMAR-2026-12-13-000030`).
 
 ## Credits & prior work
 
