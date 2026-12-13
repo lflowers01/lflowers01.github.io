@@ -694,6 +694,8 @@ class SiteTests(unittest.TestCase):
                 "author", "ai_system", "disclosure", "source_label", "source_url",
             ):
                 self.assertTrue(proof[req_key].strip(), f"{slug}: missing {req_key}")
+            self.assertEqual(proof["author"], "Lucas Daniel Flowers", f"{slug}: unexpected author")
+            self.assertIn("Author: Lucas Daniel Flowers", proof["disclosure"], f"{slug}: unexpected disclosure author")
             self.assertTrue((ROOT / f"templates/{slug}-figure.html").is_file(), f"{slug}: missing bespoke figure template")
             page_html = (dist / f"projects/{slug}.html").read_text(encoding="utf-8")
             if len(Path.home().name) >= 4:

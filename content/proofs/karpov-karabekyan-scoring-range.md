@@ -6,7 +6,7 @@ area: Social choice
 summary: 'Lean 4 resolution of Karpov and Karabekyan’s Section 11 open questions on fixed-voter weak-order ranges, parity dependence, and voter thresholds for k-approval, two-valued, and balanced best–worst scoring rules.'
 problem: 'When a fixed number n of voters rank m alternatives under a positional scoring rule other than Borda’s, which tied-and-ranked weak orders can occur, does the answer depend only on whether n is even or odd, and how many voters are needed?'
 posed_by: 'Alexander Karpov and Daniel Karabekyan (arXiv:2612.15764, Section 11, December 9, 2026; building on Jerry S. Kelly and Shaofang Qi, Social Choice and Welfare, 2016)'
-result: 'Proved across 14 theorems: exact fixed-voter weak-order ranges for k-approval and two-valued top-k rules (0 ≤ c<sub>0</sub> < … < c<sub>T−1</sub> ≤ n with ∑ m<sub>i</sub> c<sub>i</sub> = nk) and balanced best–worst voting (−n ≤ c<sub>0</sub> < … < c<sub>T−1</sub> ≤ n with ∑ m<sub>i</sub> c<sub>i</sub> = 0 and ∑ m<sub>i</sub> max(c<sub>i</sub>, 0) ≤ n for n ≥ 2; [1, m − 2, 1] at n = 1), refutation of parity-only dependence across even and odd electorates, exact strict-order and universal voter thresholds, and general strict-ranking lower bounds.'
+result: 'Proved across 14 theorems: exact fixed-voter weak-order ranges for k-approval, two-valued top-k rules, and balanced best–worst voting (for both single-voter and multi-voter electorates), refutation of parity-only dependence across even and odd voter counts, exact voter thresholds for strict rankings and universal electorates, and general strict-ranking lower bounds.'
 verification: 'Verified in Lean 4 (kernel-checked, comparator-audited)'
 toolchain: 'Lean v4.36.0 · Mathlib v4.36.0 · 0 sorry · 0 native_decide'
 declarations:
