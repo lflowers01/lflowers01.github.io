@@ -49,6 +49,8 @@ async def run_checks(base_url: str):
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
+        assert "Kalai\u2013Meagher Polygon Triangulations" in catalog_text
+        assert "Submitted to Palomar (review pending)" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
         assert "Registered on Palomar" in catalog_text
         assert "PALOMAR-2026-12-13-000030" in catalog_text
@@ -295,8 +297,55 @@ async def run_checks(base_url: str):
         assert "3 / 3 conjectures proved" in (await page.locator("#a161K3V").inner_text())
         assert "A132977" in (await page.locator("#a161RatioBox").inner_text())
 
+        # 2f. Navigate into kalai-meagher-triangulations proof page and exercise polygon chord explorer
+        await page.goto(base_url + "/projects/kalai-meagher-triangulations")
+        await page.evaluate("document.fonts.ready")
+        km_text = await page.locator("main").inner_text()
+        assert "@" not in km_text
+        assert "Gil Kalai" in km_text
+        assert "Karen Meagher" in km_text
+        assert "Submitted to Palomar (review pending)" in km_text
+        assert "Registered on Palomar" not in km_text
+        assert "6 comparator-audited declarations" in km_text
+        await page.locator(".proof-decls details summary").click()
+        assert "KalaiMeagher.kalai_triangulations_le_ten" in (await page.locator("main").inner_text())
+
+        # Default HM mode at n=8: HM(8) = 32 > 31 near-star, Member A/B/C & n=7 near-star (HM(7) = 11)
+        assert await page.locator("#kmVerdictOut").get_attribute("data-valid") == "true"
+        assert "32" in (await page.locator("#kmK3V").inner_text())
+        await page.locator('[data-km-pick="omit46"]').click()
+        assert "blocks (4, 6) via (5, 7)" in (await page.locator("#kmRightBadge").inner_text())
+        await page.locator('[data-km-pick="near8"]').click()
+        assert await page.locator("#kmVerdictOut").get_attribute("data-valid") == "false"
+        await page.locator('[data-km-n="7"]').click()
+        assert "11" in (await page.locator("#kmK3V").inner_text())
+
+        # Single-chord star mode: ear (0, 2) attains bound vs deeper diagonal (0, 4) < bound, plus decagon n=10
+        await page.locator('[data-km-mode="star"]').click()
+        await page.locator('[data-km-n="8"]').click()
+        await page.locator('[data-km-pick="0,2"]').click()
+        assert await page.locator("#kmVerdictOut").get_attribute("data-valid") == "true"
+        assert "42" in (await page.locator("#kmK2V").inner_text())
+        await page.locator('[data-km-pick="0,4"]').click()
+        assert await page.locator("#kmVerdictOut").get_attribute("data-valid") == "false"
+        assert "25" in (await page.locator("#kmK2V").inner_text())
+        await page.locator('[data-km-n="10"]').click()
+        await page.locator('[data-km-pick="0,2"]').click()
+        assert "429" in (await page.locator("#kmK2V").inner_text())
+        assert "942" in (await page.locator("#kmK3V").inner_text())
+
+        # Fractional-clique LP mode + keyboard ArrowRight navigation
+        await page.locator('[data-km-mode="lp"]').click()
+        await page.locator('[data-km-n="8"]').click()
+        assert "133/3" in (await page.locator("#kmK2V").inner_text())
+        assert "63" in (await page.locator("#kmK3V").inner_text())
+        n8_btn = page.locator('#kmOrders [data-km-n="8"]')
+        await n8_btn.focus()
+        await page.keyboard.press("ArrowRight")
+        assert "1" in (await page.locator("#kmK2V").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range"):
+        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -325,6 +374,11 @@ async def run_checks(base_url: str):
         await nojs.goto(base_url + "/projects/oeis-a161800")
         assert await nojs.locator("#a161StaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/oeis-a161800.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/kalai-meagher-triangulations")
+        assert await nojs.locator("#kmLeftSvg").is_visible()
+        assert await nojs.locator("#kmRightSvg").is_visible()
+        assert await nojs.locator("#kmStaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/kalai-meagher-triangulations.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

@@ -1,0 +1,128 @@
+<figure id="km-workbench" class="g11-workbench km-workbench">
+  <noscript><style>#km-workbench [data-km-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="kmStateOut">Octagon (n = 8) / Hilton-Milner shift : Ear-star (42) vs 2-of-3 ear majority (32)</span>
+    <span class="g11-verdict" id="kmVerdictOut" data-valid="true">HM(8) = 32 &gt; 31 near-star (&lt; 42 = C<sub>5</sub>)</span>
+  </div>
+  <div class="km-controls" data-km-js>
+    <div class="tools-filters km-modes" role="group" aria-label="Polygon triangulation regime">
+      <button type="button" data-km-mode="hm" aria-pressed="true"><span>Hilton-Milner shift (n = 6..9)</span></button>
+      <button type="button" data-km-mode="star" aria-pressed="false"><span>Single-chord stars (n = 4..10)</span></button>
+      <button type="button" data-km-mode="lp" aria-pressed="false"><span>Fractional-clique LP gap (n = 4..8)</span></button>
+    </div>
+    <div class="tools-filters km-orders" id="kmOrders" role="group" aria-label="Polygon vertices n">
+      <button type="button" data-km-n="6" aria-pressed="false">n = 6</button>
+      <button type="button" data-km-n="7" aria-pressed="false">n = 7</button>
+      <button type="button" data-km-n="8" aria-pressed="true">n = 8</button>
+      <button type="button" data-km-n="9" aria-pressed="false">n = 9</button>
+    </div>
+    <div class="nnm-toggles km-picks" id="kmPicks" role="group" aria-label="Select chord or witness configuration">
+      <button type="button" class="nnm-pill km-pill" data-km-pick="overview" aria-pressed="true">3-ear overview (32)</button>
+      <button type="button" class="nnm-pill km-pill" data-km-pick="omit46" aria-pressed="false">Member A: omit (4, 6)</button>
+      <button type="button" class="nnm-pill km-pill" data-km-pick="omit24" aria-pressed="false">Member B: omit (2, 4)</button>
+      <button type="button" class="nnm-pill km-pill" data-km-pick="omit02" aria-pressed="false">Member C: omit (0, 2)</button>
+      <button type="button" class="nnm-pill km-pill" data-km-pick="near8" aria-pressed="false">Near-star runner-up (31)</button>
+    </div>
+  </div>
+  <div class="km-stage">
+    <div class="km-panel">
+      <div class="km-panel-head">
+        <span id="kmLeftTitle">Ear-star Star((0, 2))</span>
+        <i id="kmLeftBadge">42 = C<sub>5</sub></i>
+      </div>
+      <svg class="g11-svg km-svg" id="kmLeftSvg" viewBox="0 0 280 248" role="img" aria-labelledby="kmLeftSvgTitle kmLeftSvgDesc">
+        <title id="kmLeftSvgTitle">Octagon ear-star on chord (0, 2) with 42 triangulations</title>
+        <desc id="kmLeftSvgDesc">Convex 8-gon with vertices 0 through 7 showing ear chord (0, 2) slicing triangle (0, 1, 2), five crossed chords from vertex 1 excluded, and a sample triangulation of the remaining 7-gon.</desc>
+        <polygon class="km-poly-accent" points="140,40 201,65 226,126"/>
+        <polygon class="km-ring-poly" points="140,40 201,65 226,126 201,187 140,212 79,187 54,126 79,65"/>
+        <g aria-hidden="true">
+          <line class="km-ch-cross" x1="201" y1="65" x2="201" y2="187"/>
+          <line class="km-ch-cross" x1="201" y1="65" x2="140" y2="212"/>
+          <line class="km-ch-cross" x1="201" y1="65" x2="79" y2="187"/>
+          <line class="km-ch-cross" x1="201" y1="65" x2="54" y2="126"/>
+          <line class="km-ch-cross" x1="201" y1="65" x2="79" y2="65"/>
+          <line class="km-ch-sample" x1="140" y1="40" x2="201" y2="187"/>
+          <line class="km-ch-sample" x1="140" y1="40" x2="140" y2="212"/>
+          <line class="km-ch-sample" x1="140" y1="40" x2="79" y2="187"/>
+          <line class="km-ch-sample" x1="140" y1="40" x2="54" y2="126"/>
+          <line class="km-ch-main" x1="140" y1="40" x2="226" y2="126"/>
+        </g>
+        <g class="km-verts" aria-hidden="true">
+          <g class="km-v" data-hi="accent"><circle cx="140" cy="40" r="13"/><text x="140" y="40">0</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="201" cy="65" r="13"/><text x="201" y="65">1</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="226" cy="126" r="13"/><text x="226" y="126">2</text></g>
+          <g class="km-v"><circle cx="201" cy="187" r="13"/><text x="201" y="187">3</text></g>
+          <g class="km-v"><circle cx="140" cy="212" r="13"/><text x="140" y="212">4</text></g>
+          <g class="km-v"><circle cx="79" cy="187" r="13"/><text x="79" y="187">5</text></g>
+          <g class="km-v"><circle cx="54" cy="126" r="13"/><text x="54" y="126">6</text></g>
+          <g class="km-v"><circle cx="79" cy="65" r="13"/><text x="79" y="65">7</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="km-panel">
+      <div class="km-panel-head">
+        <span id="kmRightTitle">2-of-3 ear majority HM(8)</span>
+        <i id="kmRightBadge" data-tone="accent">32 &gt; 31 near-star</i>
+      </div>
+      <svg class="g11-svg km-svg" id="kmRightSvg" viewBox="0 0 280 248" role="img" aria-labelledby="kmRightSvgTitle kmRightSvgDesc">
+        <title id="kmRightSvgTitle">Octagon 2-of-3 ear-majority non-star witness of size 32</title>
+        <desc id="kmRightSvgDesc">Convex 8-gon highlighting three pairwise non-crossing ear chords (0, 2), (2, 4), and (4, 6), with dashed blocker chords (5, 7), (3, 6), and (1, 4) showing how members omit each ear in turn so common intersection is empty while every two members share an ear.</desc>
+        <polygon class="km-poly-accent" points="140,40 201,65 226,126"/>
+        <polygon class="km-poly-accent" points="226,126 201,187 140,212"/>
+        <polygon class="km-poly-accent" points="140,212 79,187 54,126"/>
+        <polygon class="km-ring-poly" points="140,40 201,65 226,126 201,187 140,212 79,187 54,126 79,65"/>
+        <g aria-hidden="true">
+          <line class="km-ch-cross" x1="79" y1="187" x2="79" y2="65"/>
+          <line class="km-ch-cross" x1="201" y1="187" x2="54" y2="126"/>
+          <line class="km-ch-cross" x1="201" y1="65" x2="140" y2="212"/>
+          <line class="km-ch-main" x1="140" y1="40" x2="226" y2="126"/>
+          <line class="km-ch-main" x1="226" y1="126" x2="140" y2="212"/>
+          <line class="km-ch-main" x1="140" y1="212" x2="54" y2="126"/>
+        </g>
+        <g class="km-verts" aria-hidden="true">
+          <g class="km-v" data-hi="accent"><circle cx="140" cy="40" r="13"/><text x="140" y="40">0</text></g>
+          <g class="km-v"><circle cx="201" cy="65" r="13"/><text x="201" y="65">1</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="226" cy="126" r="13"/><text x="226" y="126">2</text></g>
+          <g class="km-v"><circle cx="201" cy="187" r="13"/><text x="201" y="187">3</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="140" cy="212" r="13"/><text x="140" y="212">4</text></g>
+          <g class="km-v"><circle cx="79" cy="187" r="13"/><text x="79" y="187">5</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="54" cy="126" r="13"/><text x="54" y="126">6</text></g>
+          <g class="km-v"><circle cx="79" cy="65" r="13"/><text x="79" y="65">7</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <dl class="a355350-inspector km-inspector" id="kmInspector">
+    <div><dt id="kmK1L">Ambient |T<sub>8</sub>|</dt><dd id="kmK1V">132 = C<sub>6</sub> (20 chords)</dd></div>
+    <div><dt id="kmK2L">Ear-star bound</dt><dd id="kmK2V">42 = C<sub>5</sub></dd></div>
+    <div><dt id="kmK3L">Non-star HM(8)</dt><dd id="kmK3V">32 (3*14 - 2*5)</dd></div>
+    <div><dt id="kmK4L">Lean theorem</dt><dd id="kmK4V"><code>hilton_milner_eight</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="kmDetL">Geometry &amp; intersection check</dt>
+      <dd id="kmDetV">Three pairwise non-crossing ear chords (0, 2), (2, 4), and (4, 6) form a pigeonhole majority system: taking every triangulation with at least two of the three ears gives 5 triangulations with all three plus 3 &middot; 9 = 27 with two, totaling HM(8) = 32 (ahead of the single-ear near-star at 31). Select <strong>Member A</strong>, <strong>B</strong>, or <strong>C</strong> above to see three members whose pairwise intersections are {(0, 2)}, {(2, 4)}, and {(4, 6)} while their three-way intersection is empty.</dd>
+    </div>
+  </dl>
+  <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+  <div class="a278847-strip-wrap km-strip-wrap">
+    <table class="a278847-strip km-strip" id="kmStaticTable" aria-label="Polygon triangulation invariants and fractional clique bounds for n = 4 through 10">
+      <thead>
+        <tr><th scope="col">n</th><th scope="col">Chords</th><th scope="col">|T<sub>n</sub>| = C<sub>n-2</sub></th><th scope="col">Star C<sub>n-3</sub></th><th scope="col">HM(n) non-star</th><th scope="col">LP clique w<sub>f</sub>(G<sub>n</sub>)</th></tr>
+      </thead>
+      <tbody id="kmSeqBody">
+        <tr data-km-row="4"><td>4</td><td>2</td><td>2</td><td>1</td><td>vacuous</td><td>1 (gap 0)</td></tr>
+        <tr data-km-row="5"><td>5</td><td>5</td><td>5</td><td>2</td><td>vacuous</td><td>5/2 = 2.5 (+1/2)</td></tr>
+        <tr data-km-row="6"><td>6</td><td>9</td><td>14</td><td>5</td><td>4 (companion)</td><td>6 (+1)</td></tr>
+        <tr data-km-row="7"><td>7</td><td>14</td><td>42</td><td>14</td><td>11 (near-star)</td><td>63/4 = 15.75 (+7/4)</td></tr>
+        <tr data-km-row="8" data-current="true"><td>8</td><td>20</td><td>132</td><td>42</td><td>32 (2-of-3 ears)</td><td>133/3 = 44.33 (+7/3)</td></tr>
+        <tr data-km-row="9"><td>9</td><td>27</td><td>429</td><td>132</td><td>107..131 (Python)</td><td>open</td></tr>
+        <tr data-km-row="10"><td>10</td><td>35</td><td>1,430</td><td>429</td><td>open</td><td>open</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g11-legend km-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>Pinned ear / active witness chord</span>
+    <span><i class="g11-swatch a355350-sw-base"></i>Sample completion chord</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>Excluded crossing / omitted chord</span>
+  </div>
+  <figcaption>Convex polygon chord explorer for MathOverflow #114646: compare fixed-chord stars C<sub>d</sub> &middot; C<sub>n&minus;2&minus;d</sub> &le; C<sub>n&minus;3</sub> across 4 &le; n &le; 10, the Hilton&ndash;Milner non-star shift from the heptagon single-ear near-star (HM(7) = 11) to the octagon 2-of-3 ear majority (HM(8) = 32 &gt; 31), and the rational fractional-clique barrier &omega;<sub>f</sub>(G<sub>n</sub>) &gt; C<sub>n&minus;3</sub> for 5 &le; n &le; 8.</figcaption>
+</figure>

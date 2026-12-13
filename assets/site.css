@@ -616,3 +616,30 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .a161800-legend{margin:10px 0 12px;font-size:12px}
 @media(max-width:700px){.a161800-lanes{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.a161800-sbtn{transition:none}}
+
+/* Kalai-Meagher Polygon Triangulation Chord & LP Explorer (/projects/kalai-meagher-triangulations). */
+.km-controls{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.km-modes,.km-orders{margin:0;gap:0 10px}
+.km-modes button,.km-orders button{font-size:12px;padding-inline:6px;min-width:44px}
+.km-picks .km-pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.km-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.km-panel{padding:10px 12px 6px;border:1px solid var(--line);background:var(--bg);min-width:0}
+.km-panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;font:12px/1.4 Departure,monospace;color:var(--soft);margin-bottom:4px}
+.km-panel-head i{font-style:normal;color:var(--accent)}
+.km-panel-head i[data-tone="copper"]{color:var(--copper)}
+.km-svg{margin:0}
+.km-ring-poly{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linejoin:round}
+.km-poly-accent{fill:color-mix(in srgb,var(--accent) 13%,transparent);stroke:none}
+.km-poly-copper{fill:color-mix(in srgb,var(--copper) 14%,transparent);stroke:none}
+.km-ch-main{stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.km-ch-copper{stroke:var(--copper);stroke-width:2.5;stroke-linecap:round}
+.km-ch-sample{stroke:var(--ink);stroke-opacity:.38;stroke-width:1.4;stroke-dasharray:4 3;stroke-linecap:round}
+.km-ch-cross{stroke:var(--copper);stroke-opacity:.62;stroke-width:1.45;stroke-dasharray:3.5 3;stroke-linecap:round}
+.km-v circle{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.km-v[data-hi="accent"] circle{stroke:var(--accent);stroke-width:2}
+.km-v[data-hi="copper"] circle{stroke:var(--copper);stroke-width:2;stroke-dasharray:3 2}
+.km-v text{font:12px/1 Departure,monospace;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.km-strip th:nth-child(2),.km-strip td:nth-child(2),.km-strip th:nth-child(3),.km-strip td:nth-child(3),.km-strip th:nth-child(4),.km-strip td:nth-child(4){text-align:right}
+.km-strip th:nth-child(5),.km-strip td:nth-child(5){text-align:left}
+.km-legend{margin:10px 0 12px;font-size:12px}
+@media(max-width:700px){.km-stage{grid-template-columns:1fr}}
