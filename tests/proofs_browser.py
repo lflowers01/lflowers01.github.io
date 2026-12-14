@@ -105,7 +105,8 @@ async def run_checks(base_url: str):
         assert "OEIS A289315" in catalog_text
         assert "Mechanical preflight passed (Palomar submission pending)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
-        assert "Submitted to Palomar (intake in progress)" in catalog_text
+        assert "Submitted to Palomar (registration pending)" in catalog_text
+        assert "Submitted to Palomar (intake in progress)" not in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Kalai\u2013Meagher Polygon Triangulations" in catalog_text
@@ -293,7 +294,8 @@ async def run_checks(base_url: str):
         assert "Alexander Karpov" in sr_text
         assert "Daniel Karabekyan" in sr_text
         assert "Ruben Karabekyan" not in sr_text
-        assert "Submitted to Palomar (intake in progress)" in sr_text
+        assert "Submitted to Palomar (registration pending)" in sr_text
+        assert "Submitted to Palomar (intake in progress)" not in sr_text
         assert "Registered on Palomar" not in sr_text
         assert "14 comparator-audited declarations" in sr_text
         await page.locator(".proof-decls details summary").click()
@@ -544,7 +546,8 @@ async def run_checks(base_url: str):
         assert "@" not in tc_text
         assert "Mahmoud Elashmawi" in tc_text
         assert "Jelena Gli\u0161i\u0107" in tc_text
-        assert "Mechanical preflight passed (Palomar submission pending)" in tc_text
+        assert "Submitted to Palomar (registration pending)" in tc_text
+        assert "Mechanical preflight passed" not in tc_text
         assert "Registered on Palomar" not in tc_text
         assert "33 comparator-audited declarations" in tc_text
         await page.locator(".proof-decls details summary").click()
