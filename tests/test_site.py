@@ -905,15 +905,15 @@ class SiteTests(unittest.TestCase):
         )
         self.assertIn('href="/assets/projects/oeis-a289315.pdf" target="_blank" rel="noopener"', a289_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a289315" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/5244eaa6e176db1c4d052d4e3879468a6919b32c/Solution.lean" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/5244eaa6e176db1c4d052d4e3879468a6919b32c/Challenge.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/b11e2dbcbbd5736fead200f45a5e336ea8a7dd91/Solution.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/b11e2dbcbbd5736fead200f45a5e336ea8a7dd91/Challenge.lean" target="_blank" rel="noopener"', a289_html)
         for oeis_url in ('https://oeis.org/A289315', 'https://oeis.org/A289314', 'https://oeis.org/A005321', 'https://oeis.org/A022493'):
             self.assertIn(f'href="{oeis_url}" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('5244eaa', a289_html)
+        self.assertIn('b11e2db', a289_html)
         self.assertIn('id="a289315-workbench"', a289_html)
         self.assertLess(a289_html.index('class="proof-glance-box"'), a289_html.index('id="a289315-workbench"'))
         self.assertRegex(a289_html, r'src="/assets/oeis-a289315\.js\?v=[0-9a-f]{8}"')
-        for stale in ('Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
+        for stale in ('5244eaa', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a289_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
