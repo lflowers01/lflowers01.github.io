@@ -50,6 +50,7 @@ async def run_checks(base_url: str):
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Kalai\u2013Meagher Polygon Triangulations" in catalog_text
+        assert "Singly Periodic Costas Permutations" in catalog_text
         assert "Submitted to Palomar (review pending)" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
         assert "Registered on Palomar" in catalog_text
@@ -344,8 +345,50 @@ async def run_checks(base_url: str):
         await page.keyboard.press("ArrowRight")
         assert "1" in (await page.locator("#kmK2V").inner_text())
 
+        # 2g. Navigate into periodic-costas proof page and exercise toroidal Costas explorer
+        await page.goto(base_url + "/projects/periodic-costas")
+        await page.evaluate("document.fonts.ready")
+        pc_text = await page.locator("main").inner_text()
+        assert "@" not in pc_text
+        assert "Solomon W. Golomb" in pc_text
+        assert "Herbert Taylor" in pc_text
+        assert "Submitted to Palomar (review pending)" in pc_text
+        assert "Registered on Palomar" not in pc_text
+        assert "7 comparator-audited declarations" in pc_text
+        await page.locator(".proof-decls details summary").click()
+        assert "PeriodicCostas.golomb_taylor_upto_fifteen" in (await page.locator("main").inner_text())
+
+        # Default n=6 Welch: all shifts stay Costas, C_d empty
+        assert await page.locator("#pcVerdictOut").get_attribute("data-valid") == "true"
+        assert "Costas (15 pairs ok)" in (await page.locator("#pcK1V").inner_text())
+        await page.locator('[data-pc-s="3"]').click()
+        assert await page.locator("#pcVerdictOut").get_attribute("data-valid") == "true"
+        assert "Costas (15 pairs ok)" in (await page.locator("#pcK1V").inner_text())
+
+        # n=4 Welch preset
+        await page.locator('[data-pc-preset="w4"]').click()
+        assert await page.locator("#pcVerdictOut").get_attribute("data-valid") == "true"
+        assert "Costas (6 pairs ok)" in (await page.locator("#pcK1V").inner_text())
+
+        # n=5 odd obstruction: s=0 is Costas, s=1 collides
+        await page.locator('[data-pc-preset="odd5"]').click()
+        assert await page.locator("#pcVerdictOut").get_attribute("data-valid") == "false"
+        assert "Costas (10 pairs ok)" in (await page.locator("#pcK1V").inner_text())
+        await page.locator('[data-pc-s="1"]').click()
+        assert "Fails" in (await page.locator("#pcK1V").inner_text())
+
+        # n=8 step-bijective Costas: s=0 has bijective steps, s=1 collides, plus ArrowRight on lags
+        await page.locator('[data-pc-preset="c8"]').click()
+        assert "steps bij." in (await page.locator("#pcK3V").inner_text())
+        await page.locator('[data-pc-s="1"]').click()
+        assert "Fails" in (await page.locator("#pcK1V").inner_text())
+        d1_btn = page.locator('#pcLags [data-pc-d="1"]')
+        await d1_btn.focus()
+        await page.keyboard.press("ArrowRight")
+        assert "Lag d = 2" in (await page.locator("#pcK2L").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations"):
+        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -379,6 +422,11 @@ async def run_checks(base_url: str):
         assert await nojs.locator("#kmRightSvg").is_visible()
         assert await nojs.locator("#kmStaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/kalai-meagher-triangulations.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/periodic-costas")
+        assert await nojs.locator("#pcBoardSvg").is_visible()
+        assert await nojs.locator("#pcDiffSvg").is_visible()
+        assert await nojs.locator("#pcStaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/periodic-costas.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

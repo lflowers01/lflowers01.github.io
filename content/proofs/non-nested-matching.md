@@ -1,5 +1,5 @@
 ---
-rank: 2
+rank: 5
 title: Ordered Non-Nested Matching Ramsey Numbers
 date: '2026-12-13'
 area: Combinatorics

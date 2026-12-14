@@ -449,11 +449,13 @@ class SiteTests(unittest.TestCase):
         for listing in (home, projects):
             self.assertNotIn('href="/projects/oeis-a355350"', listing)
         self.assertIn('href="/projects/oeis-a355350"', proofs_html)
-        self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/non-nested-matching"'))
-        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'))
-        self.assertLess(proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'), proofs_html.index('href="/projects/oeis-a161800"'))
-        self.assertLess(proofs_html.index('href="/projects/oeis-a161800"'), proofs_html.index('href="/projects/oeis-a355350"'))
-        self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/wowii-399c"'))
+        self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'))
+        self.assertLess(proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'), proofs_html.index('href="/projects/oeis-a355350"'))
+        self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/oeis-a161800"'))
+        self.assertLess(proofs_html.index('href="/projects/oeis-a161800"'), proofs_html.index('href="/projects/non-nested-matching"'))
+        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/kalai-meagher-triangulations"'))
+        self.assertLess(proofs_html.index('href="/projects/kalai-meagher-triangulations"'), proofs_html.index('href="/projects/periodic-costas"'))
+        self.assertLess(proofs_html.index('href="/projects/periodic-costas"'), proofs_html.index('href="/projects/wowii-399c"'))
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
@@ -685,7 +687,8 @@ class SiteTests(unittest.TestCase):
             listing = (dist / listing_path).read_text(encoding="utf-8")
             self.assertNotIn('href="/projects/kalai-meagher-triangulations"', listing)
         self.assertIn('href="/projects/kalai-meagher-triangulations"', proofs_html)
-        self.assertLess(proofs_html.index('id="wowii-399c"'), proofs_html.index('id="kalai-meagher-triangulations"'))
+        self.assertLess(proofs_html.index('id="non-nested-matching"'), proofs_html.index('id="kalai-meagher-triangulations"'))
+        self.assertLess(proofs_html.index('id="kalai-meagher-triangulations"'), proofs_html.index('id="periodic-costas"'))
         main_body = km_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
@@ -727,8 +730,68 @@ class SiteTests(unittest.TestCase):
         for stale in ('105235', 'Ser. A 173', 'ears_card = n', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, km_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/periodic-costas.html"):
             self.assertNotIn("/assets/kalai-meagher-triangulations.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_periodic_costas_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        pc_path = dist / "projects/periodic-costas.html"
+        self.assertTrue(pc_path.is_file())
+        pc_html = pc_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/periodic-costas</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/periodic-costas"', listing)
+        self.assertIn('href="/projects/periodic-costas"', proofs_html)
+        self.assertLess(proofs_html.index('id="kalai-meagher-triangulations"'), proofs_html.index('id="periodic-costas"'))
+        self.assertLess(proofs_html.index('id="periodic-costas"'), proofs_html.index('id="wowii-399c"'))
+        main_body = pc_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Submitted to Palomar (review pending)', main_body)
+        self.assertIn('Submitted to Palomar (review pending)', proofs_html)
+        self.assertIn('Aligned with formal-conjectures PeriodicCostas.lean (PR #10378)', main_body)
+        self.assertIn('Aligned with formal-conjectures PeriodicCostas.lean (PR #10378)', proofs_html)
+        pc_entry = proofs_html.split('id="periodic-costas"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', pc_entry)
+        self.assertNotIn('PALOMAR-', pc_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertNotIn('PALOMAR-', main_body)
+        for decl in (
+            'PeriodicCostas.isWelch_imp_isSinglyPeriodic',
+            'PeriodicCostas.not_isSinglyPeriodic_of_odd',
+            'PeriodicCostas.singlyPeriodic_antipodal_sub',
+            'PeriodicCostas.isCircularCostas_iff_isWelch_of_prime',
+            'PeriodicCostas.isSinglyPeriodic_not_isCircularCostas_iff_complementarySignPair',
+            'PeriodicCostas.card_collided_residues_ne_one',
+            'PeriodicCostas.golomb_taylor_upto_fifteen',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, pc_html)
+        pdf_dist = dist / "assets/projects/periodic-costas.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "ccb188f87bb3c15f375f1af5781e90da9707abd94495c97b81a1fdbddddf8eb4",
+        )
+        self.assertIn('href="/assets/projects/periodic-costas.pdf" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('href="https://github.com/lflowers01/periodic-costas" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('href="https://github.com/lflowers01/periodic-costas/blob/b6df3beafaf3dfecae857ca45ede98182c10a948/Solution.lean" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('href="https://github.com/lflowers01/periodic-costas/blob/b6df3beafaf3dfecae857ca45ede98182c10a948/Challenge.lean" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('href="https://arxiv.org/abs/2210.16661" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('href="https://github.com/google-deepmind/formal-conjectures/blob/efec437a49762c6673b77af7f747d4c2b4a80b0d/FormalConjectures/Arxiv/2210.16661/PeriodicCostas.lean" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('10.1109/18.556616', pc_html)
+        self.assertIn('b6df3be', pc_html)
+        self.assertIn('id="pc-workbench"', pc_html)
+        self.assertLess(pc_html.index('class="proof-glance-box"'), pc_html.index('id="pc-workbench"'))
+        self.assertRegex(pc_html, r'src="/assets/periodic-costas\.js\?v=[0-9a-f]{8}"')
+        for stale in ('556614', 'world-first', 'first-ever', '<PALOMAR'):
+            self.assertNotIn(stale, pc_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html"):
+            self.assertNotIn("/assets/periodic-costas.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html

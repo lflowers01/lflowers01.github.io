@@ -1,0 +1,150 @@
+<figure id="pc-workbench" class="g11-workbench pc-workbench">
+  <noscript><style>#pc-workbench [data-pc-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="pcStateOut">n = 6 Welch (p = 7, root 3) / Shift s = 0, cyclic lag d = 1</span>
+    <span class="g11-verdict" id="pcVerdictOut" data-valid="true">All 6 cyclic shifts stay Costas; C<sub>1</sub> empty (Welch mod 7)</span>
+  </div>
+  <div class="pc-controls" data-pc-js>
+    <div class="tools-filters pc-presets" role="group" aria-label="Costas permutation preset">
+      <button type="button" data-pc-preset="w6" aria-pressed="true"><span>n = 6 Welch (mod 7)</span></button>
+      <button type="button" data-pc-preset="w4" aria-pressed="false"><span>n = 4 Welch (mod 5)</span></button>
+      <button type="button" data-pc-preset="odd5" aria-pressed="false"><span>n = 5 odd obstruction</span></button>
+      <button type="button" data-pc-preset="c8" aria-pressed="false"><span>n = 8 step-bijective Costas</span></button>
+    </div>
+    <div class="pc-subrows">
+      <div class="nnm-toggles pc-shifts" id="pcShifts" role="group" aria-label="Cyclic column shift s">
+        <button type="button" class="nnm-pill pc-pill" data-pc-s="0" aria-pressed="true">s = 0</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-s="1" aria-pressed="false">s = 1</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-s="2" aria-pressed="false">s = 2</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-s="3" aria-pressed="false">s = 3</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-s="4" aria-pressed="false">s = 4</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-s="5" aria-pressed="false">s = 5</button>
+      </div>
+      <div class="nnm-toggles pc-lags" id="pcLags" role="group" aria-label="Cyclic lag d">
+        <button type="button" class="nnm-pill pc-pill" data-pc-d="1" aria-pressed="true">lag d = 1</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-d="2" aria-pressed="false">lag d = 2</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-d="3" aria-pressed="false">lag d = 3</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-d="4" aria-pressed="false">lag d = 4</button>
+        <button type="button" class="nnm-pill pc-pill" data-pc-d="5" aria-pressed="false">lag d = 5</button>
+      </div>
+    </div>
+  </div>
+  <div class="km-stage pc-stage">
+    <div class="km-panel pc-panel">
+      <div class="km-panel-head">
+        <span id="pcLeftTitle">Toroidal Costas grid (s = 0)</span>
+        <i id="pcLeftBadge">15 / 15 vectors distinct</i>
+      </div>
+      <svg class="g11-svg pc-svg" id="pcBoardSvg" viewBox="0 0 280 250" role="img" aria-labelledby="pcBoardTitle pcBoardDesc">
+        <title id="pcBoardTitle">Order-6 Welch Costas array f = (0, 2, 1, 5, 3, 4) modulo 7 at shift s = 0</title>
+        <desc id="pcBoardDesc">Six-by-six toroidal Costas grid showing dots (0, 0), (1, 2), (2, 1), (3, 5), (4, 3), and (5, 4), antipodal endpoints (0, 0) and (3, 5) highlighted, cyclic wrap seam on the right, and pairwise distinct displacement vectors.</desc>
+        <g class="pc-grid" aria-hidden="true">
+          <line x1="46" y1="24" x2="46" y2="204"/><line x1="82" y1="24" x2="82" y2="204"/><line x1="118" y1="24" x2="118" y2="204"/><line x1="154" y1="24" x2="154" y2="204"/><line x1="190" y1="24" x2="190" y2="204"/><line x1="226" y1="24" x2="226" y2="204"/>
+          <line x1="46" y1="24" x2="226" y2="24"/><line x1="46" y1="60" x2="226" y2="60"/><line x1="46" y1="96" x2="226" y2="96"/><line x1="46" y1="132" x2="226" y2="132"/><line x1="46" y1="168" x2="226" y2="168"/><line x1="46" y1="204" x2="226" y2="204"/>
+          <line class="pc-seam" x1="248" y1="18" x2="248" y2="210"/>
+        </g>
+        <g class="pc-vecs" aria-hidden="true">
+          <line class="pc-vec" x1="46" y1="204" x2="82" y2="132"/>
+          <line class="pc-vec" x1="82" y1="132" x2="118" y2="168"/>
+          <line class="pc-vec" x1="118" y1="168" x2="154" y2="24"/>
+          <line class="pc-vec" x1="154" y1="24" x2="190" y2="96"/>
+          <line class="pc-vec" x1="190" y1="96" x2="226" y2="60"/>
+          <path class="pc-vec pc-vec-wrap" d="M 226 60 Q 252 132 248 204"/>
+        </g>
+        <g class="pc-dots" aria-hidden="true">
+          <g class="pc-dot" data-anti="true"><circle cx="46" cy="204" r="10.5"/><text x="46" y="204">0</text></g>
+          <g class="pc-dot"><circle cx="82" cy="132" r="9.5"/><text x="82" y="132">2</text></g>
+          <g class="pc-dot"><circle cx="118" cy="168" r="9.5"/><text x="118" y="168">1</text></g>
+          <g class="pc-dot" data-anti="true"><circle cx="154" cy="24" r="10.5"/><text x="154" y="24">5</text></g>
+          <g class="pc-dot"><circle cx="190" cy="96" r="9.5"/><text x="190" y="96">3</text></g>
+          <g class="pc-dot"><circle cx="226" cy="60" r="9.5"/><text x="226" y="60">4</text></g>
+        </g>
+        <g class="pc-axes" aria-hidden="true">
+          <text x="46" y="226">c0</text><text x="82" y="226">c1</text><text x="118" y="226">c2</text><text x="154" y="226">c3</text><text x="190" y="226">c4</text><text x="226" y="226">c5</text>
+          <text x="248" y="242">wrap s=0..5</text>
+          <text x="24" y="204">0</text><text x="24" y="168">1</text><text x="24" y="132">2</text><text x="24" y="96">3</text><text x="24" y="60">4</text><text x="24" y="24">5</text>
+        </g>
+      </svg>
+    </div>
+    <div class="km-panel pc-panel">
+      <div class="km-panel-head">
+        <span id="pcRightTitle">Z vs ZMod 7 jumps (lag d = 1)</span>
+        <i id="pcRightBadge" data-tone="accent">|C<sub>1</sub>| = 0 (circular)</i>
+      </div>
+      <svg class="g11-svg pc-svg" id="pcDiffSvg" viewBox="0 0 280 250" role="img" aria-labelledby="pcDiffTitle pcDiffDesc">
+        <title id="pcDiffTitle">Integer versus ZMod 7 difference map and ZMod 6 step-bijection check for Welch n = 6</title>
+        <desc id="pcDiffDesc">Top rail shows distinct signed integer jumps +2, -1, +4, -2, +1, -4 at lag d = 1 folding injectively onto ZMod 7 residues 2, 6, 4, 5, 1, 3 on the middle rail, with consecutive value steps 2, 5, 3, 1, 4 bijecting onto ZMod 6 nonzero residues below.</desc>
+        <text class="pc-rail-lbl" x="14" y="24">Jumps in Z at lag d = 1 (6 distinct)</text>
+        <g class="pc-arcs" aria-hidden="true">
+          <line class="pc-fold" x1="34" y1="58" x2="98" y2="134"/>
+          <line class="pc-fold" x1="76" y1="58" x2="250" y2="134"/>
+          <line class="pc-fold" x1="118" y1="58" x2="174" y2="134"/>
+          <line class="pc-fold" x1="160" y1="58" x2="212" y2="134"/>
+          <line class="pc-fold" x1="202" y1="58" x2="60" y2="134"/>
+          <line class="pc-fold" x1="244" y1="58" x2="136" y2="134"/>
+        </g>
+        <g class="pc-znodes" aria-hidden="true">
+          <g class="pc-box" data-state="ok"><rect x="18" y="36" width="32" height="22"/><text x="34" y="47">+2</text></g>
+          <g class="pc-box" data-state="ok"><rect x="60" y="36" width="32" height="22"/><text x="76" y="47">-1</text></g>
+          <g class="pc-box" data-state="ok"><rect x="102" y="36" width="32" height="22"/><text x="118" y="47">+4</text></g>
+          <g class="pc-box" data-state="ok"><rect x="144" y="36" width="32" height="22"/><text x="160" y="47">-2</text></g>
+          <g class="pc-box" data-state="ok"><rect x="186" y="36" width="32" height="22"/><text x="202" y="47">+1</text></g>
+          <g class="pc-box" data-state="ok"><rect x="228" y="36" width="32" height="22"/><text x="244" y="47">-4</text></g>
+        </g>
+        <text class="pc-rail-lbl" x="14" y="124">Residues mod n + 1 = 7 (C1 empty)</text>
+        <g class="pc-mnodes" aria-hidden="true">
+          <g class="pc-box" data-state="ok"><rect x="44" y="134" width="32" height="22"/><text x="60" y="145">1</text></g>
+          <g class="pc-box" data-state="ok"><rect x="82" y="134" width="32" height="22"/><text x="98" y="145">2</text></g>
+          <g class="pc-box" data-state="ok"><rect x="120" y="134" width="32" height="22"/><text x="136" y="145">3</text></g>
+          <g class="pc-box" data-state="ok"><rect x="158" y="134" width="32" height="22"/><text x="174" y="145">4</text></g>
+          <g class="pc-box" data-state="ok"><rect x="196" y="134" width="32" height="22"/><text x="212" y="145">5</text></g>
+          <g class="pc-box" data-state="ok"><rect x="234" y="134" width="32" height="22"/><text x="250" y="145">6</text></g>
+        </g>
+        <line class="pc-sep" x1="14" y1="176" x2="266" y2="176"/>
+        <text class="pc-rail-lbl" x="14" y="196">Value steps mod n = 6: sum = 3 = n/2</text>
+        <g class="pc-snodes" aria-hidden="true">
+          <g class="pc-box" data-state="ok"><rect x="18" y="208" width="42" height="22"/><text x="39" y="219">0:2</text></g>
+          <g class="pc-box" data-state="ok"><rect x="68" y="208" width="42" height="22"/><text x="89" y="219">1:5</text></g>
+          <g class="pc-box" data-state="ok"><rect x="118" y="208" width="42" height="22"/><text x="139" y="219">2:3</text></g>
+          <g class="pc-box" data-state="ok"><rect x="168" y="208" width="42" height="22"/><text x="189" y="219">3:1</text></g>
+          <g class="pc-box" data-state="ok"><rect x="218" y="208" width="42" height="22"/><text x="239" y="219">4:4</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <dl class="a355350-inspector pc-inspector" id="pcInspector">
+    <div><dt id="pcK1L">Window shift s = 0</dt><dd id="pcK1V">Costas (15 pairs ok)</dd></div>
+    <div><dt id="pcK2L">Lag d = 1 in Z</dt><dd id="pcK2V">[+2, -1, +4, -2, +1, -4]</dd></div>
+    <div><dt id="pcK3L">Mod 7 / steps</dt><dd id="pcK3V">|C<sub>1</sub>| = 0 / steps bij.</dd></div>
+    <div><dt id="pcK4L">Lean theorem</dt><dd id="pcK4V"><code>isWelch_imp_isSinglyPeriodic</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="pcDetL">Toroidal wrap, modular fold &amp; antipodal check</dt>
+      <dd id="pcDetV">Setting f(i) + 1 &equiv; 3<sup>i</sup> (mod 7) produces f = (0, 2, 1, 5, 3, 4). Every cyclic column shift s &isin; {0..5} stays Costas in &Zopf;, antipodal columns c0 and c3 carry values 0 and 5 (3 &minus; 0 &equiv; 6/2 mod 6), consecutive row steps (2, 5, 3, 1, 4) biject onto nonzero residues of &Zopf;/6&Zopf;, and lag-1 jumps map one-to-one onto {1..6} mod 7. Switch to <strong>n = 5 odd obstruction</strong> or <strong>n = 8 step-bijective Costas</strong> and step <strong>s = 1</strong> to watch cyclic wrap create colliding displacement vectors.</dd>
+    </div>
+  </dl>
+  <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+  <div class="a278847-strip-wrap pc-strip-wrap">
+    <table class="a278847-strip pc-strip" id="pcStaticTable" aria-label="Singly periodic Costas classification and Lean 4 certificate counts across orders 1 through 15">
+      <thead>
+        <tr><th scope="col">Order n</th><th scope="col">n + 1</th><th scope="col">Costas (A008404)</th><th scope="col">Periodic = Welch</th><th scope="col">Lean S0 nodes</th><th scope="col">Lean 4 mechanism</th></tr>
+      </thead>
+      <tbody id="pcSeqBody">
+        <tr data-pc-row="1"><td>1</td><td>2 (prime)</td><td>1</td><td>1</td><td>1</td><td>Welch root 1 mod 2</td></tr>
+        <tr data-pc-row="2"><td>2</td><td>3 (prime)</td><td>2</td><td>2</td><td>1</td><td>Antipodal + Welch mod 3</td></tr>
+        <tr data-pc-row="4"><td>4</td><td>5 (prime)</td><td>12</td><td>8</td><td>4</td><td>Welch roots {2, 3} mod 5</td></tr>
+        <tr data-pc-row="6" data-current="true"><td>6</td><td>7 (prime)</td><td>116</td><td>12</td><td>12</td><td>Welch roots {3, 5} mod 7</td></tr>
+        <tr data-pc-row="8"><td>8</td><td>9 = 3*3</td><td>444</td><td>0</td><td>121</td><td>62-bit S0 cert (0 of 444)</td></tr>
+        <tr data-pc-row="10"><td>10</td><td>11 (prime)</td><td>2,160</td><td>40</td><td>1,464</td><td>2 V4 Welch orbits mod 11</td></tr>
+        <tr data-pc-row="12"><td>12</td><td>13 (prime)</td><td>7,852</td><td>48</td><td>25,596</td><td>10-branch S0 + Welch mod 13</td></tr>
+        <tr data-pc-row="14"><td>14</td><td>15 = 3*5</td><td>17,252</td><td>0</td><td>393,237</td><td>615 depth-3 S0 sub-lemmas</td></tr>
+        <tr data-pc-row="odd"><td>3,5..15 odd</td><td>4..16 even</td><td>4..15,168</td><td>0</td><td>0 (algebraic)</td><td>not_isSinglyPeriodic_of_odd</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g11-legend pc-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>Antipodal / distinct jump</span>
+    <span><i class="g11-swatch a355350-sw-base"></i>Interior grid dot / wrap seam</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>Colliding vector or mod-(n+1) pair</span>
+  </div>
+  <figcaption>Toroidal Costas array and difference-folding explorer for Golomb and Taylor&rsquo;s 1984 conjecture (arXiv:2210.16661): rotate columns by s &isin; {0, &hellip;, n &minus; 1}, inspect integer jumps f(i + d) &minus; f(i) against ZMod (n + 1) residues and complementary-sign collisions (+&Delta;, &minus;(n + 1 &minus; &Delta;)), and check consecutive row-step bijectivity in ZMod n across orders 1 &le; n &le; 15.</figcaption>
+</figure>
