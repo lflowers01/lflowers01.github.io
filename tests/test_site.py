@@ -1035,19 +1035,19 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "dce9427277fe25d5a7214d72905037dd16ba7e59ba41bbda7ab0c5ee75be3cdb",
+            "f51856f457a6b5f7e419ab80d2b0e291c95f347f9527b828cdf6c5835baa3e1a",
         )
         self.assertIn('href="/assets/projects/oeis-a377979.pdf" target="_blank" rel="noopener"', a377_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a377979" target="_blank" rel="noopener"', a377_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a377979/blob/42caf7543a8d7af32a3a10b7ea2f369671d4c6da/Solution.lean" target="_blank" rel="noopener"', a377_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a377979/blob/42caf7543a8d7af32a3a10b7ea2f369671d4c6da/Challenge.lean" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a377979/blob/72119ab9dbb8210d71640b222050964b597d24d2/Solution.lean" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a377979/blob/72119ab9dbb8210d71640b222050964b597d24d2/Challenge.lean" target="_blank" rel="noopener"', a377_html)
         for oeis_url in ('https://oeis.org/A377979', 'https://oeis.org/A268539', 'https://oeis.org/A154293', 'https://oeis.org/A143062'):
             self.assertIn(f'href="{oeis_url}" target="_blank" rel="noopener"', a377_html)
-        self.assertIn('42caf75', a377_html)
+        self.assertIn('72119ab', a377_html)
         self.assertIn('id="a377979-workbench"', a377_html)
         self.assertLess(a377_html.index('class="proof-glance-box"'), a377_html.index('id="a377979-workbench"'))
         self.assertRegex(a377_html, r'src="/assets/oeis-a377979\.js\?v=[0-9a-f]{8}"')
-        for stale in ('99377b5', 'sgn(m)', '8.5/10', '#print axioms', 'Schur-Bressoud', 'q-Gauss', '#94', 'closed PR #147521', '1,551,642,410', 'Unbounded (556', 'blowup', 'world-first', 'first-ever', '<PALOMAR'):
+        for stale in ('99377b5', '42caf75', 'dce94272', 'sgn(m)', '8.5/10', '#print axioms', 'Schur-Bressoud', 'q-Gauss', '#94', 'closed PR #147521', '1,551,642,410', 'Unbounded (556', 'blowup', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a377_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
