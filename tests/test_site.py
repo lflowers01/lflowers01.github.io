@@ -905,19 +905,19 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "46ae5d3448d554ebde540b9df73c7b390be003433debd87385375cc1e1323ae8",
+            "dab6da1a46eebf71a780df6d507634085ec043e7017a8de4fa926243950a8742",
         )
         self.assertIn('href="/assets/projects/oeis-a289315.pdf" target="_blank" rel="noopener"', a289_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a289315" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/b11e2dbcbbd5736fead200f45a5e336ea8a7dd91/Solution.lean" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/b11e2dbcbbd5736fead200f45a5e336ea8a7dd91/Challenge.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/6ac05ab096d15734f1fde887ad41a546465856ac/Solution.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/6ac05ab096d15734f1fde887ad41a546465856ac/Challenge.lean" target="_blank" rel="noopener"', a289_html)
         for oeis_url in ('https://oeis.org/A289315', 'https://oeis.org/A289314', 'https://oeis.org/A005321', 'https://oeis.org/A022493'):
             self.assertIn(f'href="{oeis_url}" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('b11e2db', a289_html)
+        self.assertIn('6ac05ab', a289_html)
         self.assertIn('id="a289315-workbench"', a289_html)
         self.assertLess(a289_html.index('class="proof-glance-box"'), a289_html.index('id="a289315-workbench"'))
         self.assertRegex(a289_html, r'src="/assets/oeis-a289315\.js\?v=[0-9a-f]{8}"')
-        for stale in ('5244eaa', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
+        for stale in ('5244eaa', 'b11e2db', '1106.2261v2', 'H_q(1)', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a289_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
