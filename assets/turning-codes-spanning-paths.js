@@ -461,7 +461,7 @@
         '<g class="a289-row" data-state="tail"><rect x="12" y="30" width="256" height="28"/><text x="20" y="44">b = 2 (m=4) :  1 / 2</text><text class="a289-r" x="262" y="44">1.4142</text></g>' +
         '<g class="a289-row" data-state="tail"><rect x="12" y="66" width="256" height="28"/><text x="20" y="80">b = 3 (m=5) :  2 / 6  (Plucker)</text><text class="a289-r" x="262" y="80">1.4422</text></g>' +
         '<g class="a289-row" data-state="ok"><rect x="12" y="102" width="256" height="28"/><text x="20" y="116">b = 4 (m=6) :  5 / 24 (Fin 4)</text><text class="a289-r" x="262" y="116">1.4802</text></g>' +
-        '<g class="a289-row" data-state="rem"><rect x="12" y="138" width="256" height="28"/><text x="20" y="152">b = 6 (comp):  61 / 720 (3,315 OT)</text><text class="a289-r" x="262" y="152">1.5084</text></g>' +
+        '<g class="a289-row" data-state="rem"><rect x="12" y="138" width="256" height="28"/><text x="20" y="152">b = 6 (comp):  61 / 720 (3,315 OT)</text><text class="a289-r" x="262" y="152">1.5089</text></g>' +
       '</g>' +
       '<line class="pc-sep" x1="14" y1="180" x2="266" y2="180"/>' +
       '<text class="a289-poly" x="14" y="202">orient2D 5-pt id =&gt; no 3-cycle in Fin 4</text>' +

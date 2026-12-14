@@ -983,18 +983,18 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "918cac19fe2ea2413e46e6c1cf303a9983acd76c3f05ff77ece82af41e982665",
+            "0a50775dde7dba8bdc4fdcbd180f57ce19ebaeb141bb1af7746a798de506a8f9",
         )
         self.assertIn('href="/assets/projects/turning-codes-spanning-paths.pdf" target="_blank" rel="noopener"', tc_html)
         self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths" target="_blank" rel="noopener"', tc_html)
-        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths/blob/8fefadb31d793cc95c8783168a5930d17c1518c7/Solution.lean" target="_blank" rel="noopener"', tc_html)
-        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths/blob/8fefadb31d793cc95c8783168a5930d17c1518c7/Challenge.lean" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/Solution.lean" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/Challenge.lean" target="_blank" rel="noopener"', tc_html)
         self.assertIn('href="https://arxiv.org/abs/2612.11185v1" target="_blank" rel="noopener"', tc_html)
-        self.assertIn('8fefadb', tc_html)
+        self.assertIn('c6ec4a9', tc_html)
         self.assertIn('id="tc-workbench"', tc_html)
         self.assertLess(tc_html.index('class="proof-glance-box"'), tc_html.index('id="tc-workbench"'))
         self.assertRegex(tc_html, r'src="/assets/turning-codes-spanning-paths\.js\?v=[0-9a-f]{8}"')
-        for stale in ('Abeer Elashmawi', 'Tamara Glisic', 'Tamara Gli\u0161i\u0107', 'Conjecture 5.1', 'Conjecture 5.3', 'world-first', 'first-ever', '<PALOMAR'):
+        for stale in ('8fefadb', '1.508369', '1.5084', 'Abeer Elashmawi', 'Tamara Glisic', 'Tamara Gli\u0161i\u0107', 'Conjecture 5.1', 'Conjecture 5.3', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, tc_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a377979.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
