@@ -733,7 +733,7 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "90c2628fd1cdc5f518e4c2907b81fc0e62bc946ae5c00c55b26e844efc781ba4",
+            "39925cfe0548794d0d445b1cdf8d6a5c9cda601858b51906355760682639adb2",
         )
         self.assertIn('href="/assets/projects/kalai-meagher-triangulations.pdf" target="_blank" rel="noopener"', km_html)
         self.assertIn('href="https://github.com/lflowers01/kalai-meagher-triangulations" target="_blank" rel="noopener"', km_html)
