@@ -1,5 +1,5 @@
 ---
-rank: 11
+rank: 12
 title: Singly Periodic Costas Permutations
 date: '2026-12-13'
 area: Combinatorics

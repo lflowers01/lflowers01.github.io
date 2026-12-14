@@ -1,0 +1,128 @@
+<figure id="bse-workbench" class="g11-workbench bse-workbench">
+  <noscript><style>#bse-workbench [data-bse-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="bseStateOut">Subdiv(K<sub>6</sub>) (15 + 6 vertices, 30 edges) / Ore-degree 7, target K = 12</span>
+    <span class="g11-verdict" id="bseVerdictOut" data-valid="true">Strong 12-coloring valid: cf(e) = 13 &gt; 12 on all 30 edges, 0 conflicts</span>
+  </div>
+  <div class="bse-controls" data-bse-js>
+    <div class="tools-filters bse-modes" role="group" aria-label="Strong edge coloring explorer view">
+      <button type="button" data-bse-mode="star" aria-pressed="true"><span>5-leaf star peel (Subdiv K<sub>6</sub>)</span></button>
+      <button type="button" data-bse-mode="swap" aria-pressed="false"><span>1-swap (2, q) buckets</span></button>
+      <button type="button" data-bse-mode="core" aria-pressed="false"><span>G<sub>oct</sub> core &amp; K<sub>p,q</sub> bounds</span></button>
+    </div>
+    <div class="nnm-toggles bse-picks" id="bsePicks" role="group" aria-label="Select star branch, swap step, or core witness">
+      <button type="button" class="nnm-pill bse-pill" data-bse-pick="0" aria-pressed="true">Star peel U</button>
+      <button type="button" class="nnm-pill bse-pill" data-bse-pick="1" aria-pressed="false">Branch x<sub>1</sub></button>
+      <button type="button" class="nnm-pill bse-pill" data-bse-pick="2" aria-pressed="false">Branch x<sub>2</sub></button>
+      <button type="button" class="nnm-pill bse-pill" data-bse-pick="3" aria-pressed="false">Branch x<sub>3</sub></button>
+      <button type="button" class="nnm-pill bse-pill" data-bse-pick="4" aria-pressed="false">Branch x<sub>4</sub></button>
+      <button type="button" class="nnm-pill bse-pill" data-bse-pick="5" aria-pressed="false">Branch x<sub>5</sub></button>
+    </div>
+  </div>
+  <div class="km-stage bse-stage">
+    <div class="km-panel bse-panel">
+      <div class="km-panel-head">
+        <span id="bseLeftTitle">Subdiv(K<sub>6</sub>) star U = {b<sub>0</sub>, x<sub>1</sub>..x<sub>5</sub>}</span>
+        <i id="bseLeftBadge" data-tone="accent">cf(e) = 13 &gt; 12 on all 30 edges</i>
+      </div>
+      <svg class="g11-svg bse-svg" id="bseLeftSvg" viewBox="0 0 280 248" role="img" aria-labelledby="bseLeftTitleSvg bseLeftDescSvg">
+        <title id="bseLeftTitleSvg">Subdivided complete graph K6 showing degree-5 star peel around hub b0</title>
+        <desc id="bseLeftDescSvg">Thirty-edge bipartite subdivision of K6 with hub b0 at center, five degree-2 neighbors x1 through x5, outer hubs b1 through b5, outer legs f1 through f5 sharing color 8, and inner spokes e1 through e5 colored 1, 0, 2, 4, and 6.</desc>
+        <g aria-hidden="true">
+          <line class="bse-e-base" x1="140" y1="34" x2="227" y2="98"/>
+          <line class="bse-e-base" x1="227" y1="98" x2="194" y2="200"/>
+          <line class="bse-e-base" x1="194" y1="200" x2="86" y2="200"/>
+          <line class="bse-e-base" x1="86" y1="200" x2="53" y2="98"/>
+          <line class="bse-e-base" x1="53" y1="98" x2="140" y2="34"/>
+          <line class="bse-e-base" x1="140" y1="34" x2="194" y2="200"/>
+          <line class="bse-e-base" x1="140" y1="34" x2="86" y2="200"/>
+          <line class="bse-e-base" x1="227" y1="98" x2="86" y2="200"/>
+          <line class="bse-e-base" x1="227" y1="98" x2="53" y2="98"/>
+          <line class="bse-e-base" x1="194" y1="200" x2="53" y2="98"/>
+          <line class="bse-e-outer" x1="140" y1="80" x2="140" y2="34"/>
+          <line class="bse-e-outer" x1="184" y1="112" x2="227" y2="98"/>
+          <line class="bse-e-outer" x1="167" y1="163" x2="194" y2="200"/>
+          <line class="bse-e-outer" x1="113" y1="163" x2="86" y2="200"/>
+          <line class="bse-e-outer" x1="96" y1="112" x2="53" y2="98"/>
+          <line class="bse-e-spoke" x1="140" y1="126" x2="140" y2="80"/>
+          <line class="bse-e-spoke" x1="140" y1="126" x2="184" y2="112"/>
+          <line class="bse-e-spoke" x1="140" y1="126" x2="167" y2="163"/>
+          <line class="bse-e-spoke" x1="140" y1="126" x2="113" y2="163"/>
+          <line class="bse-e-spoke" x1="140" y1="126" x2="96" y2="112"/>
+          <g class="cw-w" data-hit="true"><rect x="144" y="95" width="20" height="15"/><text x="154" y="102.5">c1</text></g>
+          <g class="cw-w" data-hit="true"><rect x="153" y="107" width="20" height="15"/><text x="163" y="114.5">c0</text></g>
+          <g class="cw-w" data-hit="true"><rect x="148" y="139" width="20" height="15"/><text x="158" y="146.5">c2</text></g>
+          <g class="cw-w" data-hit="true"><rect x="112" y="139" width="20" height="15"/><text x="122" y="146.5">c4</text></g>
+          <g class="cw-w" data-hit="true"><rect x="107" y="107" width="20" height="15"/><text x="117" y="114.5">c6</text></g>
+          <g class="cw-w bse-w-cop"><rect x="116" y="50" width="20" height="15"/><text x="126" y="57.5">c8</text></g>
+          <g class="cw-w bse-w-cop"><rect x="196" y="92" width="20" height="15"/><text x="206" y="99.5">c8</text></g>
+          <g class="cw-w bse-w-cop"><rect x="176" y="174" width="20" height="15"/><text x="186" y="181.5">c8</text></g>
+          <g class="cw-w bse-w-cop"><rect x="84" y="174" width="20" height="15"/><text x="94" y="181.5">c8</text></g>
+          <g class="cw-w bse-w-cop"><rect x="64" y="92" width="20" height="15"/><text x="74" y="99.5">c8</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="140" cy="126" r="13.5"/><text x="140" y="126">b0</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="140" cy="80" r="11"/><text x="140" y="80">x1</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="184" cy="112" r="11"/><text x="184" y="112">x2</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="167" cy="163" r="11"/><text x="167" y="163">x3</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="113" cy="163" r="11"/><text x="113" y="163">x4</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="96" cy="112" r="11"/><text x="96" y="112">x5</text></g>
+          <g class="km-v"><circle cx="140" cy="34" r="12"/><text x="140" y="34">b1</text></g>
+          <g class="km-v"><circle cx="227" cy="98" r="12"/><text x="227" y="98">b2</text></g>
+          <g class="km-v"><circle cx="194" cy="200" r="12"/><text x="194" y="200">b3</text></g>
+          <g class="km-v"><circle cx="86" cy="200" r="12"/><text x="86" y="200">b4</text></g>
+          <g class="km-v"><circle cx="53" cy="98" r="12"/><text x="53" y="98">b5</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="km-panel bse-panel">
+      <div class="km-panel-head">
+        <span id="bseRightTitle">Hall SDR lift on palette {0..11}</span>
+        <i id="bseRightBadge" data-tone="accent">|C<sub>f</sub>| = 1 &lt;= 4, 5 spokes matched</i>
+      </div>
+      <svg class="g11-svg bse-svg" id="bseRightSvg" viewBox="0 0 280 248" role="img" aria-labelledby="bseRightTitleSvg bseRightDescSvg">
+        <title id="bseRightTitleSvg">Hall system of distinct representatives extending Subdiv K5 to Subdiv K6 in 12 colors</title>
+        <desc id="bseRightDescSvg">Five rows for branches x1 through x5 showing hub sets S1 through S5 on Subdiv K5, shared outer-leg color c(fi) = 8, and distinct inner-spoke colors c(ei) = 1, 0, 2, 4, 6.</desc>
+        <text class="pc-rail-lbl" x="12" y="18">Subdiv(K5) base uses {0..7}; outer legs take Cf = {8}</text>
+        <g aria-hidden="true">
+          <g class="a289-row" data-state="ok"><rect x="12" y="26" width="256" height="32"/><text x="19" y="42">x1: S1={0,2,4,6}</text><text class="a289-r" x="261" y="42">f1:c8 / e1:c1</text></g>
+          <g class="a289-row" data-state="ok"><rect x="12" y="64" width="256" height="32"/><text x="19" y="80">x2: S2={1,2,4,6}</text><text class="a289-r" x="261" y="80">f2:c8 / e2:c0</text></g>
+          <g class="a289-row" data-state="ok"><rect x="12" y="102" width="256" height="32"/><text x="19" y="118">x3: S3={1,3,4,6}</text><text class="a289-r" x="261" y="118">f3:c8 / e3:c2</text></g>
+          <g class="a289-row" data-state="ok"><rect x="12" y="140" width="256" height="32"/><text x="19" y="156">x4: S4={1,3,5,6}</text><text class="a289-r" x="261" y="156">f4:c8 / e4:c4</text></g>
+          <g class="a289-row" data-state="ok"><rect x="12" y="178" width="256" height="32"/><text x="19" y="194">x5: S5={1,3,5,7}</text><text class="a289-r" x="261" y="194">f5:c8 / e5:c6</text></g>
+        </g>
+        <text class="pc-rail-lbl" x="12" y="232">Spoke pool {0..11} \ (Si U {8}) has 7 &gt;= 5 colors each</text>
+      </svg>
+    </div>
+  </div>
+  <dl class="a355350-inspector bse-inspector" id="bseInspector">
+    <div><dt id="bseK1L">Ore-degree / K</dt><dd id="bseK1V">Ore = 7, K = floor(7<sup>2</sup>/4) = 12</dd></div>
+    <div><dt id="bseK2L">Conflict degree</dt><dd id="bseK2V">cf(e) = 13 &gt; 12 (all 30 edges)</dd></div>
+    <div><dt id="bseK3L">Peel / Hall lift</dt><dd id="bseK3V">|C<sub>f</sub>| = 1 ({8}), SDR [1, 0, 2, 4, 6]</dd></div>
+    <div><dt id="bseK4L">Lean theorem</dt><dd id="bseK4V"><code>adnan_wang_of_min_part_maxDegree_le_three_main</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="bseDetL">Why naive greedy edge deletion stalls while star Hall peeling succeeds</dt>
+      <dd id="bseDetV">Every edge of Subdiv(K<sub>6</sub>) (&Delta;<sub>A</sub> = 2, &Delta;<sub>B</sub> = 5, &theta; = 7) conflicts with 13 other edges, exceeding the 12-color budget &lfloor;7<sup>2</sup> / 4&rfloor; = 12. Deleting U = {b<sub>0</sub>} &cup; {x<sub>1</sub>..x<sub>5</sub>} leaves Subdiv(K<sub>5</sub>), which 1-swap (2, 4) colors in {0..7}; assigning shared color 8 to the five disjoint outer legs f<sub>1</sub>..f<sub>5</sub> (|C<sub>f</sub>| = 1 &le; 4) leaves 7 &ge; 5 free colors per spoke e<sub>i</sub> for a conflict-free Hall SDR [1, 0, 2, 4, 6]. Click <strong>Branch x<sub>1</sub>..x<sub>5</sub></strong> or switch to <strong>1-swap (2, q)</strong> and <strong>G<sub>oct</sub> core</strong> above.</dd>
+    </div>
+  </dl>
+  <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+  <div class="a278847-strip-wrap bse-strip-wrap">
+    <table class="a278847-strip bse-strip" id="bseStaticTable" aria-label="Bipartite strong edge coloring witnesses, conflict degrees, and proof routes">
+      <thead>
+        <tr><th scope="col">Witness graph</th><th scope="col">(|A|, |B|)</th><th scope="col">|E|</th><th scope="col">(deg<sub>A</sub>, deg<sub>B</sub>)</th><th scope="col">Ore / K</th><th scope="col">min cf(e)</th><th scope="col">Proof route &amp; status</th></tr>
+      </thead>
+      <tbody id="bseSeqBody">
+        <tr data-bse-row="swap"><td>(2, 3) 1-swap witness</td><td>(5, 3)</td><td>9</td><td>(2, 3)</td><td>5 / 6</td><td>5</td><td>1-swap B-singular 2q = 6 (Thm 1.1)</td></tr>
+        <tr data-bse-row="k34"><td>K<sub>3,4</sub> clique</td><td>(3, 4)</td><td>12</td><td>(4, 3)</td><td>7 / 12</td><td>11</td><td>L(G)<sup>2</sup> = K<sub>12</sub>, attains K = 12 (Thm 1.4)</td></tr>
+        <tr data-bse-row="star" data-current="true"><td>Subdiv(K<sub>6</sub>)</td><td>(15, 6)</td><td>30</td><td>(2, 5)</td><td>7 / 12</td><td>13 &gt; 12</td><td>5-leaf star Hall peel + 2q/3q (Thm 1.2)</td></tr>
+        <tr data-bse-row="subk7"><td>Subdiv(K<sub>7</sub>)</td><td>(21, 7)</td><td>42</td><td>(2, 6)</td><td>8 / 16</td><td>16</td><td>Clopen B<sub>6</sub> split -&gt; deg<sub>A</sub> &lt;= 2 (Thm 1.2)</td></tr>
+        <tr data-bse-row="goct"><td>G<sub>oct</sub> girth-6 core</td><td>(18, 18)</td><td>60</td><td>(4, 4)</td><td>7 / 12</td><td>16 &gt; 12</td><td>[3, 4]-core outside deg<sub>A</sub> &lt;= 3; 12-colorable (Prop 5.1)</td></tr>
+        <tr data-bse-row="c8"><td>C<sub>8</sub>[2] blowup</td><td>(8, 8)</td><td>32</td><td>(4, 4)</td><td>8 / 16</td><td>19 &gt; 16</td><td>4-regular, S<sub>1,2,2</sub>-free; 16-colorable</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g11-legend bse-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>Matched inner spokes / duplex A-pairs / focal edge</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>Outer legs C<sub>f</sub> / 13..16 L(G)<sup>2</sup> conflicts / swap pair</span>
+    <span><i class="g11-swatch a355350-sw-base"></i>Surviving base graph / B-singular buckets</span>
+  </div>
+  <figcaption>Interactive strong-edge-coloring workbench for Adnan &amp; Wang&rsquo;s Conjecture 1.1 (<code>arXiv:2612.15484v1</code>) and Tseng&rsquo;s Open Question 1(1) (<code>10.5281/zenodo.25090395</code>): inspect the degree-5 star Hall peel on Subdiv(K<sub>6</sub>) (12-colored despite cf(e) = 13 &gt; 12 on every edge), step through the Eulerian-free 1-swap B-singular (2, q) bucket optimization, and compare the 36-vertex girth-6 core witness G<sub>oct</sub> (cf(e) = 16 &gt; 12, strongly 12-colorable) against balanced complete bipartite lower bounds K<sub>3,4</sub> and K<sub>4,4</sub>.</figcaption>
+</figure>

@@ -765,6 +765,25 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .a377-legend{margin:10px 0 12px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.a377-pill{transition:none}}
 
+/* Bipartite Strong Edge Coloring by Ore-Degree Explorer (/projects/bipartite-strong-edge-ore). */
+.bse-controls{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.bse-modes{margin:0;gap:0 10px}
+.bse-modes button{font-size:12px;padding-inline:6px;min-width:44px}
+.bse-picks{padding-top:0}
+.bse-pill{min-width:44px;min-height:44px}
+.bse-pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.bse-svg{margin:0}
+.bse-e-base{stroke:var(--ink);stroke-opacity:.22;stroke-width:1.35;stroke-linecap:round}
+.bse-e-spoke{stroke:var(--accent);stroke-opacity:.95;stroke-width:2.5;stroke-linecap:round}
+.bse-e-focus{stroke:var(--accent);stroke-width:3.1;stroke-linecap:round}
+.bse-e-outer{stroke:var(--copper);stroke-opacity:.92;stroke-width:2.35;stroke-linecap:round}
+.bse-e-conf{stroke:var(--copper);stroke-opacity:.72;stroke-width:1.85;stroke-dasharray:4 2.5;stroke-linecap:round}
+.bse-w-cop rect{fill:color-mix(in srgb,var(--copper) 18%,var(--bg));stroke:var(--copper);stroke-width:1.5}
+.bse-w-cop text{fill:var(--copper)}
+.bse-strip th:nth-child(3),.bse-strip td:nth-child(3){text-align:right}
+.bse-legend{margin:10px 0 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.bse-pill{transition:none}}
+
 /* Compact Formal Proofs ledger, jump/filter bar & inline drawers (/projects/formal-proofs). */
 .proofs-catalog>.tools-skill-pack{max-width:none;margin-bottom:22px}
 .proofs-toolbar{margin:0 0 8px;padding:12px 0 6px;border-top:1px solid var(--line)}

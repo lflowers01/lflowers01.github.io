@@ -446,7 +446,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('<details class="proof-entry-drawer" open', proofs_html)
         self.assertNotIn('proof-pdf-pill', proofs_html)
         self.assertNotIn('proof-drawer-label', proofs_html)
-        self.assertGreaterEqual(proofs_html.count('<details class="proof-entry-drawer">'), 12)
+        self.assertGreaterEqual(proofs_html.count('<details class="proof-entry-drawer">'), 13)
         for other in ("index.html", "projects/ai-tools.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "notes/fifty-years-out.html"):
             self.assertNotIn("/assets/formal-proofs.js", (dist / other).read_text(encoding="utf-8"))
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a355350.html", "notes/fifty-years-out.html"):
@@ -471,7 +471,8 @@ class SiteTests(unittest.TestCase):
         self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/oeis-a161800"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a161800"'), proofs_html.index('href="/projects/oeis-a289315"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a289315"'), proofs_html.index('href="/projects/non-nested-matching"'))
-        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/turning-codes-spanning-paths"'))
+        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/bipartite-strong-edge-ore"'))
+        self.assertLess(proofs_html.index('href="/projects/bipartite-strong-edge-ore"'), proofs_html.index('href="/projects/turning-codes-spanning-paths"'))
         self.assertLess(proofs_html.index('href="/projects/turning-codes-spanning-paths"'), proofs_html.index('href="/projects/kalai-meagher-triangulations"'))
         self.assertLess(proofs_html.index('href="/projects/kalai-meagher-triangulations"'), proofs_html.index('href="/projects/periodic-costas"'))
         self.assertLess(proofs_html.index('href="/projects/periodic-costas"'), proofs_html.index('href="/projects/wowii-399c"'))
@@ -1064,8 +1065,64 @@ class SiteTests(unittest.TestCase):
         for stale in ('99377b5', '42caf75', 'dce94272', 'sgn(m)', '8.5/10', '#print axioms', 'Schur-Bressoud', 'q-Gauss', '#94', 'closed PR #147521', '1,551,642,410', 'Unbounded (556', 'blowup', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a377_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/bipartite-strong-edge-ore.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
             self.assertNotIn("/assets/oeis-a377979.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_bipartite_strong_edge_ore_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        bse_path = dist / "projects/bipartite-strong-edge-ore.html"
+        self.assertTrue(bse_path.is_file())
+        bse_html = bse_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/bipartite-strong-edge-ore</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/bipartite-strong-edge-ore"', listing)
+        self.assertIn('href="/projects/bipartite-strong-edge-ore"', proofs_html)
+        self.assertLess(proofs_html.index('id="non-nested-matching"'), proofs_html.index('id="bipartite-strong-edge-ore"'))
+        self.assertLess(proofs_html.index('id="bipartite-strong-edge-ore"'), proofs_html.index('id="turning-codes-spanning-paths"'))
+        main_body = bse_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Mechanical preflight passed (Palomar submission pending)', main_body)
+        bse_entry = proofs_html.split('id="bipartite-strong-edge-ore"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('Mechanical preflight passed (Palomar submission pending)', bse_entry)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('Submitted to Palomar', bse_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertNotIn('Registered on Palomar', bse_entry)
+        self.assertNotIn('PALOMAR-', main_body)
+        self.assertNotIn('PALOMAR-', bse_entry)
+        for decl in (
+            'BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_two',
+            'BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_three_main',
+            'BipartiteStrongEdge.strong_colorable_12_of_oreDegree_le_seven_core',
+            'BipartiteStrongEdge.exists_bipartite_sharpness',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, bse_html)
+        pdf_dist = dist / "assets/projects/bipartite-strong-edge-ore.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "7a49b6ea28609eb352ec2aad96188e9a9d325570b4425ff7739ef255a630da73",
+        )
+        self.assertIn('href="/assets/projects/bipartite-strong-edge-ore.pdf" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('href="https://github.com/lflowers01/bipartite-strong-edge-ore" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('href="https://github.com/lflowers01/bipartite-strong-edge-ore/blob/bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887/Solution.lean" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('href="https://github.com/lflowers01/bipartite-strong-edge-ore/blob/bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887/Challenge.lean" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('href="https://arxiv.org/abs/2612.15484v1" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25090395" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('bf8c3fa', bse_html)
+        self.assertIn('id="bse-workbench"', bse_html)
+        self.assertLess(bse_html.index('class="proof-glance-box"'), bse_html.index('id="bse-workbench"'))
+        self.assertRegex(bse_html, r'src="/assets/bipartite-strong-edge-ore\.js\?v=[0-9a-f]{8}"')
+        for stale in ('d99d8db', '014f76be', '700dd23d', 'world-first', 'first-ever', '<PALOMAR'):
+            self.assertNotIn(stale, bse_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a377979.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
+            self.assertNotIn("/assets/bipartite-strong-edge-ore.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html

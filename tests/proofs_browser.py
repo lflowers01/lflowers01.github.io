@@ -618,8 +618,40 @@ async def run_checks(base_url: str):
         await page.keyboard.press("ArrowRight")
         assert "556" in (await page.locator("#a377K3V").inner_text())
 
+        # 2l. Navigate into bipartite-strong-edge-ore proof page and exercise star Hall peel, 1-swap, and G_oct explorer
+        await page.goto(base_url + "/projects/bipartite-strong-edge-ore")
+        await page.evaluate("document.fonts.ready")
+        bse_text = await page.locator("main").inner_text()
+        assert "@" not in bse_text
+        assert "Eshal Adnan" in bse_text and "I-Wei Tseng" in bse_text
+        assert "Mechanical preflight passed (Palomar submission pending)" in bse_text
+        assert "Submitted to Palomar" not in bse_text
+        assert "Registered on Palomar" not in bse_text
+        assert "BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_three_main" in bse_text
+
+        assert await page.locator("#bseVerdictOut").get_attribute("data-valid") == "true"
+        assert "cf(e) = 13 > 12" in (await page.locator("#bseK2V").inner_text())
+        await page.locator('#bsePicks [data-bse-pick="1"]').click()
+        assert "13 conflicting edges highlighted" in (await page.locator("#bseVerdictOut").inner_text())
+        assert "{0, 2, 4, 6}" in (await page.locator("#bseK2V").inner_text())
+
+        await page.locator('[data-bse-mode="swap"]').click()
+        await page.locator('#bsePicks [data-bse-pick="2"]').click()
+        assert "0 conflicts" in (await page.locator("#bseK3V").inner_text())
+
+        await page.locator('[data-bse-mode="core"]').click()
+        assert await page.locator("#bseVerdictOut").get_attribute("data-valid") == "true"
+        assert "cf(e) = 16 > 12" in (await page.locator("#bseK2V").inner_text())
+        goct_btn = page.locator('#bsePicks [data-bse-pick="0"]')
+        await goct_btn.focus()
+        await page.keyboard.press("ArrowRight")
+        assert "cf(e) = 19 > 16" in (await page.locator("#bseK2V").inner_text())
+        await page.keyboard.press("ArrowRight")
+        assert await page.locator("#bseVerdictOut").get_attribute("data-valid") == "false"
+        assert "cf(e) = 11" in (await page.locator("#bseK2V").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a377979", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/turning-codes-spanning-paths", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
+        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a377979", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/bipartite-strong-edge-ore", "/projects/turning-codes-spanning-paths", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -635,7 +667,7 @@ async def run_checks(base_url: str):
         nojs = await browser.new_page(viewport={"width": 1200, "height": 900}, java_script_enabled=False)
         await nojs.goto(base_url + "/projects/formal-proofs")
         assert await nojs.locator("[data-proofs-toolbar]").is_hidden()
-        assert await nojs.locator(".proof-entry h2 a.proof-title-link").count() >= 12
+        assert await nojs.locator(".proof-entry h2 a.proof-title-link").count() >= 13
         nojs_drawer = nojs.locator(".proof-entry > details.proof-entry-drawer").first
         await nojs_drawer.locator("> summary").click()
         assert await nojs_drawer.locator(".proof-details").is_visible()
@@ -684,6 +716,11 @@ async def run_checks(base_url: str):
         assert await nojs.locator("#a377DiscSvg").is_visible()
         assert await nojs.locator("#a377StaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/oeis-a377979.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/bipartite-strong-edge-ore")
+        assert await nojs.locator("#bseLeftSvg").is_visible()
+        assert await nojs.locator("#bseRightSvg").is_visible()
+        assert await nojs.locator("#bseStaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/bipartite-strong-edge-ore.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

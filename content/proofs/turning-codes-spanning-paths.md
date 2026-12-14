@@ -1,5 +1,5 @@
 ---
-rank: 9
+rank: 10
 title: Turning Codes of Planar Spanning Paths
 date: '2026-12-13'
 area: Discrete geometry
