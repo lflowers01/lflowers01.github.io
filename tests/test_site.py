@@ -839,16 +839,16 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "a951fa19783cb6ec9eafedecdc446806601b6812d04e315d1374536e68a0ec02",
+            "84ed260a762c2d696b30b6960b047efd001f2b37b7c19cf10d891b5f3d6acd0c",
         )
         self.assertIn('href="/assets/projects/cycles-weight-divisible-by-3.pdf" target="_blank" rel="noopener"', cw_html)
         self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k" target="_blank" rel="noopener"', cw_html)
-        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/4be2e96c6f3740743721f57f11a648fa8e404c5a/Solution.lean" target="_blank" rel="noopener"', cw_html)
-        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/4be2e96c6f3740743721f57f11a648fa8e404c5a/Challenge.lean" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/5a37713213281e5e38349fc463bc4067bdbe6903/Solution.lean" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/5a37713213281e5e38349fc463bc4067bdbe6903/Challenge.lean" target="_blank" rel="noopener"', cw_html)
         self.assertIn('href="https://arxiv.org/abs/2407.01198" target="_blank" rel="noopener"', cw_html)
         self.assertIn('href="https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean" target="_blank" rel="noopener"', cw_html)
-        self.assertIn('4be2e96', cw_html)
-        self.assertNotIn('aa5a2f5', cw_html)
+        self.assertIn('5a37713', cw_html)
+        self.assertNotIn('aa5a2f5', cw_html); self.assertNotIn('4be2e96', cw_html)
         self.assertIn('id="cw-workbench"', cw_html)
         self.assertLess(cw_html.index('class="proof-glance-box"'), cw_html.index('id="cw-workbench"'))
         self.assertRegex(cw_html, r'src="/assets/cycles-weight-divisible-by-k\.js\?v=[0-9a-f]{8}"')
