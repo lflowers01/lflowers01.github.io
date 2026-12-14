@@ -1,0 +1,143 @@
+<figure id="cw-workbench" class="g11-workbench cw-workbench">
+  <noscript><style>#cw-workbench [data-cw-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="cwStateOut">K<sub>5</sub> (10 edges, min degree 4) / Z/3Z pure-edge weighting</span>
+    <span class="g11-verdict" id="cwVerdictOut" data-valid="true">0 mod 3 cycle forced: (0 - 1 - 2 - 0) sum = 1 + 1 + 1 = 3 = 0 (mod 3)</span>
+  </div>
+  <div class="cw-controls" data-cw-js>
+    <div class="tools-filters cw-presets" role="group" aria-label="Graph and core configuration">
+      <button type="button" data-cw-preset="k5" aria-pressed="true"><span>K<sub>5</sub> (10 edges, deg 4)</span></button>
+      <button type="button" data-cw-preset="k5e" aria-pressed="false"><span>K<sub>5</sub> - e (9 edges, deg 3)</span></button>
+      <button type="button" data-cw-preset="chat" aria-pressed="false"><span>Core C^ = K<sub>4</sub> - e</span></button>
+      <button type="button" data-cw-preset="ctilde" aria-pressed="false"><span>Core C~ = K<sub>4</sub></span></button>
+      <button type="button" data-cw-preset="dw" aria-pressed="false"><span>Core D]w = K<sub>2,3</sub> + e</span></button>
+    </div>
+    <div class="nnm-toggles cw-edges" id="cwEdges" role="group" aria-label="Cycle an edge weight modulo 3">
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="0" data-on-cycle="true">(0, 1): 1</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="1" data-on-cycle="true">(0, 2): 1</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="2">(0, 3): 1</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="3">(0, 4): 0</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="4" data-on-cycle="true">(1, 2): 1</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="5">(1, 3): 1</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="6">(1, 4): 0</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="7">(2, 3): 2</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="8">(2, 4): 1</button>
+      <button type="button" class="nnm-pill cw-pill" data-cw-edge="9">(3, 4): 1</button>
+    </div>
+  </div>
+  <div class="km-stage cw-stage">
+    <div class="km-panel cw-panel">
+      <div class="km-panel-head">
+        <span id="cwLeftTitle">K<sub>5</sub> (10 edges, min degree 4)</span>
+        <i id="cwLeftBadge" data-tone="accent">0 / 59,049 avoid 0 mod 3</i>
+      </div>
+      <svg class="g11-svg cw-svg" id="cwMainSvg" viewBox="0 0 280 244" role="img" aria-labelledby="cwMainTitle cwMainDesc">
+        <title id="cwMainTitle">Complete graph K5 with Z/3Z edge weights highlighting zero-sum cycle (0, 1, 2)</title>
+        <desc id="cwMainDesc">Five-vertex complete graph K5 of minimum degree 4 with Z/3Z edge weights where triangle (0, 1, 2) has edge weights 1 + 1 + 1 = 3 = 0 mod 3.</desc>
+        <polygon class="km-poly-accent" points="140,36 224,97 192,196"/>
+        <g aria-hidden="true">
+          <line class="cw-e" x1="140" y1="36" x2="88" y2="196"/>
+          <line class="cw-e" x1="140" y1="36" x2="56" y2="97"/>
+          <line class="cw-e" x1="224" y1="97" x2="88" y2="196"/>
+          <line class="cw-e" x1="224" y1="97" x2="56" y2="97"/>
+          <line class="cw-e" x1="192" y1="196" x2="88" y2="196"/>
+          <line class="cw-e" x1="192" y1="196" x2="56" y2="97"/>
+          <line class="cw-e" x1="88" y1="196" x2="56" y2="97"/>
+          <line class="cw-e cw-e-hit" x1="140" y1="36" x2="224" y2="97"/>
+          <line class="cw-e cw-e-hit" x1="140" y1="36" x2="192" y2="196"/>
+          <line class="cw-e cw-e-hit" x1="224" y1="97" x2="192" y2="196"/>
+        </g>
+        <g class="cw-wtags" aria-hidden="true">
+          <g class="cw-w" data-hit="true"><rect x="173" y="58" width="18" height="16"/><text x="182" y="66">1</text></g>
+          <g class="cw-w" data-hit="true"><rect x="157" y="108" width="18" height="16"/><text x="166" y="116">1</text></g>
+          <g class="cw-w"><rect x="105" y="108" width="18" height="16"/><text x="114" y="116">1</text></g>
+          <g class="cw-w"><rect x="89" y="58" width="18" height="16"/><text x="98" y="66">0</text></g>
+          <g class="cw-w" data-hit="true"><rect x="199" y="138" width="18" height="16"/><text x="208" y="146">1</text></g>
+          <g class="cw-w"><rect x="147" y="138" width="18" height="16"/><text x="156" y="146">1</text></g>
+          <g class="cw-w"><rect x="131" y="89" width="18" height="16"/><text x="140" y="97">0</text></g>
+          <g class="cw-w"><rect x="131" y="188" width="18" height="16"/><text x="140" y="196">2</text></g>
+          <g class="cw-w"><rect x="115" y="138" width="18" height="16"/><text x="124" y="146">1</text></g>
+          <g class="cw-w"><rect x="63" y="138" width="18" height="16"/><text x="72" y="146">1</text></g>
+        </g>
+        <g class="km-verts" aria-hidden="true">
+          <g class="km-v" data-hi="accent"><circle cx="140" cy="36" r="12.5"/><text x="140" y="36">0</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="224" cy="97" r="12.5"/><text x="224" y="97">1</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="192" cy="196" r="12.5"/><text x="192" y="196">2</text></g>
+          <g class="km-v"><circle cx="88" cy="196" r="12.5"/><text x="88" y="196">3</text></g>
+          <g class="km-v"><circle cx="56" cy="97" r="12.5"/><text x="56" y="97">4</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="km-panel cw-panel">
+      <div class="km-panel-head">
+        <span id="cwRightTitle">K<sub>5</sub> - e (9 edges, min degree 3)</span>
+        <i id="cwRightBadge" data-tone="copper">0 of 22 cycles = 0 mod 3</i>
+      </div>
+      <svg class="g11-svg cw-svg" id="cwSideSvg" viewBox="0 0 280 244" role="img" aria-labelledby="cwSideTitle cwSideDesc">
+        <title id="cwSideTitle">Nine-edge graph K5 minus edge (0, 1) avoiding all 0 mod 3 simple cycles</title>
+        <desc id="cwSideDesc">Deleting edge (0, 1) drops minimum degree to 3 and leaves all 22 simple cycles with residue 1 or 2 mod 3.</desc>
+        <g aria-hidden="true">
+          <line class="km-ch-cross" x1="140" y1="36" x2="224" y2="97"/>
+          <line class="cw-e cw-e-stall" x1="140" y1="36" x2="192" y2="196"/>
+          <line class="cw-e cw-e-stall" x1="140" y1="36" x2="88" y2="196"/>
+          <line class="cw-e cw-e-stall" x1="140" y1="36" x2="56" y2="97"/>
+          <line class="cw-e cw-e-stall" x1="224" y1="97" x2="192" y2="196"/>
+          <line class="cw-e cw-e-stall" x1="224" y1="97" x2="88" y2="196"/>
+          <line class="cw-e cw-e-stall" x1="224" y1="97" x2="56" y2="97"/>
+          <line class="cw-e cw-e-stall" x1="192" y1="196" x2="88" y2="196"/>
+          <line class="cw-e cw-e-stall" x1="192" y1="196" x2="56" y2="97"/>
+          <line class="cw-e cw-e-stall" x1="88" y1="196" x2="56" y2="97"/>
+        </g>
+        <g class="cw-wtags" aria-hidden="true">
+          <g class="cw-w"><rect x="157" y="108" width="18" height="16"/><text x="166" y="116">1</text></g>
+          <g class="cw-w"><rect x="105" y="108" width="18" height="16"/><text x="114" y="116">1</text></g>
+          <g class="cw-w"><rect x="89" y="58" width="18" height="16"/><text x="98" y="66">0</text></g>
+          <g class="cw-w"><rect x="199" y="138" width="18" height="16"/><text x="208" y="146">1</text></g>
+          <g class="cw-w"><rect x="147" y="138" width="18" height="16"/><text x="156" y="146">1</text></g>
+          <g class="cw-w"><rect x="131" y="89" width="18" height="16"/><text x="140" y="97">0</text></g>
+          <g class="cw-w"><rect x="131" y="188" width="18" height="16"/><text x="140" y="196">2</text></g>
+          <g class="cw-w"><rect x="115" y="138" width="18" height="16"/><text x="124" y="146">1</text></g>
+          <g class="cw-w"><rect x="63" y="138" width="18" height="16"/><text x="72" y="146">1</text></g>
+        </g>
+        <g class="km-verts" aria-hidden="true">
+          <g class="km-v" data-hi="copper"><circle cx="140" cy="36" r="12.5"/><text x="140" y="36">0</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="224" cy="97" r="12.5"/><text x="224" y="97">1</text></g>
+          <g class="km-v"><circle cx="192" cy="196" r="12.5"/><text x="192" y="196">2</text></g>
+          <g class="km-v"><circle cx="88" cy="196" r="12.5"/><text x="88" y="196">3</text></g>
+          <g class="km-v"><circle cx="56" cy="97" r="12.5"/><text x="56" y="97">4</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <dl class="a355350-inspector cw-inspector" id="cwInspector">
+    <div><dt id="cwK1L">Simple cycles</dt><dd id="cwK1V">9 of 37 hit 0 (mod 3)</dd></div>
+    <div><dt id="cwK2L">Residue tally</dt><dd id="cwK2V">0:9 / 1:14 / 2:14</dd></div>
+    <div><dt id="cwK3L">Deficit / deg</dt><dd id="cwK3V">min deg = 4 (m = 0)</dd></div>
+    <div><dt id="cwK4L">Lean theorem</dt><dd id="cwK4V"><code>exists_cycle_weight_dvd_three</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="cwDetL">9-edge vs 10-edge threshold &amp; escaping-core check</dt>
+      <dd id="cwDetV">Starting from a zero-cycle-free &Zopf;/3&Zopf; weighting of 9-edge K<sub>5</sub> &minus; e (right, &delta; = 3), restoring the 10th edge (0, 1) to reach K<sub>5</sub> (&delta; = 4) forces a 0 (mod 3) cycle under every choice of w(0, 1) &isin; {0, 1, 2}: w = 0 closes (0, 1, 4), w = 1 closes (0, 1, 2), and w = 2 closes (0, 1, 2, 3). Click <strong>(0, 1): 1</strong> or any edge pill above to test all 3<sup>10</sup> = 59,049 weightings, or inspect the three escaping cores <code>C^</code>, <code>C~</code>, and <code>D]w</code>.</dd>
+    </div>
+  </dl>
+  <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+  <div class="a278847-strip-wrap cw-strip-wrap">
+    <table class="a278847-strip cw-strip" id="cwStaticTable" aria-label="Modulo-3 zero-cycle-free weighting census across K5, K5 minus e, and the three escaping cores">
+      <thead>
+        <tr><th scope="col">Graph / Core</th><th scope="col">(|V|, |E|)</th><th scope="col">Deg / deficit m<sub>0</sub></th><th scope="col">Zero-free / 3<sup>|E|</sup></th><th scope="col">Role in k = 3 proof</th></tr>
+      </thead>
+      <tbody id="cwSeqBody">
+        <tr data-cw-row="k5" data-current="true"><td>K<sub>5</sub></td><td>(5, 10)</td><td>deg 4, m<sub>0</sub> = (0,0,0,0,0)</td><td>0 / 59,049</td><td>Min-order deg-4 base: always 0 mod 3</td></tr>
+        <tr data-cw-row="k5e"><td>K<sub>5</sub> - e</td><td>(5, 9)</td><td>deg 3..4, min deg = 3</td><td>24 / 19,683</td><td>9-edge deg-3 boundary witness</td></tr>
+        <tr data-cw-row="chat"><td>C^ = K<sub>4</sub> - e</td><td>(4, 5)</td><td>m<sub>0</sub> = (2, 2, 1, 1)</td><td>72 / 243 (2 esc.)</td><td>Escaping core; roots at deg-2 tips</td></tr>
+        <tr data-cw-row="ctilde"><td>C~ = K<sub>4</sub></td><td>(4, 6)</td><td>m<sub>0</sub> = (1, 1, 1, 1)</td><td>42 / 729 (6 esc.)</td><td>Escaping core; all 4 vertices roots</td></tr>
+        <tr data-cw-row="dw"><td>D]w = K<sub>2,3</sub> + e</td><td>(5, 7)</td><td>m<sub>0</sub> = (1, 1, 2, 1, 1)</td><td>126 / 2,187 (2 esc.)</td><td>3-part chord core; root at deg-2 tip</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g11-legend cw-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>0 (mod 3) witness cycle / root</span>
+    <span><i class="g11-swatch a355350-sw-base"></i>Active Z/3Z edge weight</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>Zero-cycle-free core / missing edge</span>
+  </div>
+  <figcaption>Interactive &Zopf;/3&Zopf; cycle-weight explorer for Diwan&rsquo;s Question 2 at k = 3 (arXiv:2407.01198): toggle any edge weight in {0, 1, 2} to see why every weighting of K<sub>5</sub> (&delta; = 4) forces a 0 (mod 3) simple cycle whereas K<sub>5</sub> &minus; e (&delta; = 3) and the three deficit-escaping cores C^, C~, and D]w admit zero-cycle-free weightings.</figcaption>
+</figure>

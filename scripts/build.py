@@ -256,7 +256,7 @@ def proof_detail_actions(proof):
 def proof_entry(proof):
     slug = escape(proof["id"])
     repo = escape(proof["repo"], quote=True)
-    meta_status = " / Registered on Palomar" if proof["palomar_url"] else ""
+    meta_status = "Registered on Palomar" if proof["palomar_url"] else ""
     commit_link = (
         f'<a href="{repo}/tree/{escape(proof["commit"], quote=True)}">Commit {escape(proof["commit"][:7])} {EXT_ICON}</a>'
         if proof["commit"] and not proof.get("release_tag") else ""
@@ -276,7 +276,7 @@ def proof_entry(proof):
         if proof.get("source_url") else ""
     )
     return f'''<article class="tool-entry proof-entry" id="{slug}">
-  <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{escape(proof["date"])}{meta_status}</div>
+  <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{meta_status}</div>
   <h2><a class="proof-title-link" href="/projects/{slug}.html">{escape(proof["title"])}</a></h2>
   <p>{escape(proof["summary"])}</p>
   {proof_glance_dl(proof)}

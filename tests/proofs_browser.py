@@ -51,6 +51,10 @@ async def run_checks(base_url: str):
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Kalai\u2013Meagher Polygon Triangulations" in catalog_text
         assert "Singly Periodic Costas Permutations" in catalog_text
+        assert "Cycles of Weight Divisible by 3" in catalog_text
+        assert "automated multi-agent research and verification pipeline" in catalog_text
+        for meta_txt in await page.locator(".proof-entry .tool-meta").all_inner_texts():
+            assert "2026-" not in meta_txt, meta_txt
         assert "Submitted to Palomar (review pending)" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
         assert "Registered on Palomar" in catalog_text
@@ -387,8 +391,46 @@ async def run_checks(base_url: str):
         await page.keyboard.press("ArrowRight")
         assert "Lag d = 2" in (await page.locator("#pcK2L").inner_text())
 
+        # 2h. Navigate into cycles-weight-divisible-by-k proof page and exercise Z/3Z cycle explorer
+        await page.goto(base_url + "/projects/cycles-weight-divisible-by-k")
+        await page.evaluate("document.fonts.ready")
+        cw_text = await page.locator("main").inner_text()
+        assert "@" not in cw_text
+        assert "Ajit A. Diwan" in cw_text
+        assert "Submitted to Palomar (review in progress)" in cw_text
+        assert "Registered on Palomar" not in cw_text
+        assert "6 comparator-audited declarations" in cw_text
+        await page.locator(".proof-decls details summary").click()
+        assert "Arxiv2407_01198.exists_cycle_weight_dvd_three" in (await page.locator("main").inner_text())
+
+        # Default K5: every w(0, 1) in {1, 2, 0} forces a 0 (mod 3) simple cycle
+        assert await page.locator("#cwVerdictOut").get_attribute("data-valid") == "true"
+        for _ in range(3):
+            await page.locator('[data-cw-edge="0"]').click()
+            assert await page.locator("#cwVerdictOut").get_attribute("data-valid") == "true"
+
+        # K5 - e: zero-cycle-free witness (0 of 22), perturbing edge 0 creates a 0 (mod 3) cycle
+        await page.locator('[data-cw-preset="k5e"]').click()
+        assert await page.locator("#cwVerdictOut").get_attribute("data-valid") == "false"
+        assert "0 of 22" in (await page.locator("#cwK1V").inner_text())
+        await page.locator('[data-cw-edge="0"]').click()
+        assert await page.locator("#cwVerdictOut").get_attribute("data-valid") == "true"
+
+        # Escaping cores C^, C~, D]w + ArrowRight navigation
+        await page.locator('[data-cw-preset="chat"]').click()
+        assert await page.locator("#cwVerdictOut").get_attribute("data-valid") == "false"
+        assert "0 of 3" in (await page.locator("#cwK1V").inner_text())
+        chat_btn = page.locator('[data-cw-preset="chat"]')
+        await chat_btn.focus()
+        await page.keyboard.press("ArrowRight")
+        assert "0 of 7" in (await page.locator("#cwK1V").inner_text())
+        assert "m0 = (1, 1, 1, 1)" in (await page.locator("#cwK3V").inner_text())
+        await page.keyboard.press("ArrowRight")
+        assert "0 of 7" in (await page.locator("#cwK1V").inner_text())
+        assert "m0 = (1, 1, 2, 1, 1)" in (await page.locator("#cwK3V").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
+        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -427,6 +469,11 @@ async def run_checks(base_url: str):
         assert await nojs.locator("#pcDiffSvg").is_visible()
         assert await nojs.locator("#pcStaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/periodic-costas.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/cycles-weight-divisible-by-k")
+        assert await nojs.locator("#cwMainSvg").is_visible()
+        assert await nojs.locator("#cwSideSvg").is_visible()
+        assert await nojs.locator("#cwStaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/cycles-weight-divisible-by-3.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

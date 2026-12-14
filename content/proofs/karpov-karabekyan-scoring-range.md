@@ -1,5 +1,5 @@
 ---
-rank: 2
+rank: 3
 title: Scoring Rule Weak-Order Ranges
 date: '2026-12-13'
 area: Social choice

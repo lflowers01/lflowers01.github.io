@@ -431,6 +431,8 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 /* Formal Proofs catalog (/projects/formal-proofs), at-a-glance summary, and OEIS A278847 permanent workbench. */
 .reading-page:has(.proofs-catalog,.proof-glance-box) .back-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:34px}
 .tools-skill-pack p a{display:inline;min-height:0}
+.tools-skill-pack p+p{margin-top:10px}
+.proofs-catalog>.tools-skill-pack p{font-size:14px;line-height:1.7;text-wrap:pretty}
 .project-report .proofs-catalog .proof-entry h2::after{content:none}
 .proof-entry h2 a.proof-title-link{color:var(--ink);text-decoration:none}
 .proof-entry h2 a.proof-title-link:is(:hover,:focus-visible){color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
@@ -675,3 +677,28 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .pc-strip th:nth-child(3),.pc-strip td:nth-child(3),.pc-strip th:nth-child(4),.pc-strip td:nth-child(4),.pc-strip th:nth-child(5),.pc-strip td:nth-child(5){text-align:right}
 .pc-legend{margin:10px 0 12px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.pc-pill{transition:none}}
+
+/* Cycles of Weight Divisible by 3 Z/3Z Cycle & Escaping-Core Explorer (/projects/cycles-weight-divisible-by-k). */
+.cw-controls{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.cw-presets{margin:0;gap:0 10px}
+.cw-presets button{font-size:12px;padding-inline:6px;min-width:44px}
+.cw-pill[data-on-cycle="true"]{border-color:color-mix(in srgb,var(--accent) 65%,var(--line));background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--accent)}
+.cw-svg{margin:0}
+.cw-e{stroke:var(--ink);stroke-opacity:.28;stroke-width:1.45;stroke-linecap:round}
+.cw-e-stall{stroke:var(--copper);stroke-opacity:.64;stroke-width:1.65}
+.cw-e-hit{stroke:var(--accent);stroke-opacity:.98;stroke-width:2.8}
+.cw-w rect{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.cw-w[data-hit="true"] rect{fill:color-mix(in srgb,var(--accent) 18%,var(--bg));stroke:var(--accent);stroke-width:1.6}
+.cw-w text{font:10.5px/1 Departure,monospace;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cw-w[data-hit="true"] text{fill:var(--accent)}
+.cw-spec-lbl,.cw-spec-val,.cw-row-hit,.cw-row-miss{font:10.5px/1 Departure,monospace;dominant-baseline:central}
+.cw-spec-lbl,.cw-row-miss{fill:var(--soft)}
+.cw-spec-val{fill:var(--ink);text-anchor:end}
+.cw-row-hit{fill:var(--accent)}
+.cw-bar-bg{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.cw-bar-zero{fill:color-mix(in srgb,var(--accent) 42%,var(--surface));stroke:var(--accent);stroke-width:1.3}
+.cw-bar-empty{fill:none}
+.cw-bar-nonzero{fill:color-mix(in srgb,var(--copper) 30%,var(--surface));stroke:var(--copper);stroke-width:1.2}
+.cw-strip th:nth-child(4),.cw-strip td:nth-child(4){text-align:right}
+.cw-legend{margin:10px 0 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.cw-pill{transition:none}}

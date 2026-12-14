@@ -425,6 +425,9 @@ class SiteTests(unittest.TestCase):
             hashlib.sha256((ROOT / "assets/projects/oeis-a278847.pdf").read_bytes()).hexdigest(),
         )
         self.assertIn('Audited with leanprover/comparator', proofs_html)
+        self.assertIn('designed, architected, and orchestrated the automated multi-agent research and verification pipeline', proofs_html)
+        self.assertIn('autonomously carried out the mathematical proof discovery, computational certificates, Lean 4 formalizations, and <code>amsart</code> paper write-ups end-to-end', proofs_html)
+        self.assertIn('<code>leanchecker</code>', proofs_html)
         self.assertIn('(opens in a new tab)', proofs_html)
         self.assertIn('href="/assets/projects/oeis-a278847.pdf" target="_blank" rel="noopener"', a278_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a278847" target="_blank" rel="noopener"', a278_html)
@@ -449,6 +452,7 @@ class SiteTests(unittest.TestCase):
         for listing in (home, projects):
             self.assertNotIn('href="/projects/oeis-a355350"', listing)
         self.assertIn('href="/projects/oeis-a355350"', proofs_html)
+        self.assertLess(proofs_html.index('href="/projects/cycles-weight-divisible-by-k"'), proofs_html.index('href="/projects/oeis-a278847"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a278847"'), proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'))
         self.assertLess(proofs_html.index('href="/projects/karpov-karabekyan-scoring-range"'), proofs_html.index('href="/projects/oeis-a355350"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/oeis-a161800"'))
@@ -790,8 +794,65 @@ class SiteTests(unittest.TestCase):
         for stale in ('556614', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, pc_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/cycles-weight-divisible-by-k.html"):
             self.assertNotIn("/assets/periodic-costas.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_cycles_weight_divisible_by_k_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        cw_path = dist / "projects/cycles-weight-divisible-by-k.html"
+        self.assertTrue(cw_path.is_file())
+        cw_html = cw_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/cycles-weight-divisible-by-k</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/cycles-weight-divisible-by-k"', listing)
+        self.assertIn('href="/projects/cycles-weight-divisible-by-k"', proofs_html)
+        self.assertLess(proofs_html.index('id="cycles-weight-divisible-by-k"'), proofs_html.index('id="oeis-a278847"'))
+        main_body = cw_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Submitted to Palomar (review in progress)', main_body)
+        self.assertIn('Submitted to Palomar (review in progress)', proofs_html)
+        self.assertIn('Aligned with formal-conjectures CyclesOfWeightDivisibleByK.lean (PR #10020)', main_body)
+        self.assertIn('Aligned with formal-conjectures CyclesOfWeightDivisibleByK.lean (PR #10020)', proofs_html)
+        cw_entry = proofs_html.split('id="cycles-weight-divisible-by-k"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', cw_entry)
+        self.assertNotIn('PALOMAR-', cw_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertNotIn('PALOMAR-', main_body)
+        for decl in (
+            'Arxiv2407_01198.exists_cycle_weight_dvd_three',
+            'Arxiv2407_01198.exists_cycle_weight_dvd_le_three',
+            'Arxiv2407_01198.exists_zero_edge_cycle_of_two_torsion',
+            'Arxiv2407_01198.exists_cycle_weight_dvd_four_of_even_vertex_weights',
+            'Arxiv2407_01198.exists_cycle_weight_dvd_of_two_mul_sub_one',
+            'Arxiv2407_01198.exists_arbitrarily_large_sharpness',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, cw_html)
+        pdf_dist = dist / "assets/projects/cycles-weight-divisible-by-3.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "a951fa19783cb6ec9eafedecdc446806601b6812d04e315d1374536e68a0ec02",
+        )
+        self.assertIn('href="/assets/projects/cycles-weight-divisible-by-3.pdf" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/aa5a2f5e961f16e9d0368b6d8611bedc13601336/Solution.lean" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/aa5a2f5e961f16e9d0368b6d8611bedc13601336/Challenge.lean" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://arxiv.org/abs/2407.01198" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('aa5a2f5', cw_html)
+        self.assertIn('id="cw-workbench"', cw_html)
+        self.assertLess(cw_html.index('class="proof-glance-box"'), cw_html.index('id="cw-workbench"'))
+        self.assertRegex(cw_html, r'src="/assets/cycles-weight-divisible-by-k\.js\?v=[0-9a-f]{8}"')
+        for stale in ('cse.iitb.ac.in', 'Arxiv.\u00ab2407.01198\u00bb', 'KnuthStableMarriage', 'world-first', 'first-ever', 'solves Question 2 in full', '<PALOMAR'):
+            self.assertNotIn(stale, cw_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html"):
+            self.assertNotIn("/assets/cycles-weight-divisible-by-k.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html
@@ -806,6 +867,9 @@ class SiteTests(unittest.TestCase):
         index_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
         positions = [index_html.index(f'id="{p["id"]}"') for p in proofs]
         self.assertEqual(positions, sorted(positions))
+        for meta_bar in _re.findall(r'<div class="tool-meta">(.*?)</div>', index_html, _re.S):
+            self.assertIsNone(_re.search(r"\b\d{4}-\d{2}-\d{2}\b", meta_bar), f"Unexpected date on proof card top: {meta_bar!r}")
+            self.assertNotIn("/ Registered", meta_bar)
         for proof in proofs:
             slug = proof["id"]
             for req_key in (
