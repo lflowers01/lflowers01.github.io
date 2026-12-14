@@ -57,7 +57,7 @@ async def run_checks(base_url: str):
         assert "automated multi-agent research and verification pipeline" in catalog_text
         for meta_txt in await page.locator(".proof-entry .tool-meta").all_inner_texts():
             assert "2026-" not in meta_txt, meta_txt
-        assert "Submitted to Palomar (review pending)" in catalog_text
+        assert "Palomar submission pending" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
         assert "Registered on Palomar" in catalog_text
         assert "PALOMAR-2026-12-13-000030" in catalog_text
@@ -311,7 +311,8 @@ async def run_checks(base_url: str):
         assert "@" not in km_text
         assert "Gil Kalai" in km_text
         assert "Karen Meagher" in km_text
-        assert "Submitted to Palomar (review pending)" in km_text
+        assert "Palomar submission pending" in km_text
+        assert "Submitted to Palomar" not in km_text
         assert "Registered on Palomar" not in km_text
         assert "6 comparator-audited declarations" in km_text
         await page.locator(".proof-decls details summary").click()
@@ -323,7 +324,8 @@ async def run_checks(base_url: str):
         await page.locator('[data-km-pick="omit46"]').click()
         assert "blocks (4, 6) via (5, 7)" in (await page.locator("#kmRightBadge").inner_text())
         await page.locator('[data-km-pick="near8"]').click()
-        assert await page.locator("#kmVerdictOut").get_attribute("data-valid") == "false"
+        assert await page.locator("#kmVerdictOut").get_attribute("data-valid") == "true"
+        assert "32" in (await page.locator("#kmRightBadge").inner_text())
         await page.locator('[data-km-n="7"]').click()
         assert "11" in (await page.locator("#kmK3V").inner_text())
 

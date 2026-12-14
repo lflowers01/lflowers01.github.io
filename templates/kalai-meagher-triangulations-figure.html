@@ -1,12 +1,12 @@
 <figure id="km-workbench" class="g11-workbench km-workbench">
   <noscript><style>#km-workbench [data-km-js]{display:none!important}</style></noscript>
   <div class="g11-bar" role="status" aria-live="polite">
-    <span class="g11-set" id="kmStateOut">Octagon (n = 8) / Hilton-Milner shift : Ear-star (42) vs 2-of-3 ear majority (32)</span>
-    <span class="g11-verdict" id="kmVerdictOut" data-valid="true">HM(8) = 32 &gt; 31 near-star (&lt; 42 = C<sub>5</sub>)</span>
+    <span class="g11-set" id="kmStateOut">Octagon (n = 8) / Hilton-Milner maxima : Ear-star (42) vs 2-of-3 ear majority (32)</span>
+    <span class="g11-verdict" id="kmVerdictOut" data-valid="true">HM(8) = 32 &lt; 42 = C<sub>5</sub> (2-of-3 ears &amp; near-star tie)</span>
   </div>
   <div class="km-controls" data-km-js>
     <div class="tools-filters km-modes" role="group" aria-label="Polygon triangulation regime">
-      <button type="button" data-km-mode="hm" aria-pressed="true"><span>Hilton-Milner shift (n = 6..9)</span></button>
+      <button type="button" data-km-mode="hm" aria-pressed="true"><span>Hilton-Milner maxima (n = 6..9)</span></button>
       <button type="button" data-km-mode="star" aria-pressed="false"><span>Single-chord stars (n = 4..10)</span></button>
       <button type="button" data-km-mode="lp" aria-pressed="false"><span>Fractional-clique LP gap (n = 4..8)</span></button>
     </div>
@@ -21,7 +21,7 @@
       <button type="button" class="nnm-pill km-pill" data-km-pick="omit46" aria-pressed="false">Member A: omit (4, 6)</button>
       <button type="button" class="nnm-pill km-pill" data-km-pick="omit24" aria-pressed="false">Member B: omit (2, 4)</button>
       <button type="button" class="nnm-pill km-pill" data-km-pick="omit02" aria-pressed="false">Member C: omit (0, 2)</button>
-      <button type="button" class="nnm-pill km-pill" data-km-pick="near8" aria-pressed="false">Near-star runner-up (31)</button>
+      <button type="button" class="nnm-pill km-pill" data-km-pick="near8" aria-pressed="false">Single-ear near-star (32)</button>
     </div>
   </div>
   <div class="km-stage">
@@ -62,7 +62,7 @@
     <div class="km-panel">
       <div class="km-panel-head">
         <span id="kmRightTitle">2-of-3 ear majority HM(8)</span>
-        <i id="kmRightBadge" data-tone="accent">32 &gt; 31 near-star</i>
+        <i id="kmRightBadge" data-tone="accent">32 = HM(8) (&lt; 42)</i>
       </div>
       <svg class="g11-svg km-svg" id="kmRightSvg" viewBox="0 0 280 248" role="img" aria-labelledby="kmRightSvgTitle kmRightSvgDesc">
         <title id="kmRightSvgTitle">Octagon 2-of-3 ear-majority non-star witness of size 32</title>
@@ -99,7 +99,7 @@
     <div><dt id="kmK4L">Lean theorem</dt><dd id="kmK4V"><code>hilton_milner_eight</code></dd></div>
     <div class="a355350-decomp">
       <dt id="kmDetL">Geometry &amp; intersection check</dt>
-      <dd id="kmDetV">Three pairwise non-crossing ear chords (0, 2), (2, 4), and (4, 6) form a pigeonhole majority system: taking every triangulation with at least two of the three ears gives 5 triangulations with all three plus 3 &middot; 9 = 27 with two, totaling HM(8) = 32 (ahead of the single-ear near-star at 31). Select <strong>Member A</strong>, <strong>B</strong>, or <strong>C</strong> above to see three members whose pairwise intersections are {(0, 2)}, {(2, 4)}, and {(4, 6)} while their three-way intersection is empty.</dd>
+      <dd id="kmDetV">Three pairwise non-crossing ear chords (0, 2), (2, 4), and (4, 6) form a pigeonhole majority system: taking every triangulation with at least two of the three ears gives 5 triangulations with all three plus 3 &middot; 9 = 27 with two, totaling HM(8) = 32 (tying the single-ear near-star 1 + (42 &minus; 11) = 32). Select <strong>Member A</strong>, <strong>B</strong>, or <strong>C</strong> above to see three members whose pairwise intersections are {(0, 2)}, {(2, 4)}, and {(4, 6)} while their three-way intersection is empty.</dd>
     </div>
   </dl>
   <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
@@ -112,8 +112,8 @@
         <tr data-km-row="4"><td>4</td><td>2</td><td>2</td><td>1</td><td>vacuous</td><td>1 (gap 0)</td></tr>
         <tr data-km-row="5"><td>5</td><td>5</td><td>5</td><td>2</td><td>vacuous</td><td>5/2 = 2.5 (+1/2)</td></tr>
         <tr data-km-row="6"><td>6</td><td>9</td><td>14</td><td>5</td><td>4 (companion)</td><td>6 (+1)</td></tr>
-        <tr data-km-row="7"><td>7</td><td>14</td><td>42</td><td>14</td><td>11 (near-star)</td><td>63/4 = 15.75 (+7/4)</td></tr>
-        <tr data-km-row="8" data-current="true"><td>8</td><td>20</td><td>132</td><td>42</td><td>32 (2-of-3 ears)</td><td>133/3 = 44.33 (+7/3)</td></tr>
+        <tr data-km-row="7"><td>7</td><td>14</td><td>42</td><td>14</td><td>11 (both)</td><td>63/4 = 15.75 (+7/4)</td></tr>
+        <tr data-km-row="8" data-current="true"><td>8</td><td>20</td><td>132</td><td>42</td><td>32 (both)</td><td>133/3 = 44.33 (+7/3)</td></tr>
         <tr data-km-row="9"><td>9</td><td>27</td><td>429</td><td>132</td><td>107..131 (Python)</td><td>open</td></tr>
         <tr data-km-row="10"><td>10</td><td>35</td><td>1,430</td><td>429</td><td>open</td><td>open</td></tr>
       </tbody>
@@ -124,5 +124,5 @@
     <span><i class="g11-swatch a355350-sw-base"></i>Sample completion chord</span>
     <span><i class="g11-swatch nnm-sw-hole"></i>Excluded crossing / omitted chord</span>
   </div>
-  <figcaption>Convex polygon chord explorer for MathOverflow #114646: compare fixed-chord stars C<sub>d</sub> &middot; C<sub>n&minus;2&minus;d</sub> &le; C<sub>n&minus;3</sub> across 4 &le; n &le; 10, the Hilton&ndash;Milner non-star shift from the heptagon single-ear near-star (HM(7) = 11) to the octagon 2-of-3 ear majority (HM(8) = 32 &gt; 31), and the rational fractional-clique barrier &omega;<sub>f</sub>(G<sub>n</sub>) &gt; C<sub>n&minus;3</sub> for 5 &le; n &le; 8.</figcaption>
+  <figcaption>Convex polygon chord explorer for MathOverflow #114646: compare fixed-chord stars C<sub>d</sub> &middot; C<sub>n&minus;2&minus;d</sub> &le; C<sub>n&minus;3</sub> across 4 &le; n &le; 10, the non-star Hilton&ndash;Milner maxima HM(7) = 11 and HM(8) = 32 (attained at both orders by 2-of-3 ear-majority families and single-ear near-stars), and the rational fractional-clique barrier &omega;<sub>f</sub>(G<sub>n</sub>) &gt; C<sub>n&minus;3</sub> for 5 &le; n &le; 8 (with &lfloor;&omega;<sub>f</sub>(G<sub>n</sub>)&rfloor; &gt; C<sub>n&minus;3</sub> for 6 &le; n &le; 8).</figcaption>
 </figure>

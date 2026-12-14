@@ -697,8 +697,9 @@ class SiteTests(unittest.TestCase):
         main_body = km_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review pending)', main_body)
-        self.assertIn('Submitted to Palomar (review pending)', proofs_html)
+        self.assertIn('Palomar submission pending', main_body)
+        self.assertIn('Palomar submission pending', proofs_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
         self.assertIn('Aligned with formal-conjectures open PR #9817 (awaiting review)', main_body)
         self.assertIn('Aligned with formal-conjectures open PR #9817 (awaiting review)', proofs_html)
         self.assertIn('PALOMAR-2026-12-06-000008', main_body)
@@ -720,19 +721,22 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "344323178839f5e17aec17abf85ef8d86a1b9a67001576a2f58fe10d917ab322",
+            "90c2628fd1cdc5f518e4c2907b81fc0e62bc946ae5c00c55b26e844efc781ba4",
         )
         self.assertIn('href="/assets/projects/kalai-meagher-triangulations.pdf" target="_blank" rel="noopener"', km_html)
         self.assertIn('href="https://github.com/lflowers01/kalai-meagher-triangulations" target="_blank" rel="noopener"', km_html)
-        self.assertIn('href="https://github.com/lflowers01/kalai-meagher-triangulations/blob/04bbde5986f070017831b308cab2c3186773c0cc/Solution.lean" target="_blank" rel="noopener"', km_html)
-        self.assertIn('href="https://github.com/lflowers01/kalai-meagher-triangulations/blob/04bbde5986f070017831b308cab2c3186773c0cc/Challenge.lean" target="_blank" rel="noopener"', km_html)
+        self.assertIn('href="https://github.com/lflowers01/kalai-meagher-triangulations/blob/def180418ff6c503c11754c00918f84e0d460180/Solution.lean" target="_blank" rel="noopener"', km_html)
+        self.assertIn('href="https://github.com/lflowers01/kalai-meagher-triangulations/blob/def180418ff6c503c11754c00918f84e0d460180/Challenge.lean" target="_blank" rel="noopener"', km_html)
         self.assertIn('href="https://mathoverflow.net/questions/114646/intersecting-family-of-triangulations" target="_blank" rel="noopener"', km_html)
         self.assertIn('href="https://github.com/google-deepmind/formal-conjectures/pull/9817" target="_blank" rel="noopener"', km_html)
-        self.assertIn('04bbde5', km_html)
+        self.assertIn('def1804', km_html)
+        self.assertIn('November 27, 2012', km_html)
+        for oma_pr in ('#11636', '#211443', '#220800', '#250422', '#253397'):
+            self.assertIn(oma_pr, km_html)
         self.assertIn('id="km-workbench"', km_html)
         self.assertLess(km_html.index('class="proof-glance-box"'), km_html.index('id="km-workbench"'))
         self.assertRegex(km_html, r'src="/assets/kalai-meagher-triangulations\.js\?v=[0-9a-f]{8}"')
-        for stale in ('105235', 'Ser. A 173', 'ears_card = n', 'world-first', 'first-ever', '<PALOMAR'):
+        for stale in ('04bbde5', 'November 26, 2012', '31 near-star', 'near-star at 31', '105235', 'Ser. A 173', 'ears_card = n', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, km_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/periodic-costas.html"):

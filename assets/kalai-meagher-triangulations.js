@@ -160,14 +160,14 @@
       ]
     },
     7: {
-      hmText: '11 (near-star)',
+      hmText: '11 (both)',
       thm: 'hilton_milner_seven',
-      verdict: 'HM(7) = 11 < 14 = C<sub>4</sub> (single-ear near-star; 38 static HM nodes)',
+      verdict: 'HM(7) = 11 < 14 = C<sub>4</sub> (near-star & 2-of-3 ears tie; 38 static HM nodes)',
       picks: [
         { id: 'overview', label: 'Near-star W7 (11 = 1 + 10)', rightHead: 'Outlier T0 + 10 star hits', rightBadge: 'HM(7) = 11', tone: 'accent',
           main: [[2, 4], [2, 6], [4, 6]], copperMain: [[1, 6]], cross: [[0, 2]], sample: [],
           polys: [{ verts: [2, 4, 6], cls: 'km-poly-accent' }], hiAccent: [2, 4, 6], hiCopper: [1],
-          det: 'On the heptagon (n = 7), HM(7) = 11 &lt; 14 = C<sub>4</sub> is attained by a single-ear near-star: fix outlier T<sub>0</sub> = {(1, 6), (2, 4), (2, 6), (4, 6)} (where (1, 6) crosses ear (0, 2)), and keep every T &isin; Star<sub>7</sub>((0, 2)) that shares at least one chord of {(2, 4), (2, 6), (4, 6)} with T<sub>0</sub> (14 &minus; 4 = 10 star members, giving 1 + 10 = 11).' },
+          det: 'On the heptagon (n = 7), HM(7) = 11 &lt; 14 = C<sub>4</sub> is attained both by a 2-of-3 non-crossing ear-majority family and by a single-ear near-star: fix outlier T<sub>0</sub> = {(1, 6), (2, 4), (2, 6), (4, 6)} (where (1, 6) crosses ear (0, 2)), and keep every T &isin; Star<sub>7</sub>((0, 2)) that shares at least one chord of {(2, 4), (2, 6), (4, 6)} with T<sub>0</sub> (14 &minus; 4 = 10 star members, giving 1 + 10 = 11).' },
         { id: 'hit7', label: 'Star hit: (0, 2) + {(2,4),(2,6),(4,6)}', rightHead: 'Included Star((0, 2)) member', rightBadge: 'meets T0 in 3 chords', tone: 'accent',
           main: [[0, 2], [2, 4], [2, 6], [4, 6]], copperMain: [], cross: [[1, 6]], sample: [],
           polys: [{ verts: [0, 1, 2], cls: 'km-poly-accent' }, { verts: [2, 4, 6], cls: 'km-poly-accent' }], hiAccent: [0, 2, 4, 6], hiCopper: [],
@@ -179,14 +179,14 @@
       ]
     },
     8: {
-      hmText: '32 (2-of-3 ears)',
+      hmText: '32 (both)',
       thm: 'hilton_milner_eight',
-      verdict: 'HM(8) = 32 > 31 near-star (< 42 = C<sub>5</sub>)',
+      verdict: 'HM(8) = 32 < 42 = C<sub>5</sub> (2-of-3 ears & near-star tie)',
       picks: [
-        { id: 'overview', label: '3-ear overview (32)', rightHead: '2-of-3 ear majority HM(8)', rightBadge: '32 > 31 near-star', tone: 'accent',
+        { id: 'overview', label: '3-ear overview (32)', rightHead: '2-of-3 ear majority HM(8)', rightBadge: '32 = HM(8) (< 42)', tone: 'accent',
           main: [[0, 2], [2, 4], [4, 6]], copperMain: [], cross: [[5, 7], [3, 6], [1, 4]], sample: [],
           polys: [{ verts: [0, 1, 2], cls: 'km-poly-accent' }, { verts: [2, 3, 4], cls: 'km-poly-accent' }, { verts: [4, 5, 6], cls: 'km-poly-accent' }], hiAccent: [0, 2, 4, 6], hiCopper: [],
-          det: 'Three pairwise non-crossing ear chords (0, 2), (2, 4), and (4, 6) form a pigeonhole majority system: taking every triangulation with at least two of the three ears gives 5 triangulations with all three plus 3 &middot; 9 = 27 with two, totaling HM(8) = 32 (ahead of the single-ear near-star at 31). Select <strong>Member A</strong>, <strong>B</strong>, or <strong>C</strong> above to see three members whose pairwise intersections are {(0, 2)}, {(2, 4)}, and {(4, 6)} while their three-way intersection is empty.' },
+          det: 'Three pairwise non-crossing ear chords (0, 2), (2, 4), and (4, 6) form a pigeonhole majority system: taking every triangulation with at least two of the three ears gives 5 triangulations with all three plus 3 &middot; 9 = 27 with two, totaling HM(8) = 32 (tying the single-ear near-star 1 + (42 &minus; 11) = 32). Select <strong>Member A</strong>, <strong>B</strong>, or <strong>C</strong> above to see three members whose pairwise intersections are {(0, 2)}, {(2, 4)}, and {(4, 6)} while their three-way intersection is empty.' },
         { id: 'omit46', label: 'Member A: omit (4, 6)', rightHead: 'Member A: keeps (0, 2), (2, 4)', rightBadge: 'blocks (4, 6) via (5, 7)', tone: 'accent',
           main: [[0, 2], [2, 4]], copperMain: [[5, 7]], cross: [[4, 6]], sample: [[0, 5], [2, 5]],
           polys: [{ verts: [0, 1, 2], cls: 'km-poly-accent' }, { verts: [2, 3, 4], cls: 'km-poly-accent' }], hiAccent: [0, 2, 4], hiCopper: [5, 7],
@@ -199,10 +199,10 @@
           main: [[2, 4], [4, 6]], copperMain: [[1, 4]], cross: [[0, 2]], sample: [[1, 6], [1, 7]],
           polys: [{ verts: [2, 3, 4], cls: 'km-poly-accent' }, { verts: [4, 5, 6], cls: 'km-poly-accent' }], hiAccent: [2, 4, 6], hiCopper: [1],
           det: 'Member C = {(2, 4), (4, 6), (1, 4), (1, 6), (1, 7)} keeps (2, 4) and (4, 6) while (1, 4) crosses (0, 2). Members A, B, C pairwise share an ear yet satisfy A &cap; B &cap; C = &empty;.' },
-        { id: 'near8', label: 'Near-star runner-up (31)', rightHead: 'Single-ear near-star on n = 8', rightBadge: '31 < 32 (runner-up)', tone: 'copper',
-          main: [[2, 4], [2, 6], [4, 7], [2, 7]], copperMain: [[1, 7]], cross: [[0, 2]], sample: [],
-          polys: [{ verts: [2, 4, 7], cls: 'km-poly-copper' }], hiAccent: [2, 4, 7], hiCopper: [1],
-          det: 'On the octagon, pinning an outlier triangulation T<sub>0</sub> missing (0, 2) and keeping all members of Star<sub>8</sub>((0, 2)) that meet T<sub>0</sub> reaches at most 1 + (42 &minus; 12) = 31 triangulations&mdash;one short of the 2-of-3 ear-majority value HM(8) = 32 verified across 1,418 static HM nodes.' }
+        { id: 'near8', label: 'Single-ear near-star (32)', rightHead: 'Single-ear near-star on n = 8', rightBadge: '32 = 1 + 31 (ties HM(8))', tone: 'accent',
+          main: [[2, 4], [4, 6], [2, 6], [2, 7]], copperMain: [[1, 7]], cross: [[0, 2]], sample: [],
+          polys: [{ verts: [2, 4, 6], cls: 'km-poly-accent' }], hiAccent: [2, 4, 6, 7], hiCopper: [1],
+          det: 'On the octagon, pinning outlier T<sub>0</sub> = {(1, 7), (2, 4), (4, 6), (2, 6), (2, 7)} (where (1, 7) crosses ear (0, 2)) and keeping all members of Star<sub>8</sub>((0, 2)) that meet T<sub>0</sub> omits only 11 disjoint star members, reaching 1 + (42 &minus; 11) = 32 triangulations&mdash;tying the 2-of-3 ear-majority maximum HM(8) = 32 verified across 1,418 static HM nodes.' }
       ]
     },
     9: {
@@ -236,7 +236,7 @@
       leftCfg: { n: 5, title: 'Pentagon pair of chord-disjoint triangulations', desc: 'Disjoint pentagon triangulations {(0, 2), (0, 3)} and {(1, 3), (1, 4)} sharing zero chords.', polys: [{ verts: [0, 1, 2], cls: 'km-poly-accent' }], cross: [[1, 3], [1, 4]], sample: [], main: [[0, 2], [0, 3]], hiAccent: [0, 2, 3], hiCopper: [1, 4] },
       picks: [
         { id: 'orb0', label: 'Single D5 fan orbit (size 5): w = 1/2', rightHead: 'Uniform weight w(T) = 1/2', rightBadge: '5 * (1/2) = 5/2', main: [[0, 2], [0, 3]], sample: [], polys: [{ verts: [0, 1, 2], cls: 'km-poly-accent' }, { verts: [0, 2, 3], cls: 'km-poly-accent' }], hiAccent: [0, 2, 3],
-          det: 'At n = 5, the intersection graph G<sub>5</sub> is a 5-cycle C<sub>5</sub>: at most &lfloor;5/2&rfloor; = 2 triangulations can be pairwise chord-disjoint, so giving all 5 triangulations weight 1/2 satisfies &sum;<sub>T &isin; I</sub> w(T) &le; 1 on all 10 non-empty disjoint sets and achieves &omega;<sub>f</sub>(G<sub>5</sub>) = 5/2 &gt; 2 = C<sub>2</sub> (matching a 5-set dual cover).' }
+          det: 'At n = 5, the intersection graph G<sub>5</sub> is a 5-cycle C<sub>5</sub>: at most &lfloor;5/2&rfloor; = 2 triangulations can be pairwise chord-disjoint, so giving all 5 triangulations weight 1/2 satisfies &sum;<sub>T &isin; I</sub> w(T) &le; 1 on all 10 non-empty disjoint sets and achieves &omega;<sub>f</sub>(G<sub>5</sub>) = 5/2 &gt; 2 = C<sub>2</sub> (matching a 5-set dual cover, while &lfloor;5/2&rfloor; = 2 still recovers |&Fscr;| &le; 2 at n = 5).' }
       ]
     },
     6: {
@@ -274,7 +274,7 @@
         { id: 'orb0', label: '4-ear inscribed square (4): w = 5/12', rightHead: '4-ear square orbit (w = 5/12)', rightBadge: '4 * (5/12) = 5/3', main: [[0, 2], [2, 4], [4, 6], [0, 6]], copperMain: [[0, 4]], sample: [], polys: [{ verts: [0, 2, 4, 6], cls: 'km-poly-copper' }], hiAccent: [0, 2, 4, 6],
           det: 'At n = 8 (132 triangulations across 12 D<sub>8</sub>-orbits, 5,044 non-empty disjoint sets), clearing denominators by 12 gives weights 1/2 (on 8 fans), 5/12 (on the 4 inscribed-square 4-ear triangulations shown), 1/3 (on 104 triangulations), and 1/4 (on 16 triangulations), totaling 4 + 5/3 + 104/3 + 4 = 133/3 &gt; 42 = C<sub>5</sub> with an exported 63-set dual cover.' },
         { id: 'orb1', label: 'Fan orbit (8): w = 1/2', rightHead: 'Octagon fan orbit (w = 1/2)', rightBadge: '8 * (1/2) = 4', main: [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6]], sample: [], polys: [{ verts: [0, 1, 2], cls: 'km-poly-accent' }], hiAccent: [0, 2, 3, 4, 5, 6],
-          det: 'Across 5 &le; n &le; 8, the rational gap &omega;<sub>f</sub>(G<sub>n</sub>) &minus; C<sub>n&minus;3</sub> grows through 1/2, 1, 7/4, and 7/3, showing why unweighted fractional-clique LP and unweighted spectral bounds cannot establish C<sub>n&minus;3</sub>.' }
+          det: 'Across 5 &le; n &le; 8, the rational gap &omega;<sub>f</sub>(G<sub>n</sub>) &minus; C<sub>n&minus;3</sub> grows through 1/2, 1, 7/4, and 7/3; while &lfloor;5/2&rfloor; = 2 still implies C<sub>2</sub> at n = 5, the rounded LP bound &lfloor;&omega;<sub>f</sub>(G<sub>n</sub>)&rfloor; = 6, 15, 44 strictly exceeds C<sub>n&minus;3</sub> = 5, 14, 42 for 6 &le; n &le; 8.' }
       ]
     }
   };
@@ -405,7 +405,7 @@
         '<button type="button" class="nnm-pill km-pill" data-km-pick="' + p.id + '" aria-pressed="' + (p.id === pick ? 'true' : 'false') + '">' + p.label + '</button>'
       ).join('');
 
-      stateOut.innerHTML = GNAMES[n] + ' (n = ' + n + ') / Hilton-Milner shift : Ear-star (' + fmt(CAT[n - 3]) + ') vs ' + cur.rightHead;
+      stateOut.innerHTML = GNAMES[n] + ' (n = ' + n + ') / Hilton-Milner maxima : Ear-star (' + fmt(CAT[n - 3]) + ') vs ' + cur.rightHead;
       verdictOut.dataset.valid = cur.tone === 'accent' ? 'true' : 'false';
       verdictOut.innerHTML = info.verdict;
 
