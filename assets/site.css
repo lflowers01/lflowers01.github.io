@@ -725,3 +725,18 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .a289-strip th:nth-child(6),.a289-strip td:nth-child(6){text-align:right}
 .a289-legend{margin:10px 0 12px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.a289-pill{transition:none}}
+
+/* Turning Codes of Planar Spanning Paths Explorer (/projects/turning-codes-spanning-paths). */
+.tc-controls{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.tc-modes,.tc-presets{margin:0;gap:0 10px}
+.tc-modes button,.tc-presets button{font-size:12px;padding-inline:6px;min-width:44px}
+.tc-subrows{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}
+.tc-picks{padding-top:0}
+.tc-pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.tc-svg{margin:0}
+.tc-path-ghost{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}
+.tc-path-main{fill:none;stroke:var(--accent);stroke-opacity:.96;stroke-width:2.55;stroke-linejoin:round;stroke-linecap:round}
+.tc-path-copper{fill:none;stroke:var(--copper);stroke-opacity:.96;stroke-width:2.45;stroke-linejoin:round;stroke-linecap:round}
+.tc-strip th:nth-child(2),.tc-strip td:nth-child(2),.tc-strip th:nth-child(3),.tc-strip td:nth-child(3){text-align:right}
+.tc-legend{margin:10px 0 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.tc-pill{transition:none}}

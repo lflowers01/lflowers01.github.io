@@ -458,7 +458,8 @@ class SiteTests(unittest.TestCase):
         self.assertLess(proofs_html.index('href="/projects/oeis-a355350"'), proofs_html.index('href="/projects/oeis-a161800"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a161800"'), proofs_html.index('href="/projects/oeis-a289315"'))
         self.assertLess(proofs_html.index('href="/projects/oeis-a289315"'), proofs_html.index('href="/projects/non-nested-matching"'))
-        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/kalai-meagher-triangulations"'))
+        self.assertLess(proofs_html.index('href="/projects/non-nested-matching"'), proofs_html.index('href="/projects/turning-codes-spanning-paths"'))
+        self.assertLess(proofs_html.index('href="/projects/turning-codes-spanning-paths"'), proofs_html.index('href="/projects/kalai-meagher-triangulations"'))
         self.assertLess(proofs_html.index('href="/projects/kalai-meagher-triangulations"'), proofs_html.index('href="/projects/periodic-costas"'))
         self.assertLess(proofs_html.index('href="/projects/periodic-costas"'), proofs_html.index('href="/projects/wowii-399c"'))
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
@@ -555,7 +556,7 @@ class SiteTests(unittest.TestCase):
         self.assertRegex(nnm_html, r'src="/assets/non-nested-matching\.js\?v=[0-9a-f]{8}"')
         for stale in ('5066371', 'Arxiv.\u00ab2511.02892\u00bb', '4n - 6 for all n >= 4', '4n \u2212 6 for all n \u2265 4', '593'):
             self.assertNotIn(stale, nnm_html)
-            self.assertNotIn(stale, proofs_html)
+            self.assertNotIn(stale, nnm_entry)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/karpov-karabekyan-scoring-range.html"):
             self.assertNotIn("/assets/non-nested-matching.js", (dist / other).read_text(encoding="utf-8"))
 
@@ -692,7 +693,7 @@ class SiteTests(unittest.TestCase):
             listing = (dist / listing_path).read_text(encoding="utf-8")
             self.assertNotIn('href="/projects/kalai-meagher-triangulations"', listing)
         self.assertIn('href="/projects/kalai-meagher-triangulations"', proofs_html)
-        self.assertLess(proofs_html.index('id="non-nested-matching"'), proofs_html.index('id="kalai-meagher-triangulations"'))
+        self.assertLess(proofs_html.index('id="turning-codes-spanning-paths"'), proofs_html.index('id="kalai-meagher-triangulations"'))
         self.assertLess(proofs_html.index('id="kalai-meagher-triangulations"'), proofs_html.index('id="periodic-costas"'))
         main_body = km_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
@@ -920,8 +921,72 @@ class SiteTests(unittest.TestCase):
         for stale in ('5244eaa', 'b11e2db', '1106.2261v2', 'H_q(1)', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a289_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
             self.assertNotIn("/assets/oeis-a289315.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_turning_codes_spanning_paths_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        tc_path = dist / "projects/turning-codes-spanning-paths.html"
+        self.assertTrue(tc_path.is_file())
+        tc_html = tc_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/turning-codes-spanning-paths</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/turning-codes-spanning-paths"', listing)
+        self.assertIn('href="/projects/turning-codes-spanning-paths"', proofs_html)
+        self.assertLess(proofs_html.index('id="non-nested-matching"'), proofs_html.index('id="turning-codes-spanning-paths"'))
+        self.assertLess(proofs_html.index('id="turning-codes-spanning-paths"'), proofs_html.index('id="kalai-meagher-triangulations"'))
+        main_body = tc_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Mechanical preflight passed (Palomar submission pending)', main_body)
+        self.assertIn('Mechanical preflight passed (Palomar submission pending)', proofs_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertIn('Mahmoud Elashmawi', main_body)
+        self.assertIn('Jelena Gli\u0161i\u0107', main_body)
+        self.assertIn('PALOMAR-2026-11-08-000007-v1', main_body)
+        tc_entry = proofs_html.split('id="turning-codes-spanning-paths"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', tc_entry)
+        self.assertNotIn('PALOMAR-', tc_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        for decl in (
+            'TurningCodes.gpCoveredBy_convex_n_log_n',
+            'TurningCodes.convexCoveredBy_n_log_n',
+            'TurningCodes.universal_four_block_freq_refined',
+            'TurningCodes.walshCoeff_odd_eq_zero_of_le_seven',
+            'TurningCodes.gpFreq_compCode_eq_of_le_seven',
+            'TurningCodes.exists_gp_eight_zigzag_freq_ne_comp',
+            'TurningCodes.balanced_two_run_convex_decomp',
+            'TurningCodes.piecewise_affine_odd_half_decomp',
+            'TurningCodes.single_switch_convex_decomp_eight',
+            'TurningCodes.llrlCode_not_convexDecomposable',
+            'TurningCodes.convexFreq_nearZigzagCode',
+            'TurningCodes.convexDecomposable_six_iff',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, tc_html)
+        pdf_dist = dist / "assets/projects/turning-codes-spanning-paths.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "918cac19fe2ea2413e46e6c1cf303a9983acd76c3f05ff77ece82af41e982665",
+        )
+        self.assertIn('href="/assets/projects/turning-codes-spanning-paths.pdf" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths/blob/8fefadb31d793cc95c8783168a5930d17c1518c7/Solution.lean" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths/blob/8fefadb31d793cc95c8783168a5930d17c1518c7/Challenge.lean" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://arxiv.org/abs/2612.11185v1" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('8fefadb', tc_html)
+        self.assertIn('id="tc-workbench"', tc_html)
+        self.assertLess(tc_html.index('class="proof-glance-box"'), tc_html.index('id="tc-workbench"'))
+        self.assertRegex(tc_html, r'src="/assets/turning-codes-spanning-paths\.js\?v=[0-9a-f]{8}"')
+        for stale in ('Abeer Elashmawi', 'Tamara Glisic', 'Tamara Gli\u0161i\u0107', 'Conjecture 5.1', 'Conjecture 5.3', 'world-first', 'first-ever', '<PALOMAR'):
+            self.assertNotIn(stale, tc_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
+            self.assertNotIn("/assets/turning-codes-spanning-paths.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html

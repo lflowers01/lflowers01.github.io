@@ -54,6 +54,7 @@ async def run_checks(base_url: str):
         assert "Kalai\u2013Meagher Polygon Triangulations" in catalog_text
         assert "Singly Periodic Costas Permutations" in catalog_text
         assert "Cycles of Weight Divisible by 3" in catalog_text
+        assert "Turning Codes of Planar Spanning Paths" in catalog_text
         assert "automated multi-agent research and verification pipeline" in catalog_text
         for meta_txt in await page.locator(".proof-entry .tool-meta").all_inner_texts():
             assert "2026-" not in meta_txt, meta_txt
@@ -475,8 +476,47 @@ async def run_checks(base_url: str):
         await page.keyboard.press("ArrowRight")
         assert "4 x 4" in (await page.locator("#a289K1V").inner_text())
 
+        # 2j. Navigate into turning-codes-spanning-paths proof page and exercise turning-code explorer
+        await page.goto(base_url + "/projects/turning-codes-spanning-paths")
+        await page.evaluate("document.fonts.ready")
+        tc_text = await page.locator("main").inner_text()
+        assert "@" not in tc_text
+        assert "Mahmoud Elashmawi" in tc_text
+        assert "Jelena Gli\u0161i\u0107" in tc_text
+        assert "Mechanical preflight passed (Palomar submission pending)" in tc_text
+        assert "Registered on Palomar" not in tc_text
+        assert "33 comparator-audited declarations" in tc_text
+        await page.locator(".proof-decls details summary").click()
+        assert "TurningCodes.gpCoveredBy_convex_n_log_n" in (await page.locator("main").inner_text())
+
+        # Default decomp mode: K8 LLRRRR C-I-C (28/28), K6 LLRR (15/15), K6 LRRL unsat
+        assert await page.locator("#tcVerdictOut").get_attribute("data-valid") == "true"
+        assert "LLRRRR" in (await page.locator("#tcK1V").inner_text())
+        assert "28 / 28" in (await page.locator("#tcK2V").inner_text())
+        await page.locator('[data-tc-preset="k6_llrr"]').click()
+        assert "15 / 15" in (await page.locator("#tcK2V").inner_text())
+        await page.locator('[data-tc-preset="k6_lrrl"]').click()
+        assert await page.locator("#tcVerdictOut").get_attribute("data-valid") == "false"
+        assert "Unsat" in (await page.locator("#tcK2V").inner_text())
+
+        # Walsh mode: n=8 witnessS8 (72 != 68) vs n=7 exact equality
+        await page.locator('[data-tc-mode="walsh"]').click()
+        assert await page.locator("#tcVerdictOut").get_attribute("data-valid") == "false"
+        assert "72" in (await page.locator("#tcK1V").inner_text())
+        assert "68" in (await page.locator("#tcK2V").inner_text())
+        await page.locator('[data-tc-preset="s7"]').click()
+        assert await page.locator("#tcVerdictOut").get_attribute("data-valid") == "true"
+
+        # Universal 4-block bounds mode + ArrowRight navigation
+        await page.locator('[data-tc-mode="bounds"]').click()
+        assert "4,200" in (await page.locator("#tcK1V").inner_text())
+        b8_btn = page.locator('#tcPresets [data-tc-preset="b8"]')
+        await b8_btn.focus()
+        await page.keyboard.press("ArrowRight")
+        assert "157,500" in (await page.locator("#tcK1V").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
+        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/turning-codes-spanning-paths", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -525,6 +565,11 @@ async def run_checks(base_url: str):
         assert await nojs.locator("#a289SeriesSvg").is_visible()
         assert await nojs.locator("#a289StaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/oeis-a289315.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/turning-codes-spanning-paths")
+        assert await nojs.locator("#tcLeftSvg").is_visible()
+        assert await nojs.locator("#tcRightSvg").is_visible()
+        assert await nojs.locator("#tcStaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/turning-codes-spanning-paths.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

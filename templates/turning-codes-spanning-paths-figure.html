@@ -1,0 +1,112 @@
+<figure id="tc-workbench" class="g11-workbench tc-workbench">
+  <noscript><style>#tc-workbench [data-tc-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="tcStateOut">Convex 8-gon / Code LLRRRR (2-arc C-I-C) : Path P1 [7, 2, 3, 6, 4, 1, 0, 5]</span>
+    <span class="g11-verdict" id="tcVerdictOut" data-valid="true">4 disjoint paths partition all 28 / 28 edges (non-rotational)</span>
+  </div>
+  <div class="tc-controls" data-tc-js>
+    <div class="tools-filters tc-modes" role="group" aria-label="Turning-code explorer view">
+      <button type="button" data-tc-mode="decomp" aria-pressed="true"><span>Convex K<sub>2m</sub> decompositions</span></button>
+      <button type="button" data-tc-mode="walsh" aria-pressed="false"><span>Walsh symmetry vs n = 8 witness</span></button>
+      <button type="button" data-tc-mode="bounds" aria-pressed="false"><span>Universal 4-block GP bounds</span></button>
+    </div>
+    <div class="tc-subrows">
+      <div class="tools-filters tc-presets" id="tcPresets" role="group" aria-label="Preset code or point configuration">
+        <button type="button" data-tc-preset="k8_cic" aria-pressed="true">K<sub>8</sub> LLRRRR (C-I-C)</button>
+        <button type="button" data-tc-preset="k6_llrr" aria-pressed="false">K<sub>6</sub> LLRR (2 mod 4)</button>
+        <button type="button" data-tc-preset="k6_lrlr" aria-pressed="false">K<sub>6</sub> LRLR (Walecki)</button>
+        <button type="button" data-tc-preset="k6_llll" aria-pressed="false">K<sub>6</sub> LLLL (spiral)</button>
+        <button type="button" data-tc-preset="k6_lrrl" aria-pressed="false">K<sub>6</sub> LRRL (unsat)</button>
+      </div>
+      <div class="nnm-toggles tc-picks" id="tcPicks" role="group" aria-label="Select path or turning-code variant">
+        <button type="button" class="nnm-pill tc-pill" data-tc-pick="0" aria-pressed="true">Path P1</button>
+        <button type="button" class="nnm-pill tc-pill" data-tc-pick="1" aria-pressed="false">Path P2</button>
+        <button type="button" class="nnm-pill tc-pill" data-tc-pick="2" aria-pressed="false">Path P3</button>
+        <button type="button" class="nnm-pill tc-pill" data-tc-pick="3" aria-pressed="false">Path P4</button>
+      </div>
+    </div>
+  </div>
+  <div class="km-stage tc-stage">
+    <div class="km-panel tc-panel">
+      <div class="km-panel-head">
+        <span id="tcLeftTitle">Active path P1 &amp; interior turns</span>
+        <i id="tcLeftBadge" data-tone="accent">code = L L R R R R</i>
+      </div>
+      <svg class="g11-svg tc-svg" id="tcLeftSvg" viewBox="0 0 280 248" role="img" aria-labelledby="tcLeftSvgTitle tcLeftSvgDesc">
+        <title id="tcLeftSvgTitle">Directed spanning path 7-2-3-6-4-1-0-5 on convex 8-gon realizing turning code LLRRRR</title>
+        <desc id="tcLeftSvgDesc">Counterclockwise 8-gon with vertices 0 through 7 showing directed path 7 to 2 to 3 to 6 to 4 to 1 to 0 to 5, with Left turns at vertices 2 and 3 and Right turns at vertices 6, 4, 1, and 0.</desc>
+        <polygon class="km-ring-poly" points="140,40 79,65 54,126 79,187 140,212 201,187 226,126 201,65"/>
+        <g aria-hidden="true">
+          <polyline class="tc-path-main" points="201,65 54,126 79,187 226,126 140,212 79,65 140,40 201,187"/>
+          <g class="km-v" data-hi="copper"><circle cx="140" cy="40" r="13"/><text x="140" y="40">0R</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="79" cy="65" r="13"/><text x="79" y="65">1R</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="54" cy="126" r="13"/><text x="54" y="126">2L</text></g>
+          <g class="km-v" data-hi="accent"><circle cx="79" cy="187" r="13"/><text x="79" y="187">3L</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="140" cy="212" r="13"/><text x="140" y="212">4R</text></g>
+          <g class="km-v"><circle cx="201" cy="187" r="13"/><text x="201" y="187">5E</text></g>
+          <g class="km-v" data-hi="copper"><circle cx="226" cy="126" r="13"/><text x="226" y="126">6R</text></g>
+          <g class="km-v"><circle cx="201" cy="65" r="13"/><text x="201" y="65">7S</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="km-panel tc-panel">
+      <div class="km-panel-head">
+        <span id="tcRightTitle">Edge partition &amp; turn sequence</span>
+        <i id="tcRightBadge" data-tone="accent">28 / 28 edges disjoint</i>
+      </div>
+      <svg class="g11-svg tc-svg" id="tcRightSvg" viewBox="0 0 280 248" role="img" aria-labelledby="tcRightSvgTitle tcRightSvgDesc">
+        <title id="tcRightSvgTitle">Four edge-disjoint LLRRRR spanning paths partitioning all 28 edges of convex 8-gon</title>
+        <desc id="tcRightSvgDesc">Overlay of all four C-I-C paths P1 through P4 covering every chord and boundary edge of the 8-gon once, paired with the six-step turn sequence L, L, R, R, R, R.</desc>
+        <text class="pc-rail-lbl" x="14" y="20">4 spanning paths x 7 edges = 28 edges</text>
+        <g aria-hidden="true">
+          <g class="a289-row" data-state="ok"><rect x="12" y="28" width="256" height="28"/><text x="20" y="42">P1: 7-&gt;2-&gt;3-&gt;6-&gt;4-&gt;1-&gt;0-&gt;5</text><text class="a289-r" x="262" y="42">LLRRRR</text></g>
+          <g class="a289-row" data-state="tail"><rect x="12" y="62" width="256" height="28"/><text x="20" y="76">P2: 4-&gt;0-&gt;3-&gt;7-&gt;5-&gt;2-&gt;1-&gt;6</text><text class="a289-r" x="262" y="76">LLRRRR</text></g>
+          <g class="a289-row" data-state="tail"><rect x="12" y="96" width="256" height="28"/><text x="20" y="110">P3: 1-&gt;5-&gt;6-&gt;2-&gt;0-&gt;7-&gt;4-&gt;3</text><text class="a289-r" x="262" y="110">LLRRRR</text></g>
+          <g class="a289-row" data-state="tail"><rect x="12" y="130" width="256" height="28"/><text x="20" y="144">P4: 2-&gt;4-&gt;5-&gt;3-&gt;1-&gt;7-&gt;6-&gt;0</text><text class="a289-r" x="262" y="144">LLRRRR</text></g>
+        </g>
+        <line class="pc-sep" x1="14" y1="170" x2="266" y2="170"/>
+        <text class="pc-rail-lbl" x="14" y="188">Interior turn badges along P1 (6 turns)</text>
+        <g aria-hidden="true">
+          <g class="pc-box" data-state="ok"><rect x="14" y="198" width="38" height="32"/><text x="33" y="214">2:L</text></g>
+          <g class="pc-box" data-state="ok"><rect x="57" y="198" width="38" height="32"/><text x="76" y="214">3:L</text></g>
+          <g class="pc-box" data-state="bad"><rect x="100" y="198" width="38" height="32"/><text x="119" y="214">6:R</text></g>
+          <g class="pc-box" data-state="bad"><rect x="143" y="198" width="38" height="32"/><text x="162" y="214">4:R</text></g>
+          <g class="pc-box" data-state="bad"><rect x="186" y="198" width="38" height="32"/><text x="205" y="214">1:R</text></g>
+          <g class="pc-box" data-state="bad"><rect x="229" y="198" width="38" height="32"/><text x="248" y="214">0:R</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <dl class="a355350-inspector tc-inspector" id="tcInspector">
+    <div><dt id="tcK1L">Turning code</dt><dd id="tcK1V">LLRRRR (switches = 1)</dd></div>
+    <div><dt id="tcK2L">Edge partition</dt><dd id="tcK2V">28 / 28 edges (4 paths)</dd></div>
+    <div><dt id="tcK3L">Symmetry class</dt><dd id="tcK3V">Non-rotational C-I-C</dd></div>
+    <div><dt id="tcK4L">Lean theorem</dt><dd id="tcK4V"><code>single_switch_convex_decomp_eight</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="tcDetL">Two-arc C-I-C turn decoupling &amp; convex decomposition check</dt>
+      <dd id="tcDetV">On convex K<sub>8</sub>, single-switch code LLRRRR cannot arise from cyclic shifts of one starter path or Walecki relabeling, yet splicing two disjoint boundary arcs decouples consecutive turns so four non-rotational LLRRRR paths partition all 28 edges. Switch to <strong>Walsh symmetry vs n = 8 witness</strong> above to compare n &le; 7 exact symmetry against the 8-point integer configuration <code>witnessS8</code> (72 LRLRLR vs. 68 RLRLRL paths).</dd>
+    </div>
+  </dl>
+  <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+  <div class="a278847-strip-wrap tc-strip-wrap">
+    <table class="a278847-strip tc-strip" id="tcStaticTable" aria-label="Turning-code convex decomposition censuses, Walsh symmetry thresholds, and universal general-position bounds">
+      <thead>
+        <tr><th scope="col">Regime</th><th scope="col">n</th><th scope="col">Codes (2<sup>n-2</sup>)</th><th scope="col">Convex K<sub>n</sub> decomp</th><th scope="col">Walsh comp/rev</th><th scope="col">4-block vs 1-anchor GP cap</th></tr>
+      </thead>
+      <tbody id="tcSeqBody">
+        <tr data-tc-row="4"><td>Convex K<sub>4</sub></td><td>4</td><td>4</td><td>4 / 4 (all codes)</td><td>exact =</td><td>12 vs 12</td></tr>
+        <tr data-tc-row="6"><td>Convex K<sub>6</sub> (2 mod 4)</td><td>6</td><td>16</td><td>10 / 16 (switches != 2)</td><td>exact =</td><td>150 &lt; 180 (4-block wins)</td></tr>
+        <tr data-tc-row="7"><td>Walsh frontier</td><td>7</td><td>32</td><td>odd n (84n log cover)</td><td>exact = (all GP)</td><td>840 &gt; 630 (1-anchor wins)</td></tr>
+        <tr data-tc-row="8" data-current="true"><td>K<sub>8</sub> &amp; witnessS8</td><td>8</td><td>64</td><td>44 / 64 (32 non-cyclic)</td><td>72 != 68 on witnessS8</td><td>4,200 &lt; 5,040 (4-block wins)</td></tr>
+        <tr data-tc-row="10"><td>Even block step</td><td>10</td><td>256</td><td>LL..RR + odd-m + O(n log n)</td><td>asymmetric in GP</td><td>157,500 &lt; 226,800</td></tr>
+        <tr data-tc-row="14"><td>All n &gt;= 12 regime</td><td>14</td><td>4,096</td><td>O(n log n) cover all 4,096</td><td>asymmetric in GP</td><td>788,287,500 &lt; 1,362,160,800</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g11-legend tc-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>Left turn L (orient2D &gt; 0) / active path</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>Right turn R (orient2D &lt; 0) / obstructed or 1-anchor cap</span>
+    <span><i class="g11-swatch a355350-sw-base"></i>Start / End endpoints (S, E) &amp; companion paths</span>
+  </div>
+  <figcaption>Planar turning-code explorer for Anti&cacute;, Elashmawi, Gli&scaron;i&cacute;, Saghafian, Tkadlec, and Wenk (<code>arXiv:2612.11185</code>): inspect convex K<sub>6</sub> and K<sub>8</sub> spanning-path decompositions (including K<sub>6</sub> LLRR antipodal terraces, K<sub>8</sub> non-rotational LLRRRR C-I-C paths, and the K<sub>6</sub> switches = 2 obstruction LRRL), test exact n = 7 Walsh&ndash;Fourier complement equality against the 8-point integer configuration <code>witnessS8</code> (72 LRLRLR vs. 68 RLRLRL), and compare the computer-free 4-block general-position upper bound against Theorem 1.3&rsquo;s 1-anchor pairing bound.</figcaption>
+</figure>
