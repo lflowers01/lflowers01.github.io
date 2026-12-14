@@ -1024,10 +1024,12 @@ class SiteTests(unittest.TestCase):
         main_body = a377_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (verification in progress)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertNotIn('verification in progress', main_body)
         self.assertNotIn('Mechanical preflight passed', main_body)
         a377_entry = proofs_html.split('id="oeis-a377979"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (verification in progress)', a377_entry)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', a377_entry)
+        self.assertNotIn('verification in progress', a377_entry)
         self.assertNotIn('Mechanical preflight passed', a377_entry)
         self.assertNotIn('Registered on Palomar', a377_entry)
         self.assertNotIn('PALOMAR-', a377_entry)

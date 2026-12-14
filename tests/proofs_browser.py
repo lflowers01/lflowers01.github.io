@@ -585,7 +585,8 @@ async def run_checks(base_url: str):
         a377_text = await page.locator("main").inner_text()
         assert "@" not in a377_text
         assert "Peter Bala" in a377_text
-        assert "Submitted to Palomar (verification in progress)" in a377_text
+        assert "Submitted to Palomar (review complete; registration pending)" in a377_text
+        assert "verification in progress" not in a377_text
         assert "Mechanical preflight passed" not in a377_text
         assert "Registered on Palomar" not in a377_text
         assert "12 comparator-audited declarations" in a377_text
