@@ -1,0 +1,109 @@
+<figure id="a289315-workbench" class="g11-workbench a289-workbench">
+  <noscript><style>#a289315-workbench [data-a289-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="a289StateOut">q = 4 (OEIS A289315) / CF1 depth n = 2 : P<sub>3</sub> / Q<sub>3</sub> = (1 - 9X) / (1 - 12X)</span>
+    <span class="g11-verdict" id="a289VerdictOut" data-valid="true">Matches F<sub>4</sub>(X) for d &lt;= 2; CF1 = CF2 contraction; rem +1,620 X<sup>3</sup></span>
+  </div>
+  <div class="a289-controls" data-a289-js>
+    <div class="tools-filters a289-modes" role="group" aria-label="Continued fraction or Hankel view">
+      <button type="button" data-a289-mode="cf1" aria-pressed="true"><span>CF1 pure S-fraction</span></button>
+      <button type="button" data-a289-mode="cf2" aria-pressed="false"><span>CF2 headed S-fraction</span></button>
+      <button type="button" data-a289-mode="hankel" aria-pressed="false"><span>Hankel L D L<sup>T</sup> (m = 1..4)</span></button>
+    </div>
+    <div class="a289-subrows">
+      <div class="tools-filters a289-qs" role="group" aria-label="Parameter q specialization">
+        <button type="button" data-a289-q="4" aria-pressed="true">q = 4 (A289315)</button>
+        <button type="button" data-a289-q="3" aria-pressed="false">q = 3 (A289314)</button>
+        <button type="button" data-a289-q="2" aria-pressed="false">q = 2 (A005321)</button>
+        <button type="button" data-a289-q="1" aria-pressed="false">q = 1</button>
+        <button type="button" data-a289-q="0" aria-pressed="false">q = 0</button>
+        <button type="button" data-a289-q="-1" aria-pressed="false">q = -1</button>
+      </div>
+      <div class="nnm-toggles a289-depths" id="a289Depths" role="group" aria-label="Truncation depth n or Hankel order m">
+        <button type="button" class="nnm-pill a289-pill" data-a289-n="0" aria-pressed="false">n = 0</button>
+        <button type="button" class="nnm-pill a289-pill" data-a289-n="1" aria-pressed="false">n = 1</button>
+        <button type="button" class="nnm-pill a289-pill" data-a289-n="2" aria-pressed="true">n = 2</button>
+        <button type="button" class="nnm-pill a289-pill" data-a289-n="3" aria-pressed="false">n = 3</button>
+        <button type="button" class="nnm-pill a289-pill" data-a289-n="4" aria-pressed="false">n = 4</button>
+      </div>
+    </div>
+  </div>
+  <div class="km-stage a289-stage">
+    <div class="km-panel a289-panel">
+      <div class="km-panel-head">
+        <span id="a289LeftTitle">CF1 staircase (depth n = 2)</span>
+        <i id="a289LeftBadge" data-tone="accent">CF1 = CF2 at n = 2</i>
+      </div>
+      <svg class="g11-svg a289-svg" id="a289LadderSvg" viewBox="0 0 280 236" role="img" aria-labelledby="a289LadderTitle a289LadderDesc">
+        <title id="a289LadderTitle">Stieltjes continued fraction CF1 staircase at q = 4 truncated at depth n = 2</title>
+        <desc id="a289LadderDesc">Nested fraction 1 / (1 - 3X / (1 - 9X)) with active numerators c1 = 3 and c2 = 9, truncated tail c3 = 60, and rational continuant (1 - 9X) / (1 - 12X).</desc>
+        <text class="pc-rail-lbl" x="14" y="20">Active partial numerators (q = 4)</text>
+        <g aria-hidden="true">
+          <g class="a289-step" data-state="on"><rect x="14" y="30" width="214" height="26"/><text x="22" y="43">m=1 : 1 / (1 - 3X * G2)</text><text class="a289-r" x="220" y="43">c1=3</text></g>
+          <line class="a289-link" x1="34" y1="56" x2="34" y2="66"/>
+          <g class="a289-step" data-state="on"><rect x="26" y="66" width="214" height="26"/><text x="34" y="79">m=2 : 1 / (1 - 9X * G3)</text><text class="a289-r" x="232" y="79">c2=9</text></g>
+          <line class="a289-link a289-link-cut" x1="46" y1="92" x2="46" y2="102"/>
+          <g class="a289-step" data-state="cut"><rect x="38" y="102" width="214" height="26"/><text x="46" y="115">m=3 : tail G3 -&gt; 1 (cut)</text><text class="a289-r" x="244" y="115">c3=60</text></g>
+          <g class="a289-step" data-state="cut"><rect x="50" y="134" width="214" height="24"/><text x="58" y="146">m=4 : omitted</text><text class="a289-r" x="256" y="146">c4=225</text></g>
+        </g>
+        <line class="pc-sep" x1="14" y1="170" x2="266" y2="170"/>
+        <text class="pc-rail-lbl" x="14" y="188">Continuants P3(X) / Q3(X) (Q3(0) = 1)</text>
+        <text class="a289-poly" x="14" y="208">P3 = 1 - 9X</text>
+        <text class="a289-poly" x="14" y="226">Q3 = 1 - 12X</text>
+      </svg>
+    </div>
+    <div class="km-panel a289-panel">
+      <div class="km-panel-head">
+        <span id="a289RightTitle">Stabilization &amp; remainder (d = 0..5)</span>
+        <i id="a289RightBadge" data-tone="accent">exact for d &lt;= 2</i>
+      </div>
+      <svg class="g11-svg a289-svg" id="a289SeriesSvg" viewBox="0 0 280 236" role="img" aria-labelledby="a289SeriesTitle a289SeriesDesc">
+        <title id="a289SeriesTitle">Power series coefficients of F4(X) compared with depth-2 convergent through degree 5</title>
+        <desc id="a289SeriesDesc">Degrees 0, 1, 2 match 1, 3, 36 exactly; degree 3 shifts from 432 to 2,052 with remainder +1,620 = 3 * 9 * 60.</desc>
+        <text class="pc-rail-lbl" x="14" y="20">d   target a(d)      trunc[d]    status</text>
+        <g aria-hidden="true">
+          <g class="a289-row" data-state="ok"><rect x="12" y="28" width="256" height="24"/><text x="20" y="40">X0  1</text><text x="152" y="40">1</text><text class="a289-r" x="262" y="40">exact</text></g>
+          <g class="a289-row" data-state="ok"><rect x="12" y="56" width="256" height="24"/><text x="20" y="68">X1  3</text><text x="152" y="68">3</text><text class="a289-r" x="262" y="68">exact</text></g>
+          <g class="a289-row" data-state="ok"><rect x="12" y="84" width="256" height="24"/><text x="20" y="96">X2  36</text><text x="152" y="96">36</text><text class="a289-r" x="262" y="96">exact</text></g>
+          <g class="a289-row" data-state="rem"><rect x="12" y="112" width="256" height="24"/><text x="20" y="124">X3  2,052</text><text x="152" y="124">432</text><text class="a289-r" x="262" y="124">+1,620</text></g>
+          <g class="a289-row" data-state="tail"><rect x="12" y="140" width="256" height="24"/><text x="20" y="152">X4  505,764</text><text x="152" y="152">5,184</text><text class="a289-r" x="262" y="152">d &gt; n+1</text></g>
+          <g class="a289-row" data-state="tail"><rect x="12" y="168" width="256" height="24"/><text x="20" y="180">X5  511,718,148</text><text x="152" y="180">62,208</text><text class="a289-r" x="262" y="180">d &gt; n+1</text></g>
+        </g>
+        <line class="pc-sep" x1="14" y1="200" x2="266" y2="200"/>
+        <text class="a289-poly" x="14" y="220">[X3](F4*Q3 - P3) = 3*9*60 = +1,620</text>
+      </svg>
+    </div>
+  </div>
+  <dl class="a355350-inspector a289-inspector" id="a289Inspector">
+    <div><dt id="a289K1L">Stabilized deg</dt><dd id="a289K1V">d &lt;= 2 (3 coeffs)</dd></div>
+    <div><dt id="a289K2L">Lead remainder</dt><dd id="a289K2V">+1,620 at X<sup>3</sup></dd></div>
+    <div><dt id="a289K3L">Hankel det H<sub>3</sub>(4)</dt><dd id="a289K3V">9,841,500</dd></div>
+    <div><dt id="a289K4L">Lean theorem</dt><dd id="a289K4V"><code>bala_cf1_parametric</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="a289DetL">Continuant remainder, CF1 = CF2 contraction &amp; Hankel check</dt>
+      <dd id="a289DetV">At q = 4 (OEIS A289315) and even depth n = 2, both CF1 and CF2 contract to P<sub>3</sub>(X) / Q<sub>3</sub>(X) = (1 &minus; 9X) / (1 &minus; 12X) = 1 + 3X + 36X<sup>2</sup> + 432X<sup>3</sup> + &hellip;, matching F<sub>4</sub>(X) through degree 2 while the degree-3 remainder is F<sub>4</sub>(X)(1 &minus; 12X) &minus; (1 &minus; 9X) = (2,052 &minus; 432)X<sup>3</sup> + O(X<sup>4</sup>) = +c<sub>1</sub>c<sub>2</sub>c<sub>3</sub> X<sup>3</sup> = +d<sub>0</sub>d<sub>1</sub>d<sub>2</sub> X<sup>3</sup> = +1,620 X<sup>3</sup>. Switch to <strong>CF2</strong>, <strong>Hankel L D L<sup>T</sup></strong>, or degenerate <strong>q &isin; {1, 0, &minus;1}</strong> above.</dd>
+    </div>
+  </dl>
+  <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+  <div class="a278847-strip-wrap a289-strip-wrap">
+    <table class="a278847-strip a289-strip" id="a289StaticTable" aria-label="Generalized q-Fishburn sequences, Bala continued-fraction numerators, and Hankel determinants across q = -1 through 4">
+      <thead>
+        <tr><th scope="col">q</th><th scope="col">Series / OEIS</th><th scope="col">a<sub>q</sub>(0..4)</th><th scope="col">CF1 c<sub>1</sub>..c<sub>4</sub></th><th scope="col">CF2 d<sub>0</sub>..d<sub>3</sub></th><th scope="col">det H<sub>3</sub>(q)</th></tr>
+      </thead>
+      <tbody id="a289SeqBody">
+        <tr data-a289-row="-1"><td>-1</td><td>(1 - 4X)/(1 - 2X)</td><td>1, -2, -4, -8, -16</td><td>-2, 4, 0, 0</td><td>-2, 2, 0, 0</td><td>0 (rank 2)</td></tr>
+        <tr data-a289-row="0"><td>0</td><td>1 - X</td><td>1, -1, 0, 0, 0</td><td>-1, 1, 0, 1</td><td>-1, 0, 1, 0</td><td>0 (rank 2)</td></tr>
+        <tr data-a289-row="1"><td>1</td><td>1</td><td>1, 0, 0, 0, 0</td><td>0, 0, 0, 0</td><td>0, 0, 0, 0</td><td>0 (rank 1)</td></tr>
+        <tr data-a289-row="2"><td>2</td><td>A005321 (prim. 0-1)</td><td>1, 1, 2, 10, 122</td><td>1, 1, 6, 9</td><td>1, 2, 3, 12</td><td>54</td></tr>
+        <tr data-a289-row="3"><td>3</td><td>A289314 ({0,1,2})</td><td>1, 2, 12, 264, 19,632</td><td>2, 4, 24, 64</td><td>2, 6, 16, 72</td><td>98,304</td></tr>
+        <tr data-a289-row="4" data-current="true"><td>4</td><td>A289315 ({0..3})</td><td>1, 3, 36, 2,052, 505,764</td><td>3, 9, 60, 225</td><td>3, 12, 45, 240</td><td>9,841,500</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g11-legend a289-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>Stabilized coefficient / active CF step</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>Lead X<sup>n+1</sup> remainder / truncated tail</span>
+    <span><i class="g11-swatch a355350-sw-base"></i>Higher-order series tail (d &gt; n + 1)</span>
+  </div>
+  <figcaption>Stieltjes continued-fraction convergent and Hankel explorer for Peter Bala&rsquo;s 2017 conjectures on OEIS A289315 (q = 4), A289314 (q = 3), and A005321 (q = 2, primitive (0, 1) Fishburn matrices) plus rational boundary specializations q &isin; {1, 0, &minus;1}: compare CF1 and CF2 continuants P<sub>n+1</sub> / Q<sub>n+1</sub>, degree-n stabilization, exact remainder products, and Rogers&ndash;Stieltjes L D L<sup>T</sup> Hankel determinants.</figcaption>
+</figure>

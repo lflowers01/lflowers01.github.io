@@ -44,6 +44,8 @@ async def run_checks(base_url: str):
         assert "Ordered Non-Nested Matching Ramsey Numbers" in catalog_text
         assert "Scoring Rule Weak-Order Ranges" in catalog_text
         assert "OEIS A161800" in catalog_text
+        assert "OEIS A289315" in catalog_text
+        assert "Mechanical preflight passed (Palomar submission pending)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "Submitted to Palomar (intake in progress)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
@@ -356,7 +358,7 @@ async def run_checks(base_url: str):
         assert "@" not in pc_text
         assert "Solomon W. Golomb" in pc_text
         assert "Herbert Taylor" in pc_text
-        assert "Submitted to Palomar (review pending)" in pc_text
+        assert "Submitted to Palomar (registration pending)" in pc_text
         assert "Registered on Palomar" not in pc_text
         assert "7 comparator-audited declarations" in pc_text
         await page.locator(".proof-decls details summary").click()
@@ -397,7 +399,8 @@ async def run_checks(base_url: str):
         cw_text = await page.locator("main").inner_text()
         assert "@" not in cw_text
         assert "Ajit A. Diwan" in cw_text
-        assert "Submitted to Palomar (review in progress)" in cw_text
+        assert "Mechanical preflight passed (Palomar submission pending)" in cw_text
+        assert "Submitted to Palomar" not in cw_text
         assert "Registered on Palomar" not in cw_text
         assert "6 comparator-audited declarations" in cw_text
         await page.locator(".proof-decls details summary").click()
@@ -429,8 +432,49 @@ async def run_checks(base_url: str):
         assert "0 of 7" in (await page.locator("#cwK1V").inner_text())
         assert "m0 = (1, 1, 2, 1, 1)" in (await page.locator("#cwK3V").inner_text())
 
+        # 2i. Navigate into oeis-a289315 proof page and exercise Stieltjes CF & Hankel explorer
+        await page.goto(base_url + "/projects/oeis-a289315")
+        await page.evaluate("document.fonts.ready")
+        a289_text = await page.locator("main").inner_text()
+        assert "@" not in a289_text
+        assert "Peter Bala" in a289_text
+        assert "Mechanical preflight passed (Palomar submission pending)" in a289_text
+        assert "Submitted to Palomar" not in a289_text
+        assert "Registered on Palomar" not in a289_text
+        assert "9 comparator-audited declarations" in a289_text
+        await page.locator(".proof-decls details summary").click()
+        assert "OeisA289315.fishburn_hankel_det" in (await page.locator("main").inner_text())
+
+        # Default q=4, CF1, depth n=2: +1,620 lead remainder, det H_3(4) = 9,841,500
+        assert await page.locator("#a289VerdictOut").get_attribute("data-valid") == "true"
+        assert "+1,620" in (await page.locator("#a289K2V").inner_text())
+        assert "9,841,500" in (await page.locator("#a289K3V").inner_text())
+
+        # Switch to CF2 at n=2 (even contraction matches CF1) then n=1 (+36 remainder)
+        await page.locator('[data-a289-mode="cf2"]').click()
+        assert "+1,620" in (await page.locator("#a289K2V").inner_text())
+        await page.locator('[data-a289-n="1"]').click()
+        assert "+36" in (await page.locator("#a289K2V").inner_text())
+
+        # Switch to q=2 (A005321): det H_3(2) = 54, and q=0 at n=2: 0 remainder
+        await page.locator('[data-a289-q="2"]').click()
+        assert "54" in (await page.locator("#a289K3V").inner_text())
+        await page.locator('[data-a289-q="0"]').click()
+        await page.locator('[data-a289-n="2"]').click()
+        assert "+0" in (await page.locator("#a289K2V").inner_text())
+
+        # Switch to Hankel L D L^T mode at q=4, m=3 -> 9,841,500, ArrowRight -> m=4
+        await page.locator('[data-a289-q="4"]').click()
+        await page.locator('[data-a289-mode="hankel"]').click()
+        await page.locator('[data-a289-n="3"]').click()
+        assert "9,841,500" in (await page.locator("#a289K3V").inner_text())
+        m3_btn = page.locator('#a289Depths [data-a289-n="3"]')
+        await m3_btn.focus()
+        await page.keyboard.press("ArrowRight")
+        assert "4 x 4" in (await page.locator("#a289K1V").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
+        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -474,6 +518,11 @@ async def run_checks(base_url: str):
         assert await nojs.locator("#cwSideSvg").is_visible()
         assert await nojs.locator("#cwStaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/cycles-weight-divisible-by-3.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/oeis-a289315")
+        assert await nojs.locator("#a289LadderSvg").is_visible()
+        assert await nojs.locator("#a289SeriesSvg").is_visible()
+        assert await nojs.locator("#a289StaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/oeis-a289315.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

@@ -702,3 +702,26 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .cw-strip th:nth-child(4),.cw-strip td:nth-child(4){text-align:right}
 .cw-legend{margin:10px 0 12px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.cw-pill{transition:none}}
+
+/* OEIS A289315 Bala Stieltjes Continued-Fraction & Hankel Explorer (/projects/oeis-a289315). */
+.a289-controls{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.a289-modes,.a289-qs{margin:0;gap:0 10px}
+.a289-modes button,.a289-qs button{font-size:12px;padding-inline:6px;min-width:44px}
+.a289-subrows{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}
+.a289-depths{padding-top:0}
+.a289-pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.a289-svg{margin:0}
+.a289-link{stroke:var(--accent);stroke-width:1.5}
+.a289-link-cut{stroke:var(--copper);stroke-dasharray:3 2.5}
+.a289-step rect,.a289-row rect{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.a289-step[data-state="on"] rect,.a289-row[data-state="ok"] rect{stroke:color-mix(in srgb,var(--accent) 62%,var(--line));fill:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.a289-step[data-state="cut"] rect{stroke:var(--line);stroke-dasharray:3 2.5;fill:var(--bg)}
+.a289-row[data-state="rem"] rect{stroke:var(--copper);stroke-width:1.6;fill:color-mix(in srgb,var(--copper) 16%,var(--surface))}
+.a289-step text,.a289-row text,.a289-poly{font:10.5px/1 Departure,monospace;fill:var(--ink);dominant-baseline:central;pointer-events:none}
+.a289-step[data-state="cut"] text,.a289-row[data-state="tail"] text{fill:var(--soft)}
+.a289-r{text-anchor:end}
+.a289-step[data-state="on"] .a289-r,.a289-row[data-state="ok"] .a289-r{fill:var(--accent)}
+.a289-row[data-state="rem"] .a289-r{fill:var(--copper)}
+.a289-strip th:nth-child(6),.a289-strip td:nth-child(6){text-align:right}
+.a289-legend{margin:10px 0 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.a289-pill{transition:none}}
