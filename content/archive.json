@@ -13,7 +13,7 @@
   {
     "id": "weather-balloon-camera",
     "title": "High-Altitude Weather Balloon Camera System",
-    "period": "Started October 2025 · Engineering III–IV / E-Tech Club",
+    "period": "Started October 2025 · Engineering III-IV / E-Tech Club",
     "summary": "A Raspberry Pi camera payload developed around power, weight, and recording reliability.",
     "paragraphs": [
       "I developed a camera-system prototype for a school weather-balloon payload. The design targeted long recording sessions within a four-pound payload limit, using incremental image capture rather than high-frame-rate video to reduce power and storage demands.",
@@ -66,7 +66,7 @@
   },
   {
     "id": "phoenix-robotics-2023",
-    "title": "Phoenix Robotics — 2023 Season Code",
+    "title": "Phoenix Robotics: 2023 Season Code",
     "period": "2023 · FIRST Robotics Competition",
     "summary": "Competition robot software from my time as lead programmer for Team 6833.",
     "paragraphs": [

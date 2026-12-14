@@ -192,7 +192,7 @@ if (dap) {
     document.getElementById('music-artist').href = tracks[current].url;
     document.getElementById('music-index').textContent = `${String(current + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`;
     document.getElementById('music-time').textContent = '0:00';
-    document.getElementById('music-duration').textContent = '—:—';
+    document.getElementById('music-duration').textContent = '--:--';
     duration = 0; lastPosition = 0; seek.value = 0; seek.disabled = true;
   }
   function loadApi() {
