@@ -59,6 +59,11 @@ async def run_checks(base_url: str):
         # 2. Top disclosure + initial 2027 Central state + 4 SVG horizon curves
         assert await page.locator(".proof-disclosure").is_visible()
         assert "Gemini 4 Carbon" in (await page.locator(".proof-disclosure").inner_text())
+        repo_link = page.locator('.proof-disclosure > a[href="https://github.com/lflowers01/fifty-years-out"]')
+        assert await repo_link.is_visible()
+        repo_box = await repo_link.bounding_box()
+        assert repo_box["height"] >= 44, repo_box
+        assert await page.locator('.prose a[href="https://github.com/lflowers01/fifty-years-out"]').count() >= 2
         wb = page.locator("#forecast-workbench")
         assert await wb.is_visible()
         assert await page.locator("#horizonSvg path[data-series]").count() == 4

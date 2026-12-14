@@ -24,3 +24,5 @@ Late-2026 GPU racks burn more than 85% of their inference energy hauling weights
 ## What stays scarce in 2076
 
 Across all fifty years, raw cognitive throughput trends toward tap water. What refuses to commoditize are **physical energy, land and atoms**, **cryptographic and institutional truth** (hardware-attested enclaves vs. the open web's Liar's Dividend), **human fiduciary accountability**, and **deliberate unassisted mastery and real relationships**. Use the scrubber, scenario toggles, decade tabs, or search box above to inspect any year's falsifiable signal.
+
+The organized research dossiers, standalone Python simulations, and 2027–2076 datasets from the 8-hour forecast run are open-source at [`lflowers01/fifty-years-out`](https://github.com/lflowers01/fifty-years-out) on GitHub—updated every quarter by an AI research pass and open to verified community pull requests.

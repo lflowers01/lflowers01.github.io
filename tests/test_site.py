@@ -1214,6 +1214,9 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/notes/" aria-current="page"', note_html)
         self.assertIn("Gemini 4 Carbon", note_html)
         self.assertIn("orchestrated by Lucas Flowers", note_html)
+        self.assertIn('href="https://github.com/lflowers01/fifty-years-out" target="_blank" rel="noopener"', note_html)
+        self.assertIn("updated quarterly", note_html)
+        self.assertIn("verified community pull requests", note_html)
         self.assertIn('id="forecast-workbench"', note_html)
         for scenario, pct in (("central", "77.3%"), ("agi", "13.7%"), ("stall", "9.0%")):
             self.assertIn(f'data-scenario="{scenario}"', note_html)
