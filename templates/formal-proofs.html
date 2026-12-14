@@ -4,9 +4,27 @@
     <p>Every published theorem is kernel-checked from scratch against Mathlib under strict <code>leanchecker</code>, <code>leanprover/comparator</code>, prior-art, and editorial review gates, with zero <code>sorry</code>, zero <code>native_decide</code>, and only Lean&rsquo;s three foundational axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
     <a href="https://github.com/leanprover/comparator">Audited with leanprover/comparator <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
   </aside>
-  {{entries}}
+  <div class="proofs-toolbar" data-proofs-toolbar hidden>
+    <div class="proofs-toolbar-top">
+      <div class="proofs-jump-wrap">
+        <label class="sr-only" for="proofs-jump">Jump to a proof</label>
+        <select id="proofs-jump" class="proofs-jump" data-proofs-jump>
+          <option value="">Jump to a proof&hellip;</option>
+          {{jump-options}}
+        </select>
+        <span class="proofs-count" data-proofs-count>{{total}} results</span>
+      </div>
+      <button type="button" class="proofs-expand-btn" data-proofs-expand aria-expanded="false">Expand all</button>
+    </div>
+    <div class="tools-filters proofs-filters" role="group" aria-label="Filter proofs by area or status">{{filters}}</div>
+  </div>
+  <div class="sr-only" role="status" aria-live="polite" data-proofs-announcement></div>
+  <div class="proofs-ledger" data-proofs-ledger>
+    {{entries}}
+  </div>
   <div class="tools-end tool-actions">
     <a href="https://palomar-registry.org/">Palomar Formalization Registry <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
     <a href="https://github.com/lflowers01">GitHub <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
   </div>
 </div>
+<script src="/assets/formal-proofs.js" defer></script>

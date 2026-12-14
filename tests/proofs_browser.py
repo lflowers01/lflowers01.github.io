@@ -38,6 +38,50 @@ async def run_checks(base_url: str):
         await page.wait_for_url(base_url + "/projects/formal-proofs")
         await page.evaluate("document.fonts.ready")
 
+        # 1a. Compact collapsed initial state: toolbar visible, all drawers closed, ~75-85% shorter than expanded
+        assert await page.locator("[data-proofs-toolbar]").is_visible()
+        total_entries = await page.locator(".proof-entry").count()
+        assert total_entries >= 12
+        assert await page.locator(".proof-entry > details.proof-entry-drawer[open]").count() == 0
+        collapsed_main_box = await page.locator("main").bounding_box()
+        assert collapsed_main_box["height"] < 1900, collapsed_main_box
+        first_row_box = await page.locator(".proof-entry").first.bounding_box()
+        assert 60 <= first_row_box["height"] <= 96, first_row_box
+
+        # 1b. Individual <summary> drawer toggle
+        first_drawer = page.locator(".proof-entry > details.proof-entry-drawer").first
+        await first_drawer.locator("> summary").click()
+        assert await first_drawer.evaluate("d => d.open")
+        assert await first_drawer.locator(".proof-details").is_visible()
+        await first_drawer.locator("> summary").click()
+        assert not await first_drawer.evaluate("d => d.open")
+
+        # 1c. Area & Registered filter pills + live count
+        await page.locator('[data-proof-filter="Number theory"]').click()
+        nt_visible = await page.locator(".proof-entry:visible").count()
+        assert nt_visible >= 4
+        assert f"{nt_visible} of {total_entries} shown" == (await page.locator("[data-proofs-count]").inner_text())
+        await page.locator('[data-proof-filter="registered"]').click()
+        reg_visible = await page.locator(".proof-entry:visible").count()
+        assert reg_visible >= 1
+        assert await page.locator("#wowii-399c").is_visible()
+
+        # 1d. Quick-jump <select> resets active filter if needed, scrolls, opens drawer, and focuses summary
+        await page.locator("#proofs-jump").select_option("oeis-a377979")
+        assert await page.locator("#oeis-a377979").is_visible()
+        assert await page.locator("#oeis-a377979 > details.proof-entry-drawer").evaluate("d => d.open")
+        assert await page.evaluate("document.activeElement === document.querySelector('#oeis-a377979 > details.proof-entry-drawer > summary')")
+        await page.evaluate("window.scrollTo(0, 0)")
+
+        # 1e. Expand all -> verify full catalog text, no dates on card tops, and height reduction -> Collapse all
+        expand_btn = page.locator("[data-proofs-expand]")
+        await expand_btn.click()
+        assert await expand_btn.get_attribute("aria-expanded") == "true"
+        assert (await expand_btn.inner_text()) == "Collapse all"
+        assert await page.locator(".proof-entry > details.proof-entry-drawer[open]").count() == total_entries
+        expanded_main_box = await page.locator("main").bounding_box()
+        assert collapsed_main_box["height"] < expanded_main_box["height"] * 0.35, (collapsed_main_box["height"], expanded_main_box["height"])
+
         catalog_text = await page.locator("main").inner_text()
         assert "@" not in catalog_text
         assert "OEIS A355350" in catalog_text
@@ -49,7 +93,6 @@ async def run_checks(base_url: str):
         assert "Mechanical preflight passed (Palomar submission pending)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "Submitted to Palomar (intake in progress)" in catalog_text
-        assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Kalai\u2013Meagher Polygon Triangulations" in catalog_text
@@ -66,6 +109,10 @@ async def run_checks(base_url: str):
         assert "10.5281/zenodo.25149401" in catalog_text
         assert "PR #10437 open (under review)" in catalog_text
         assert "Registration pending" in catalog_text
+
+        await expand_btn.click()
+        assert await expand_btn.get_attribute("aria-expanded") == "false"
+        assert await page.locator(".proof-entry > details.proof-entry-drawer[open]").count() == 0
 
         # Catalog heading hover stays --ink, uses a 1px underline, and suppresses reading-page h2::after
         title_link = page.locator('.proof-entry h2 a.proof-title-link').first
@@ -573,6 +620,12 @@ async def run_checks(base_url: str):
 
         # 4. No-JS resilience
         nojs = await browser.new_page(viewport={"width": 1200, "height": 900}, java_script_enabled=False)
+        await nojs.goto(base_url + "/projects/formal-proofs")
+        assert await nojs.locator("[data-proofs-toolbar]").is_hidden()
+        assert await nojs.locator(".proof-entry h2 a.proof-title-link").count() >= 12
+        nojs_drawer = nojs.locator(".proof-entry > details.proof-entry-drawer").first
+        await nojs_drawer.locator("> summary").click()
+        assert await nojs_drawer.locator(".proof-details").is_visible()
         await nojs.goto(base_url + "/projects/oeis-a278847")
         assert await nojs.locator("#permSeqTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/oeis-a278847.pdf"]').first.is_visible()

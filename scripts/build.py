@@ -253,10 +253,31 @@ def proof_detail_actions(proof):
     return f'<div class="tool-actions proof-actions">{"".join(links)}</div>'
 
 
+DRAWER_CHEVRON = '<svg class="proof-drawer-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1.25L5 4.75L9 1.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>'
+
+
+def proof_compact_status(proof):
+    if proof["palomar_url"]:
+        return "Registered on Palomar"
+    status = proof["palomar_status"]
+    if "Submitted to Palomar" in status:
+        return "Submitted to Palomar"
+    if "Mechanical preflight passed" in status:
+        return "Preflight passed"
+    return status
+
+
 def proof_entry(proof):
     slug = escape(proof["id"])
+    area = escape(proof["area"])
+    is_reg = "true" if proof["palomar_url"] else "false"
     repo = escape(proof["repo"], quote=True)
-    meta_status = "Registered on Palomar" if proof["palomar_url"] else ""
+    meta_status = escape(proof_compact_status(proof))
+    meta_source = f'<span class="proof-meta-source">{escape(proof["source_label"])}</span>' if proof.get("source_label") else ""
+    quick_pdf = (
+        f'<div class="proof-entry-quick"><a class="proof-pdf-pill" href="{escape(proof["pdf"], quote=True)}">Paper (PDF)</a></div>'
+        if proof["pdf"] else ""
+    )
     commit_link = (
         f'<a href="{repo}/tree/{escape(proof["commit"], quote=True)}">Commit {escape(proof["commit"][:7])} {EXT_ICON}</a>'
         if proof["commit"] and not proof.get("release_tag") else ""
@@ -275,20 +296,30 @@ def proof_entry(proof):
         f'<a href="{escape(proof["source_url"], quote=True)}">{escape(proof["source_label"])} {EXT_ICON}</a>'
         if proof.get("source_url") else ""
     )
-    return f'''<article class="tool-entry proof-entry" id="{slug}">
-  <div class="tool-meta"><span class="project-tag">{escape(proof["area"])}</span>{meta_status}</div>
-  <h2><a class="proof-title-link" href="/projects/{slug}.html">{escape(proof["title"])}</a></h2>
-  <p>{escape(proof["summary"])}</p>
-  {proof_glance_dl(proof)}
-  <div class="tool-actions">
-    <a href="/projects/{slug}.html">Read the proof</a>
-    {pdf_link}
-    {palomar_link}
-    {doi_link}
-    {source_link}
-    <a href="{repo}">Repository {EXT_ICON}</a>
-    {commit_link}
+    return f'''<article class="tool-entry proof-entry" id="{slug}" data-proof-area="{escape(proof["area"], quote=True)}" data-proof-registered="{is_reg}">
+  <div class="proof-entry-head">
+    <div class="proof-entry-main">
+      <div class="tool-meta"><span class="project-tag">{area}</span>{meta_source}<span class="proof-meta-status" data-registered="{is_reg}">{meta_status}</span></div>
+      <h2><a class="proof-title-link" href="/projects/{slug}.html">{escape(proof["title"])}</a></h2>
+    </div>
+    {quick_pdf}
   </div>
+  <details class="proof-entry-drawer">
+    <summary><span class="proof-drawer-label">Details &amp; links</span>{DRAWER_CHEVRON}</summary>
+    <div class="proof-drawer-body">
+      <p>{escape(proof["summary"])}</p>
+      {proof_glance_dl(proof)}
+      <div class="tool-actions">
+        <a href="/projects/{slug}.html">Read the proof</a>
+        {pdf_link}
+        {palomar_link}
+        {doi_link}
+        {source_link}
+        <a href="{repo}">Repository {EXT_ICON}</a>
+        {commit_link}
+      </div>
+    </div>
+  </details>
 </article>'''
 
 
@@ -498,7 +529,30 @@ def build():
     proofs_card = project_card(proofs_project, "Browse the proofs")
     page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + proofs_card + "".join(project_card(p, eager=(i == 0)) for i, p in enumerate(standalone_projects)) + archive_list))
     proofs_intro = "Machine-checked mathematics in Lean 4 and Mathlib, with kernel-audited declarations and companion papers."
-    proofs_content = fill(read("templates/formal-proofs.html"), {"entries": "".join(map(proof_entry, site["proofs"]))})
+    proof_total = len(site["proofs"])
+    area_counts = {}
+    for p in site["proofs"]:
+        area_counts[p["area"]] = area_counts.get(p["area"], 0) + 1
+    reg_count = sum(1 for p in site["proofs"] if p["palomar_url"])
+    proof_filter_btns = [f'<button type="button" data-proof-filter="all" aria-pressed="true">All ({proof_total})</button>']
+    for area_name, cnt in area_counts.items():
+        proof_filter_btns.append(
+            f'<button type="button" data-proof-filter="{escape(area_name, quote=True)}" aria-pressed="false">{escape(area_name)} ({cnt})</button>'
+        )
+    if reg_count:
+        proof_filter_btns.append(
+            f'<button type="button" data-proof-filter="registered" aria-pressed="false">Registered ({reg_count})</button>'
+        )
+    proof_jump_opts = "".join(
+        f'<option value="{escape(p["id"], quote=True)}">{p["rank"]}. {escape(p["title"])}</option>'
+        for p in site["proofs"]
+    )
+    proofs_content = fill(read("templates/formal-proofs.html"), {
+        "total": str(proof_total),
+        "jump-options": proof_jump_opts,
+        "filters": "".join(proof_filter_btns),
+        "entries": "".join(map(proof_entry, site["proofs"])),
+    })
     page("projects/formal-proofs.html", "Formal proofs — Lucas Flowers", proofs_intro,
          reading("Formal proofs", proofs_intro, proofs_content, "/projects/", "All projects"))
     tools_intro = "Tools I built for AI agents and everyday work. Each one lives on GitHub with its own instructions."

@@ -436,6 +436,17 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="a278847-workbench"', a278_html)
         self.assertLess(a278_html.index('class="proof-glance-box"'), a278_html.index('id="a278847-workbench"'))
         self.assertRegex(a278_html, r'src="/assets/oeis-a278847\.js\?v=[0-9a-f]{8}"')
+        self.assertRegex(proofs_html, r'src="/assets/formal-proofs\.js\?v=[0-9a-f]{8}"')
+        self.assertIn('id="proofs-jump"', proofs_html)
+        self.assertIn('data-proofs-toolbar hidden', proofs_html)
+        self.assertIn('data-proofs-expand', proofs_html)
+        self.assertIn('data-proof-filter="all"', proofs_html)
+        self.assertIn('data-proof-filter="Number theory"', proofs_html)
+        self.assertIn('data-proof-filter="registered"', proofs_html)
+        self.assertNotIn('<details class="proof-entry-drawer" open', proofs_html)
+        self.assertGreaterEqual(proofs_html.count('<details class="proof-entry-drawer">'), 12)
+        for other in ("index.html", "projects/ai-tools.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "notes/fifty-years-out.html"):
+            self.assertNotIn("/assets/formal-proofs.js", (dist / other).read_text(encoding="utf-8"))
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a355350.html", "notes/fifty-years-out.html"):
             self.assertNotIn("/assets/oeis-a278847.js", (dist / other).read_text(encoding="utf-8"))
 
