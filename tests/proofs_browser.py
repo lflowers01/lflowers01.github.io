@@ -44,7 +44,7 @@ async def run_checks(base_url: str):
         assert "Ordered Non-Nested Matching Ramsey Numbers" in catalog_text
         assert "Scoring Rule Weak-Order Ranges" in catalog_text
         assert "OEIS A161800" in catalog_text
-        assert "Submitted to Palomar (review in progress)" in catalog_text
+        assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "Submitted to Palomar (intake in progress)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
         assert "OEIS A278847" in catalog_text
@@ -265,7 +265,7 @@ async def run_checks(base_url: str):
         a161_text = await page.locator("main").inner_text()
         assert "@" not in a161_text
         assert "Paul D. Hanna" in a161_text
-        assert "Submitted to Palomar (review in progress)" in a161_text
+        assert "Submitted to Palomar (review complete; registration pending)" in a161_text
         assert "Registered on Palomar" not in a161_text
         assert "14 comparator-audited declarations" in a161_text
         await page.locator(".proof-decls details summary").click()

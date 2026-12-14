@@ -630,8 +630,8 @@ class SiteTests(unittest.TestCase):
         main_body = a161_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review in progress)', main_body)
-        self.assertIn('Submitted to Palomar (review in progress)', proofs_html)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
         a161_entry = proofs_html.split('id="oeis-a161800"', 1)[1].split('</article>', 1)[0]
         self.assertNotIn('Registered on Palomar', a161_entry)
         self.assertNotIn('PALOMAR-', a161_entry)
@@ -659,7 +659,7 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "dabb13ea32f5efbdea201ab01d22518dbf2200ae4f5814a85118f60ed6e81ef8",
+            "86572ac1df49a8d4e324f5d1ca6308191e06cd4cd12f4b7f729bddf445038682",
         )
         self.assertIn('href="/assets/projects/oeis-a161800.pdf" target="_blank" rel="noopener"', a161_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a161800" target="_blank" rel="noopener"', a161_html)
@@ -669,7 +669,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="a161800-workbench"', a161_html)
         self.assertLess(a161_html.index('class="proof-glance-box"'), a161_html.index('id="a161800-workbench"'))
         self.assertRegex(a161_html, r'src="/assets/oeis-a161800\.js\?v=[0-9a-f]{8}"')
-        for stale in ('GiugaSequences', '14,226', '33,512', 'JacobiTheta/Basic.lean', 'exists_expand_iff_eulerTheta_eq_off_dvd', 'theta_2(X^(1/4))', '#print axioms', 'A161808 (July 20, 2009)', '<PALOMAR_ENTRY_ID>'):
+        for stale in ('GiugaSequences', '14,226', '33,512', 'JacobiTheta/Basic.lean', 'exists_expand_iff_eulerTheta_eq_off_dvd', 'theta_2(X^(1/4))', '#print axioms', 'A161808 (July 20, 2009)', 'sm37qt8c2nw2', '<PALOMAR_ENTRY_ID>'):
             self.assertNotIn(stale, a161_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/kalai-meagher-triangulations.html"):
