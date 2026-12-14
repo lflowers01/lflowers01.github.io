@@ -740,3 +740,27 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .tc-strip th:nth-child(2),.tc-strip td:nth-child(2),.tc-strip th:nth-child(3),.tc-strip td:nth-child(3){text-align:right}
 .tc-legend{margin:10px 0 12px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.tc-pill{transition:none}}
+
+/* OEIS A377979 Bala Partial-Euler & False-Theta Explorer (/projects/oeis-a377979). */
+.a377-controls{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.a377-modes{margin:0;gap:0 10px}
+.a377-modes button{font-size:12px;padding-inline:6px;min-width:44px}
+.a377-picks{padding-top:0}
+.a377-pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.a377-svg{margin:0}
+.a377-zero{stroke:var(--line);stroke-width:1.2}
+.a377-unit-line{stroke:var(--accent);stroke-opacity:.55;stroke-width:1.1;stroke-dasharray:3.5 2.5}
+.a377-sel-col{fill:color-mix(in srgb,var(--accent) 11%,transparent);stroke:color-mix(in srgb,var(--accent) 45%,var(--line));stroke-width:1}
+.a377-stem-pos{stroke:var(--accent);stroke-width:2.3;stroke-linecap:round}
+.a377-stem-neg{stroke:var(--ink);stroke-opacity:.72;stroke-width:2.1;stroke-linecap:round}
+.a377-stem-col{stroke:var(--copper);stroke-width:2.6;stroke-linecap:round}
+.a377-dot-pos{fill:var(--accent)}
+.a377-dot-neg{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.a377-dot-col{fill:var(--copper);stroke:var(--copper);stroke-width:1.2}
+.a377-dot-zero{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.a377-tick{font:11px/1 Departure,monospace;fill:var(--soft);text-anchor:middle}
+.a377-tick-hi{fill:var(--accent)}
+.a377-sw-neg{background:var(--surface);border:1.6px solid var(--ink)}
+.a377-strip th:nth-child(5),.a377-strip td:nth-child(5),.a377-strip th:nth-child(6),.a377-strip td:nth-child(6){text-align:right}
+.a377-legend{margin:10px 0 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.a377-pill{transition:none}}

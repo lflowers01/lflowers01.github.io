@@ -1,5 +1,5 @@
 ---
-rank: 9
+rank: 10
 title: Kalai–Meagher Polygon Triangulations
 date: '2026-12-13'
 area: Discrete geometry

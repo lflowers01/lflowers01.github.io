@@ -875,7 +875,8 @@ class SiteTests(unittest.TestCase):
             listing = (dist / listing_path).read_text(encoding="utf-8")
             self.assertNotIn('href="/projects/oeis-a289315"', listing)
         self.assertIn('href="/projects/oeis-a289315"', proofs_html)
-        self.assertLess(proofs_html.index('id="oeis-a161800"'), proofs_html.index('id="oeis-a289315"'))
+        self.assertLess(proofs_html.index('id="oeis-a161800"'), proofs_html.index('id="oeis-a377979"'))
+        self.assertLess(proofs_html.index('id="oeis-a377979"'), proofs_html.index('id="oeis-a289315"'))
         self.assertLess(proofs_html.index('id="oeis-a289315"'), proofs_html.index('id="non-nested-matching"'))
         main_body = a289_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
@@ -921,7 +922,7 @@ class SiteTests(unittest.TestCase):
         for stale in ('5244eaa', 'b11e2db', '1106.2261v2', 'H_q(1)', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a289_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a377979.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
             self.assertNotIn("/assets/oeis-a289315.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_turning_codes_spanning_paths_formal_proof_project(self):
@@ -985,8 +986,72 @@ class SiteTests(unittest.TestCase):
         for stale in ('Abeer Elashmawi', 'Tamara Glisic', 'Tamara Gli\u0161i\u0107', 'Conjecture 5.1', 'Conjecture 5.3', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, tc_html)
             self.assertNotIn(stale, proofs_html)
-        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a377979.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
             self.assertNotIn("/assets/turning-codes-spanning-paths.js", (dist / other).read_text(encoding="utf-8"))
+
+    def test_oeis_a377979_formal_proof_project(self):
+        import hashlib
+        dist = ROOT / "dist"
+        proofs_html = (dist / "projects/formal-proofs.html").read_text(encoding="utf-8")
+        a377_path = dist / "projects/oeis-a377979.html"
+        self.assertTrue(a377_path.is_file())
+        a377_html = a377_path.read_text(encoding="utf-8")
+        self.assertIn('/projects/oeis-a377979</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        for listing_path in ("index.html", "projects/index.html"):
+            listing = (dist / listing_path).read_text(encoding="utf-8")
+            self.assertNotIn('href="/projects/oeis-a377979"', listing)
+        self.assertIn('href="/projects/oeis-a377979"', proofs_html)
+        self.assertLess(proofs_html.index('id="oeis-a161800"'), proofs_html.index('id="oeis-a377979"'))
+        self.assertLess(proofs_html.index('id="oeis-a377979"'), proofs_html.index('id="oeis-a289315"'))
+        main_body = a377_html.split('<main', 1)[1].split('</main>', 1)[0]
+        self.assertNotIn('@', main_body)
+        self.assertNotIn('mailto:', main_body)
+        self.assertIn('Mechanical preflight passed (Palomar submission pending)', main_body)
+        self.assertIn('Mechanical preflight passed (Palomar submission pending)', proofs_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        a377_entry = proofs_html.split('id="oeis-a377979"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('Registered on Palomar', a377_entry)
+        self.assertNotIn('PALOMAR-', a377_entry)
+        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertNotIn('PALOMAR-', main_body)
+        self.assertNotIn('formal-conjectures', main_body)
+        for decl in (
+            'OeisA377979.partial_euler_exists_unique',
+            'OeisA377979.enumerator_and_false_theta_exists_unique',
+            'OeisA377979.bala_conjecture_1_bounded_coeffs',
+            'OeisA377979.bala_conjecture_2_sign_cycle',
+            'OeisA377979.bala_conjecture_3_quasi_polynomial',
+            'OeisA377979.bala_conjecture_4_rational_ogf',
+            'OeisA377979.bala_conjecture_5_false_theta_support',
+            'OeisA377979.bala_partial_euler_bilateral_theta_and_mod48',
+            'OeisA377979.bala_false_theta_exact_coeffs_and_alternating_signs',
+            'OeisA377979.bala_false_theta_companion_r31',
+            'OeisA377979.parametric_odd_false_theta_dichotomy',
+            'OeisA377979.bala_a377979_initial_values',
+        ):
+            self.assertIn(decl, proofs_html)
+            self.assertIn(decl, a377_html)
+        pdf_dist = dist / "assets/projects/oeis-a377979.pdf"
+        self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(
+            hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
+            "dce9427277fe25d5a7214d72905037dd16ba7e59ba41bbda7ab0c5ee75be3cdb",
+        )
+        self.assertIn('href="/assets/projects/oeis-a377979.pdf" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a377979" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a377979/blob/42caf7543a8d7af32a3a10b7ea2f369671d4c6da/Solution.lean" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a377979/blob/42caf7543a8d7af32a3a10b7ea2f369671d4c6da/Challenge.lean" target="_blank" rel="noopener"', a377_html)
+        for oeis_url in ('https://oeis.org/A377979', 'https://oeis.org/A268539', 'https://oeis.org/A154293', 'https://oeis.org/A143062'):
+            self.assertIn(f'href="{oeis_url}" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('42caf75', a377_html)
+        self.assertIn('id="a377979-workbench"', a377_html)
+        self.assertLess(a377_html.index('class="proof-glance-box"'), a377_html.index('id="a377979-workbench"'))
+        self.assertRegex(a377_html, r'src="/assets/oeis-a377979\.js\?v=[0-9a-f]{8}"')
+        for stale in ('99377b5', 'sgn(m)', '8.5/10', '#print axioms', 'Schur-Bressoud', 'q-Gauss', '#94', 'closed PR #147521', '1,551,642,410', 'Unbounded (556', 'blowup', 'world-first', 'first-ever', '<PALOMAR'):
+            self.assertNotIn(stale, a377_html)
+            self.assertNotIn(stale, proofs_html)
+        for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a289315.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
+            self.assertNotIn("/assets/oeis-a377979.js", (dist / other).read_text(encoding="utf-8"))
 
     def test_proof_pages_shared_frame_rank_and_math_formatting(self):
         import html as _html

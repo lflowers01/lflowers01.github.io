@@ -44,6 +44,7 @@ async def run_checks(base_url: str):
         assert "Ordered Non-Nested Matching Ramsey Numbers" in catalog_text
         assert "Scoring Rule Weak-Order Ranges" in catalog_text
         assert "OEIS A161800" in catalog_text
+        assert "OEIS A377979" in catalog_text
         assert "OEIS A289315" in catalog_text
         assert "Mechanical preflight passed (Palomar submission pending)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
@@ -515,8 +516,50 @@ async def run_checks(base_url: str):
         await page.keyboard.press("ArrowRight")
         assert "157,500" in (await page.locator("#tcK1V").inner_text())
 
+        # 2k. Navigate into oeis-a377979 proof page and exercise false-theta & mod-48 explorer
+        await page.goto(base_url + "/projects/oeis-a377979")
+        await page.evaluate("document.fonts.ready")
+        a377_text = await page.locator("main").inner_text()
+        assert "@" not in a377_text
+        assert "Peter Bala" in a377_text
+        assert "Mechanical preflight passed (Palomar submission pending)" in a377_text
+        assert "Submitted to Palomar" not in a377_text
+        assert "Registered on Palomar" not in a377_text
+        assert "12 comparator-audited declarations" in a377_text
+        await page.locator(".proof-decls details summary").click()
+        assert "OeisA377979.parametric_odd_false_theta_dichotomy" in (await page.locator("main").inner_text())
+
+        # Default twin mode at d=1: sole collision S=-2 vs R=0 (49 = 7^2, 25 = 5^2)
+        assert await page.locator("#a377VerdictOut").get_attribute("data-valid") == "false"
+        assert "S: -2 / R: 0" in (await page.locator("#a377K2V").inner_text())
+        assert "49" in (await page.locator("#a377K3V").inner_text())
+        await page.locator('[data-a377-pick="4"]').click()
+        assert await page.locator("#a377VerdictOut").get_attribute("data-valid") == "true"
+        assert "S: +1 / R: -1" in (await page.locator("#a377K2V").inner_text())
+        await page.locator('[data-a377-pick="2"]').click()
+        assert "S: 0 / R: 0" in (await page.locator("#a377K2V").inner_text())
+
+        # Odd-denominator companion R_{3,1}(q) mode
+        await page.locator('[data-a377-mode="r31"]').click()
+        assert await page.locator("#a377VerdictOut").get_attribute("data-valid") == "true"
+        await page.locator('[data-a377-pick="5"]').click()
+        assert "-1" in (await page.locator("#a377K2V").inner_text())
+        await page.locator('[data-a377-pick="3"]').click()
+        assert "0 (in {-1, 0, 1})" in (await page.locator("#a377K2V").inner_text())
+
+        # Parametric R_{a,0}(q) dichotomy mode + ArrowRight navigation (a=9 -> a=2)
+        await page.locator('[data-a377-mode="param"]').click()
+        assert await page.locator("#a377VerdictOut").get_attribute("data-valid") == "true"
+        a9_btn = page.locator('#a377Picks [data-a377-pick="9"]')
+        await a9_btn.click()
+        assert await page.locator("#a377VerdictOut").get_attribute("data-valid") == "false"
+        assert "[q67] = 2" in (await page.locator("#a377K2V").inner_text())
+        await a9_btn.focus()
+        await page.keyboard.press("ArrowRight")
+        assert "556" in (await page.locator("#a377K3V").inner_text())
+
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/turning-codes-spanning-paths", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
+        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a377979", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/turning-codes-spanning-paths", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -570,6 +613,11 @@ async def run_checks(base_url: str):
         assert await nojs.locator("#tcRightSvg").is_visible()
         assert await nojs.locator("#tcStaticTable").is_visible()
         assert await nojs.locator('a[href="/assets/projects/turning-codes-spanning-paths.pdf"]').first.is_visible()
+        await nojs.goto(base_url + "/projects/oeis-a377979")
+        assert await nojs.locator("#a377RibbonSvg").is_visible()
+        assert await nojs.locator("#a377DiscSvg").is_visible()
+        assert await nojs.locator("#a377StaticTable").is_visible()
+        assert await nojs.locator('a[href="/assets/projects/oeis-a377979.pdf"]').first.is_visible()
         await nojs.close()
 
         assert not errors, errors

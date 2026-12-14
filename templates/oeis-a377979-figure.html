@@ -1,0 +1,138 @@
+<figure id="a377979-workbench" class="g11-workbench a377-workbench">
+  <noscript><style>#a377979-workbench [data-a377-js]{display:none!important}</style></noscript>
+  <div class="g11-bar" role="status" aria-live="polite">
+    <span class="g11-set" id="a377StateOut">S(q) vs R(q) / degree d = 1 : QC(0) = QD(0) = 1 (49 - 25 = 24)</span>
+    <span class="g11-verdict" id="a377VerdictOut" data-valid="false">Sole cross-branch collision: [q<sup>1</sup>] S(q) = -2 while [q<sup>1</sup>] R(q) = 0</span>
+  </div>
+  <div class="a377-controls" data-a377-js>
+    <div class="tools-filters a377-modes" role="group" aria-label="Series family view">
+      <button type="button" data-a377-mode="twin" aria-pressed="true"><span>S(q) vs R(q) &amp; mod-48 squares</span></button>
+      <button type="button" data-a377-mode="r31" aria-pressed="false"><span>Odd-denominator R<sub>3,1</sub>(q)</span></button>
+      <button type="button" data-a377-mode="param" aria-pressed="false"><span>Parametric R<sub>a,0</sub>(q) dichotomy</span></button>
+    </div>
+    <div class="nnm-toggles a377-picks" id="a377Picks" role="group" aria-label="Select degree d or exponent step a">
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="0" aria-pressed="false">d = 0</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="1" aria-pressed="true">d = 1</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="2" aria-pressed="false">d = 2</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="3" aria-pressed="false">d = 3</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="4" aria-pressed="false">d = 4</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="6" aria-pressed="false">d = 6</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="8" aria-pressed="false">d = 8</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="11" aria-pressed="false">d = 11</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="13" aria-pressed="false">d = 13</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="18" aria-pressed="false">d = 18</button>
+      <button type="button" class="nnm-pill a377-pill" data-a377-pick="20" aria-pressed="false">d = 20</button>
+    </div>
+  </div>
+  <div class="km-stage a377-stage">
+    <div class="km-panel a377-panel">
+      <div class="km-panel-head">
+        <span id="a377LeftTitle">S(q) (+ + - -) vs R(q) (+ - + -)</span>
+        <i id="a377LeftBadge" data-tone="copper">d = 1 : -2 vs 0</i>
+      </div>
+      <svg class="g11-svg a377-svg" id="a377RibbonSvg" viewBox="0 0 280 236" role="img" aria-labelledby="a377RibbonTitle a377RibbonDesc">
+        <title id="a377RibbonTitle">Partial-Euler S(q) and false-theta R(q) coefficients across degrees 0 through 20</title>
+        <desc id="a377RibbonDesc">At degree 1, S(q) has coefficient -2 while R(q) has coefficient 0; from degree 3 onward, nonzero terms of S(q) cycle + + - - while R(q) alternates + - + - on the identical exponents.</desc>
+        <g id="a377RibbonBody" aria-hidden="true">
+          <text class="pc-rail-lbl" x="12" y="18">S(q) : +1, -2 at d=1, then + + - -</text>
+          <line class="a377-zero" x1="12" y1="60" x2="268" y2="60"/>
+          <rect class="a377-sel-col" x="38" y="24" width="20" height="186"/>
+          <line class="a377-stem-pos" x1="25" y1="60" x2="25" y2="38"/><circle class="a377-dot-pos" cx="25" cy="38" r="3.2"/>
+          <line class="a377-stem-col" x1="48" y1="60" x2="48" y2="96"/><circle class="a377-dot-col" cx="48" cy="96" r="3.8"/>
+          <circle class="a377-dot-zero" cx="71" cy="60" r="2.2"/>
+          <line class="a377-stem-pos" x1="94" y1="60" x2="94" y2="38"/><circle class="a377-dot-pos" cx="94" cy="38" r="3.2"/>
+          <line class="a377-stem-pos" x1="117" y1="60" x2="117" y2="38"/><circle class="a377-dot-pos" cx="117" cy="38" r="3.2"/>
+          <line class="a377-stem-neg" x1="140" y1="60" x2="140" y2="82"/><circle class="a377-dot-neg" cx="140" cy="82" r="3.2"/>
+          <line class="a377-stem-neg" x1="163" y1="60" x2="163" y2="82"/><circle class="a377-dot-neg" cx="163" cy="82" r="3.2"/>
+          <line class="a377-stem-pos" x1="186" y1="60" x2="186" y2="38"/><circle class="a377-dot-pos" cx="186" cy="38" r="3.2"/>
+          <line class="a377-stem-pos" x1="209" y1="60" x2="209" y2="38"/><circle class="a377-dot-pos" cx="209" cy="38" r="3.2"/>
+          <line class="a377-stem-neg" x1="232" y1="60" x2="232" y2="82"/><circle class="a377-dot-neg" cx="232" cy="82" r="3.2"/>
+          <line class="a377-stem-neg" x1="255" y1="60" x2="255" y2="82"/><circle class="a377-dot-neg" cx="255" cy="82" r="3.2"/>
+          <line class="pc-sep" x1="12" y1="112" x2="268" y2="112"/>
+          <text class="pc-rail-lbl" x="12" y="128">R(q) : 0 at d=1, strict + - + -</text>
+          <line class="a377-zero" x1="12" y1="168" x2="268" y2="168"/>
+          <line class="a377-stem-pos" x1="25" y1="168" x2="25" y2="146"/><circle class="a377-dot-pos" cx="25" cy="146" r="3.2"/>
+          <circle class="a377-dot-col" cx="48" cy="168" r="3.4"/>
+          <circle class="a377-dot-zero" cx="71" cy="168" r="2.2"/>
+          <line class="a377-stem-pos" x1="94" y1="168" x2="94" y2="146"/><circle class="a377-dot-pos" cx="94" cy="146" r="3.2"/>
+          <line class="a377-stem-neg" x1="117" y1="168" x2="117" y2="190"/><circle class="a377-dot-neg" cx="117" cy="190" r="3.2"/>
+          <line class="a377-stem-pos" x1="140" y1="168" x2="140" y2="146"/><circle class="a377-dot-pos" cx="140" cy="146" r="3.2"/>
+          <line class="a377-stem-neg" x1="163" y1="168" x2="163" y2="190"/><circle class="a377-dot-neg" cx="163" cy="190" r="3.2"/>
+          <line class="a377-stem-pos" x1="186" y1="168" x2="186" y2="146"/><circle class="a377-dot-pos" cx="186" cy="146" r="3.2"/>
+          <line class="a377-stem-neg" x1="209" y1="168" x2="209" y2="190"/><circle class="a377-dot-neg" cx="209" cy="190" r="3.2"/>
+          <line class="a377-stem-pos" x1="232" y1="168" x2="232" y2="146"/><circle class="a377-dot-pos" cx="232" cy="146" r="3.2"/>
+          <line class="a377-stem-neg" x1="255" y1="168" x2="255" y2="190"/><circle class="a377-dot-neg" cx="255" cy="190" r="3.2"/>
+          <text class="a377-tick" x="25" y="222">0</text>
+          <text class="a377-tick a377-tick-hi" x="48" y="222">1</text>
+          <text class="a377-tick" x="71" y="222">2</text>
+          <text class="a377-tick" x="94" y="222">3</text>
+          <text class="a377-tick" x="117" y="222">4</text>
+          <text class="a377-tick" x="140" y="222">6</text>
+          <text class="a377-tick" x="163" y="222">8</text>
+          <text class="a377-tick" x="186" y="222">11</text>
+          <text class="a377-tick" x="209" y="222">13</text>
+          <text class="a377-tick" x="232" y="222">18</text>
+          <text class="a377-tick" x="255" y="222">20</text>
+        </g>
+      </svg>
+    </div>
+    <div class="km-panel a377-panel">
+      <div class="km-panel-head">
+        <span id="a377RightTitle">Mod-48 discriminants (d = 1)</span>
+        <i id="a377RightBadge" data-tone="copper">2 branches hit d = 1</i>
+      </div>
+      <svg class="g11-svg a377-svg" id="a377DiscSvg" viewBox="0 0 280 236" role="img" aria-labelledby="a377DiscTitle a377DiscDesc">
+        <title id="a377DiscTitle">Modulo-48 square completion and four-branch breakdown at degree d = 1</title>
+        <desc id="a377DiscDesc">At d = 1, 48d + 1 = 49 = 7 squared and 48d - 23 = 25 = 5 squared both hit integer squares with 49 - 25 = 24, colliding branches QD(0) = 1 and QC(0) = 1 to give -2 in S(q) and 0 in R(q).</desc>
+        <g id="a377DiscBody" aria-hidden="true">
+          <text class="pc-rail-lbl" x="12" y="20">Square tests: 48d + 1 and 48d - 23</text>
+          <g class="a289-row" data-state="rem"><rect x="12" y="28" width="256" height="26"/><text x="20" y="41">48(1) + 1 = 49</text><text class="a289-r" x="260" y="41">7*7 : QD(0)</text></g>
+          <g class="a289-row" data-state="rem"><rect x="12" y="58" width="256" height="26"/><text x="20" y="71">48(1) - 23 = 25</text><text class="a289-r" x="260" y="71">5*5 : QC(0)</text></g>
+          <line class="pc-sep" x1="12" y1="94" x2="268" y2="94"/>
+          <text class="pc-rail-lbl" x="12" y="110">Bilateral branches at d = 1</text>
+          <g class="a289-row" data-state="tail"><rect x="12" y="118" width="124" height="24"/><text x="18" y="130">QA : miss</text><text class="a289-r" x="130" y="130">0</text></g>
+          <g class="a289-row" data-state="tail"><rect x="144" y="118" width="124" height="24"/><text x="150" y="130">QB : miss</text><text class="a289-r" x="262" y="130">0</text></g>
+          <g class="a289-row" data-state="rem"><rect x="12" y="146" width="124" height="24"/><text x="18" y="158">QC(0) = 1</text><text class="a289-r" x="130" y="158">S:-1 R:-1</text></g>
+          <g class="a289-row" data-state="rem"><rect x="144" y="146" width="124" height="24"/><text x="150" y="158">QD(0) = 1</text><text class="a289-r" x="262" y="158">S:-1 R:+1</text></g>
+          <line class="pc-sep" x1="12" y1="180" x2="268" y2="180"/>
+          <text class="a289-poly" x="12" y="199">S sum: (-1) + (-1) = -2 (49 - 25 = 24)</text>
+          <text class="a289-poly" x="12" y="219">R sum: (-1) + (+1) = 0  (a(2) = 1)</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <dl class="a355350-inspector a377-inspector" id="a377Inspector">
+    <div><dt id="a377K1L">Selected degree</dt><dd id="a377K1V">d = 1 (a(2) = 1)</dd></div>
+    <div><dt id="a377K2L">[q<sup>d</sup>] S vs R</dt><dd id="a377K2V">S: -2 / R: 0</dd></div>
+    <div><dt id="a377K3L">Mod-48 squares</dt><dd id="a377K3V">49 = 7<sup>2</sup>, 25 = 5<sup>2</sup></dd></div>
+    <div><dt id="a377K4L">Lean theorem</dt><dd id="a377K4V"><code>bala_conjecture_1_bounded_coeffs</code></dd></div>
+    <div class="a355350-decomp">
+      <dt id="a377DetL">Cross-branch collision 49 - 25 = 24 &amp; false-theta cancellation</dt>
+      <dd id="a377DetV">At degree d = 1, both 48d + 1 = 49 = 7<sup>2</sup> and 48d &minus; 23 = 25 = 5<sup>2</sup> are squares, realizing the sole nonnegative integer solution (7, 5) to X<sup>2</sup> &minus; Y<sup>2</sup> = 24. In S(q), the negative branches Q<sub>C</sub>(0) = 1 and Q<sub>D</sub>(0) = 1 reinforce to &minus;1 + (&minus;1) = &minus;2; in R(q) = 2 &minus; R<sub>1,0</sub>(q) + q R<sub>1,1</sub>(q), opposite half-line signs cancel (&minus;1 + 1 = 0), leaving supp(R) = supp(S) \ {1} and strict + &minus; + &minus; alternation from d = 3 onward.</dd>
+    </div>
+  </dl>
+  <div class="a355350-scroll-hint" aria-hidden="true">Scroll horizontally to inspect all columns &#8594;</div>
+  <div class="a278847-strip-wrap a377-strip-wrap">
+    <table class="a278847-strip a377-strip" id="a377StaticTable" aria-label="Eight modulo-8 quadratic progressions of OEIS A377979 with bilateral branches and sign patterns in S(q) and R(q)">
+      <thead>
+        <tr><th scope="col">Index</th><th scope="col">Quadratic formula a(8n + r)</th><th scope="col">Range</th><th scope="col">Branch</th><th scope="col">[q<sup>a</sup>] S(q)</th><th scope="col">[q<sup>a</sup>] R(q)</th></tr>
+      </thead>
+      <tbody id="a377SeqBody">
+        <tr data-a377-row="1"><td>8n + 1</td><td>12n<sup>2</sup> + 5n + 1 (A244806)</td><td>n &gt;= 1 (a(1) = 0)</td><td>Q<sub>C</sub>(n)</td><td>-1</td><td>+1</td></tr>
+        <tr data-a377-row="2" data-current="true"><td>8n + 2</td><td>12n<sup>2</sup> + 7n + 1</td><td>n &gt;= 0 (d = 1 at n = 0)</td><td>Q<sub>D</sub>(n)</td><td>-1 (-2 at n = 0)</td><td>-1 (0 at n = 0)</td></tr>
+        <tr data-a377-row="3"><td>8n + 3</td><td>12n<sup>2</sup> + 11n + 3</td><td>n &gt;= 0</td><td>Q<sub>B</sub>(n)</td><td>+1</td><td>+1</td></tr>
+        <tr data-a377-row="4"><td>8n + 4</td><td>12n<sup>2</sup> + 13n + 4</td><td>n &gt;= 0</td><td>Q<sub>B</sub>(-n - 1)</td><td>+1</td><td>-1</td></tr>
+        <tr data-a377-row="5"><td>8n + 5</td><td>12n<sup>2</sup> + 17n + 6</td><td>n &gt;= 0</td><td>Q<sub>D</sub>(-n - 1)</td><td>-1</td><td>+1</td></tr>
+        <tr data-a377-row="6"><td>8n + 6</td><td>12n<sup>2</sup> + 19n + 8</td><td>n &gt;= 0</td><td>Q<sub>C</sub>(-n - 1)</td><td>-1</td><td>-1</td></tr>
+        <tr data-a377-row="7"><td>8n + 7</td><td>12n<sup>2</sup> + 23n + 11 (A033577)</td><td>n &gt;= 0</td><td>Q<sub>A</sub>(-n - 1)</td><td>+1</td><td>+1</td></tr>
+        <tr data-a377-row="8"><td>8n + 8</td><td>12n<sup>2</sup> + 25n + 13 (A033578)</td><td>n &gt;= 0</td><td>Q<sub>A</sub>(n + 1)</td><td>+1</td><td>-1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g11-legend a377-legend" aria-hidden="true">
+    <span><i class="g11-swatch nnm-sw-blue"></i>+1 unit coefficient / unit-range regime</span>
+    <span><i class="g11-swatch a377-sw-neg"></i>&minus;1 unit coefficient</span>
+    <span><i class="g11-swatch nnm-sw-hole"></i>d = 1 collision (&minus;2) or non-unit witness</span>
+  </div>
+  <figcaption>Interactive exponent, modulo-48 square-completion, and false-theta explorer for Peter Bala&rsquo;s OEIS A377979 conjectures: compare S(q) (+ + &minus; &minus; cycle with lone &minus;2q collision from 7<sup>2</sup> &minus; 5<sup>2</sup> = 24) against R(q) (strict + &minus; + &minus; alternation and supp(R) = supp(S) \ {1}), odd-denominator companion R<sub>3,1</sub>(q), and the odd-versus-even exponent-step dichotomy on R<sub>a,0</sub>(q).</figcaption>
+</figure>
