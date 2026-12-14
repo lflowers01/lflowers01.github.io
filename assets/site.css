@@ -781,30 +781,27 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
 .proofs-filters{margin:0;gap:0 8px}
 .proofs-filters button{font-size:12px;padding-inline:6px;font-variant-numeric:tabular-nums}
 .proofs-catalog .proof-entry{position:relative;padding:13px 0;scroll-margin-top:20px}
-.proof-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding-right:274px}
+.proof-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding-right:52px}
 .proof-entry-main{min-width:0}
 .proofs-catalog .proof-entry .tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:12px/1.4 Departure,monospace;color:var(--soft)}
 .proofs-catalog .proof-entry .project-tag{margin-right:0;font-size:12px;line-height:1.3}
 .proof-meta-source{color:var(--ink)}
 .proof-meta-status[data-registered="true"]{color:var(--accent)}
 .proofs-catalog .proof-entry h2{font:400 clamp(19px,2.2vw,22px)/1.22 Arial,sans-serif;letter-spacing:-.02em;margin:5px 0 0}
-.proof-entry-quick{position:absolute;top:16px;right:158px}
-.proof-pdf-pill,.proof-entry-drawer>summary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 11px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font:12px/1.2 Departure,monospace;text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap;transition:border-color .15s,color .15s,background-color .15s}
+.proof-entry-drawer>summary{position:absolute;top:16px;right:0;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--soft);cursor:pointer;list-style:none;transition:color .15s}
 .proof-entry-drawer>summary::-webkit-details-marker{display:none}
-.proof-entry-drawer>summary{position:absolute;top:16px;right:0;color:var(--ink)}
-.proof-pdf-pill:is(:hover,:focus-visible),.proof-entry-drawer>summary:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent);text-decoration:none}
-.proof-entry-drawer>summary:focus-visible,.proof-pdf-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.proof-drawer-chevron{flex:none;color:var(--soft);transition:transform .18s cubic-bezier(.2,.7,.2,1),color .15s}
-.proof-entry-drawer>summary:is(:hover,:focus-visible) .proof-drawer-chevron{color:var(--accent)}
-.proof-entry-drawer[open]>summary{border-color:color-mix(in srgb,var(--accent) 58%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--bg));color:var(--accent)}
-.proof-entry-drawer[open]>summary .proof-drawer-chevron{transform:rotate(180deg);color:var(--accent)}
+.proof-entry-drawer>summary .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.proof-entry-drawer>summary:is(:hover,:focus-visible){color:var(--accent)}
+.proof-entry-drawer>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.proof-drawer-chevron{display:block;flex:none;color:currentColor;transition:transform .18s cubic-bezier(.2,.7,.2,1),color .15s}
+.proof-entry-drawer[open]>summary{color:var(--accent)}
+.proof-entry-drawer[open]>summary .proof-drawer-chevron{transform:rotate(180deg)}
 .proof-drawer-body{margin-top:12px;padding:14px 0 4px;border-top:1px dashed var(--line);animation:proof-drawer-in .18s cubic-bezier(.2,.7,.2,1)}
 @keyframes proof-drawer-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .proof-drawer-body>p{margin:0;font-size:14.5px;line-height:1.72;color:var(--soft);max-width:68ch}
 @media(max-width:700px){
-  .proof-entry-head{padding-right:0;min-height:0}
-  .proof-entry-quick{display:none}
-  .proof-entry-drawer>summary{position:static;margin-top:10px}
+  .proof-entry-head{padding-right:48px;min-height:44px}
+  .proof-entry-drawer>summary{top:12px}
   .proofs-jump{max-width:none;font-size:16px}
   .proofs-toolbar-top{align-items:stretch}
   .proofs-expand-btn{flex:none}
@@ -814,6 +811,6 @@ body:not([data-home-study]) .footer-bottom :is(.visit-counter,output,a){font-siz
   .proofs-expand-btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
-  .proofs-jump,.proofs-expand-btn,.proof-pdf-pill,.proof-entry-drawer>summary,.proof-drawer-chevron{transition:none}
+  .proofs-jump,.proofs-expand-btn,.proof-entry-drawer>summary,.proof-drawer-chevron{transition:none}
   .proof-drawer-body{animation:none}
 }

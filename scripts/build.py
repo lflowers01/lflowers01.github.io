@@ -253,7 +253,7 @@ def proof_detail_actions(proof):
     return f'<div class="tool-actions proof-actions">{"".join(links)}</div>'
 
 
-DRAWER_CHEVRON = '<svg class="proof-drawer-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1.25L5 4.75L9 1.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>'
+DRAWER_CHEVRON = '<svg class="proof-drawer-chevron" width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true"><path d="M1.5 1.5L7 6.5L12.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>'
 
 
 def proof_compact_status(proof):
@@ -274,10 +274,6 @@ def proof_entry(proof):
     repo = escape(proof["repo"], quote=True)
     meta_status = escape(proof_compact_status(proof))
     meta_source = f'<span class="proof-meta-source">{escape(proof["source_label"])}</span>' if proof.get("source_label") else ""
-    quick_pdf = (
-        f'<div class="proof-entry-quick"><a class="proof-pdf-pill" href="{escape(proof["pdf"], quote=True)}">Paper (PDF)</a></div>'
-        if proof["pdf"] else ""
-    )
     commit_link = (
         f'<a href="{repo}/tree/{escape(proof["commit"], quote=True)}">Commit {escape(proof["commit"][:7])} {EXT_ICON}</a>'
         if proof["commit"] and not proof.get("release_tag") else ""
@@ -302,10 +298,9 @@ def proof_entry(proof):
       <div class="tool-meta"><span class="project-tag">{area}</span>{meta_source}<span class="proof-meta-status" data-registered="{is_reg}">{meta_status}</span></div>
       <h2><a class="proof-title-link" href="/projects/{slug}.html">{escape(proof["title"])}</a></h2>
     </div>
-    {quick_pdf}
   </div>
   <details class="proof-entry-drawer">
-    <summary><span class="proof-drawer-label">Details &amp; links</span>{DRAWER_CHEVRON}</summary>
+    <summary>{DRAWER_CHEVRON}<span class="sr-only">Details and links for {escape(proof["title"])}</span></summary>
     <div class="proof-drawer-body">
       <p>{escape(proof["summary"])}</p>
       {proof_glance_dl(proof)}

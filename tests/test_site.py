@@ -444,6 +444,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-proof-filter="Number theory"', proofs_html)
         self.assertIn('data-proof-filter="registered"', proofs_html)
         self.assertNotIn('<details class="proof-entry-drawer" open', proofs_html)
+        self.assertNotIn('proof-pdf-pill', proofs_html)
+        self.assertNotIn('proof-drawer-label', proofs_html)
         self.assertGreaterEqual(proofs_html.count('<details class="proof-entry-drawer">'), 12)
         for other in ("index.html", "projects/ai-tools.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "notes/fifty-years-out.html"):
             self.assertNotIn("/assets/formal-proofs.js", (dist / other).read_text(encoding="utf-8"))
@@ -855,16 +857,16 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "84ed260a762c2d696b30b6960b047efd001f2b37b7c19cf10d891b5f3d6acd0c",
+            "50b8f98eb6a844492746ae706cec5a721bd1fbda349d2b997778e2d064dc08dd",
         )
         self.assertIn('href="/assets/projects/cycles-weight-divisible-by-3.pdf" target="_blank" rel="noopener"', cw_html)
         self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k" target="_blank" rel="noopener"', cw_html)
-        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/5a37713213281e5e38349fc463bc4067bdbe6903/Solution.lean" target="_blank" rel="noopener"', cw_html)
-        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/5a37713213281e5e38349fc463bc4067bdbe6903/Challenge.lean" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/Solution.lean" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/Challenge.lean" target="_blank" rel="noopener"', cw_html)
         self.assertIn('href="https://arxiv.org/abs/2407.01198" target="_blank" rel="noopener"', cw_html)
         self.assertIn('href="https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean" target="_blank" rel="noopener"', cw_html)
-        self.assertIn('5a37713', cw_html)
-        self.assertNotIn('aa5a2f5', cw_html); self.assertNotIn('4be2e96', cw_html)
+        self.assertIn('773e6c9', cw_html)
+        self.assertNotIn('aa5a2f5', cw_html); self.assertNotIn('4be2e96', cw_html); self.assertNotIn('5a37713', cw_html)
         self.assertIn('id="cw-workbench"', cw_html)
         self.assertLess(cw_html.index('class="proof-glance-box"'), cw_html.index('id="cw-workbench"'))
         self.assertRegex(cw_html, r'src="/assets/cycles-weight-divisible-by-k\.js\?v=[0-9a-f]{8}"')
@@ -918,19 +920,19 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "dab6da1a46eebf71a780df6d507634085ec043e7017a8de4fa926243950a8742",
+            "cfce5d1d906d904558738d6c3d887219604952865c94f5c652f6c98d7620b5f5",
         )
         self.assertIn('href="/assets/projects/oeis-a289315.pdf" target="_blank" rel="noopener"', a289_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a289315" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/6ac05ab096d15734f1fde887ad41a546465856ac/Solution.lean" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/6ac05ab096d15734f1fde887ad41a546465856ac/Challenge.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/1d5f22809a5d20683ca3c764ca7985c02471b87f/Solution.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/1d5f22809a5d20683ca3c764ca7985c02471b87f/Challenge.lean" target="_blank" rel="noopener"', a289_html)
         for oeis_url in ('https://oeis.org/A289315', 'https://oeis.org/A289314', 'https://oeis.org/A005321', 'https://oeis.org/A022493'):
             self.assertIn(f'href="{oeis_url}" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('6ac05ab', a289_html)
+        self.assertIn('1d5f228', a289_html)
         self.assertIn('id="a289315-workbench"', a289_html)
         self.assertLess(a289_html.index('class="proof-glance-box"'), a289_html.index('id="a289315-workbench"'))
         self.assertRegex(a289_html, r'src="/assets/oeis-a289315\.js\?v=[0-9a-f]{8}"')
-        for stale in ('5244eaa', 'b11e2db', '1106.2261v2', 'H_q(1)', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
+        for stale in ('5244eaa', 'b11e2db', '6ac05ab', '1106.2261v2', 'H_q(1)', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a289_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a377979.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
@@ -1017,10 +1019,11 @@ class SiteTests(unittest.TestCase):
         main_body = a377_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', main_body)
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', proofs_html)
-        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertIn('Submitted to Palomar (verification in progress)', main_body)
+        self.assertNotIn('Mechanical preflight passed', main_body)
         a377_entry = proofs_html.split('id="oeis-a377979"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('Submitted to Palomar (verification in progress)', a377_entry)
+        self.assertNotIn('Mechanical preflight passed', a377_entry)
         self.assertNotIn('Registered on Palomar', a377_entry)
         self.assertNotIn('PALOMAR-', a377_entry)
         self.assertNotIn('Registered on Palomar', main_body)

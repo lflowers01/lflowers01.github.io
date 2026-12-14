@@ -48,10 +48,23 @@ async def run_checks(base_url: str):
         first_row_box = await page.locator(".proof-entry").first.bounding_box()
         assert 60 <= first_row_box["height"] <= 96, first_row_box
 
-        # 1b. Individual <summary> drawer toggle
+        # 1b. Individual <summary> drawer toggle (unboxed right arrow, no extra PDF button clutter)
+        assert await page.locator(".proof-pdf-pill").count() == 0
         first_drawer = page.locator(".proof-entry > details.proof-entry-drawer").first
+        sum_style = await first_drawer.locator("> summary").evaluate('''s => {
+            const st = getComputedStyle(s);
+            const r = s.getBoundingClientRect();
+            return { border: st.borderTopWidth, bg: st.backgroundColor, w: r.width, h: r.height };
+        }''')
+        assert sum_style["border"] == "0px" and sum_style["bg"] == "rgba(0, 0, 0, 0)", sum_style
+        assert sum_style["w"] >= 44 and sum_style["h"] >= 44, sum_style
         await first_drawer.locator("> summary").click()
         assert await first_drawer.evaluate("d => d.open")
+        open_style = await first_drawer.locator("> summary").evaluate('''s => {
+            const st = getComputedStyle(s);
+            return { border: st.borderTopWidth, bg: st.backgroundColor };
+        }''')
+        assert open_style["border"] == "0px" and open_style["bg"] == "rgba(0, 0, 0, 0)", open_style
         assert await first_drawer.locator(".proof-details").is_visible()
         await first_drawer.locator("> summary").click()
         assert not await first_drawer.evaluate("d => d.open")
@@ -569,8 +582,8 @@ async def run_checks(base_url: str):
         a377_text = await page.locator("main").inner_text()
         assert "@" not in a377_text
         assert "Peter Bala" in a377_text
-        assert "Mechanical preflight passed (Palomar submission pending)" in a377_text
-        assert "Submitted to Palomar" not in a377_text
+        assert "Submitted to Palomar (verification in progress)" in a377_text
+        assert "Mechanical preflight passed" not in a377_text
         assert "Registered on Palomar" not in a377_text
         assert "12 comparator-audited declarations" in a377_text
         await page.locator(".proof-decls details summary").click()
