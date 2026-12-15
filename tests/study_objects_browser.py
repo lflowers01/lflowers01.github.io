@@ -5,6 +5,107 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'http://127.0.0.1:49280'
+MONOTONE_ROUTES = ('/', '/home-study.html', '/websites', '/ai')
+MONOTONE_THEMES = ('oled', 'forest')
+FORBIDDEN_COPPER_STYLES = {
+    '#b08e70',
+    '#d3ac85',
+    '#c87d55',
+    'rgb(176,142,112)',
+    'rgb(211,172,133)',
+    'rgb(200,125,85)',
+}
+
+
+def _normalize_style(value: str) -> str:
+    return ''.join(value.strip().lower().split())
+
+
+async def assert_monotone_ascii(browser):
+    page = await browser.new_page(viewport={'width': 1440, 'height': 900})
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    await page.route('**/api/visits', lambda r: r.fulfill(json={'visits': 9}))
+    try:
+        for route in MONOTONE_ROUTES:
+            await page.goto(BASE + route)
+            await page.evaluate('document.fonts.ready')
+            await page.wait_for_function(
+                "() => { const f = typeof fields !== 'undefined' && fields.find(x => x.spins); "
+                "return Boolean(f && f.objectGeometry && f.canvas.width > 0 && f.canvas.height > 0); }"
+            )
+            for theme in MONOTONE_THEMES:
+                result = await page.evaluate('''(theme) => {
+                  document.documentElement.dataset.theme = theme;
+                  document.body.dataset.theme = theme;
+                  if (typeof syncThemeColors === 'function') syncThemeColors();
+                  const field = fields.find(f => f.spins);
+                  const ctx = field.ctx;
+                  const g = field.objectGeometry;
+                  const prevEvents = field.events.slice();
+                  const prevMarks = new Map(field.marks);
+                  const prevActiveUntil = field.activeUntil;
+                  const origFillText = ctx.fillText;
+                  const origFill = ctx.fill;
+                  const origStroke = ctx.stroke;
+                  const styles = new Set();
+                  try {
+                    const now = performance.now();
+                    field.pulse(g.cx, g.cy);
+                    field.marks.set('10,10', { x: 10, y: 10, expires: now + 2000 });
+                    field.events.push({ x: g.cx + 20, y: g.cy, time: now, type: 'scatter' });
+                    ctx.fillText = function(...args) {
+                      if (typeof this.fillStyle === 'string') styles.add(this.fillStyle);
+                      return origFillText.apply(this, args);
+                    };
+                    ctx.fill = function(...args) {
+                      if (typeof this.fillStyle === 'string') styles.add(this.fillStyle);
+                      return origFill.apply(this, args);
+                    };
+                    ctx.stroke = function(...args) {
+                      if (typeof this.strokeStyle === 'string') styles.add(this.strokeStyle);
+                      return origStroke.apply(this, args);
+                    };
+                    field.draw(now + 60);
+                    const { data } = ctx.getImageData(0, 0, field.canvas.width, field.canvas.height);
+                    let litPixels = 0;
+                    let orangePixels = 0;
+                    for (let i = 0; i < data.length; i += 4) {
+                      const r = data[i], gCh = data[i + 1], a = data[i + 3];
+                      if (a >= 40) {
+                        litPixels++;
+                        if (r - gCh > 14) orangePixels++;
+                      }
+                    }
+                    const computedCopper = getComputedStyle(document.body).getPropertyValue('--copper').trim();
+                    return {
+                      styles: [...styles],
+                      litPixels,
+                      orangePixels,
+                      computedCopper,
+                    };
+                  } finally {
+                    ctx.fillText = origFillText;
+                    ctx.fill = origFill;
+                    ctx.stroke = origStroke;
+                    field.events = prevEvents;
+                    field.marks = prevMarks;
+                    field.activeUntil = prevActiveUntil;
+                    field.draw(performance.now());
+                  }
+                }''', theme)
+                styles = result['styles']
+                assert styles, (route, theme, 'empty recorded style set')
+                forbidden = set(FORBIDDEN_COPPER_STYLES)
+                if result['computedCopper']:
+                    forbidden.add(_normalize_style(result['computedCopper']))
+                copper_hits = [s for s in styles if _normalize_style(s) in forbidden]
+                assert not copper_hits, (route, theme, copper_hits, styles)
+                assert result['litPixels'] > 200, (route, theme, result['litPixels'])
+                assert result['orangePixels'] == 0, (route, theme, result['orangePixels'], result['litPixels'])
+        assert not errors, errors
+    finally:
+        await page.close()
 
 
 async def main():
@@ -91,8 +192,10 @@ async def main():
               return last && {x:rect.left+last.x,y:rect.top+last.y};
             }''')
             assert pulse == point, (route, point, pulse)
+        await locked.close()
+        await assert_monotone_ascii(browser)
         await browser.close()
-        print('All four silhouettes differ; touch selection works; main homepage keeps its torus; locked artwork ripples at the click.')
+        print('All four silhouettes differ; touch selection works; main homepage keeps its torus; locked artwork ripples at the click; ASCII art stays monotone across routes and themes.')
 
 
 asyncio.run(main())

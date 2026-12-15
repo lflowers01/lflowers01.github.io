@@ -41,7 +41,7 @@ function getTorusPoints() {
 let renderMode = 'hybrid', clickEffect = 'wave', frame = 0, wakeTimer = 0, lastFrame = 0;
 let audioLevel = 0, audioTarget = 0, audioFrameTime = 0;
 let musicWaveform = null;
-let themeInk = '#e8e4dc', themeCopper = '#c87d55', isForest = false, cachedThemeKey = null;
+let themeInk = '#e8e4dc', isForest = false, cachedThemeKey = null;
 const fields = [];
 function syncThemeColors() {
   const theme = document.body.dataset.theme || document.documentElement.dataset.theme || '';
@@ -51,7 +51,6 @@ function syncThemeColors() {
   }
   const style = getComputedStyle(document.body);
   themeInk = style.getPropertyValue('--accent').trim() || themeInk;
-  themeCopper = style.getPropertyValue('--copper').trim() || themeCopper;
   cachedThemeKey = document.body.dataset.theme || '';
   isForest = cachedThemeKey === 'forest';
 }
@@ -149,7 +148,7 @@ class ArtField {
     if (this.canChangeObject) this.describeObject();
     this._textRegions = []; this.copyBottom = 0; this.regionsDirty = true; this.textMask = null;
     this._waveLut = null; this._gridLut = null; this._hiBuf = null; this._loBuf = null; this._dotBuf = null;
-    this._lightBuf = null; this._depthBuf = null; this._toneBuf = null; this._lastWaveDraw = -999; this._drawnOnce = false;
+    this._lightBuf = null; this._depthBuf = null; this._lastWaveDraw = -999; this._drawnOnce = false;
     new ResizeObserver(() => {
       const rect = canvas.getBoundingClientRect(); this.width = rect.width || 1; this.height = rect.height || 1;
       const ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -409,7 +408,6 @@ class ArtField {
     const totalCells = cols * rows;
     const light = this._lightBuf?.length === totalCells ? (this._lightBuf.fill(0), this._lightBuf) : (this._lightBuf = new Float32Array(totalCells));
     const depth = this._depthBuf?.length === totalCells ? (this._depthBuf.fill(-10), this._depthBuf) : (this._depthBuf = new Float32Array(totalCells).fill(-10));
-    const tone = this._toneBuf?.length === totalCells ? (this._toneBuf.fill(0), this._toneBuf) : (this._toneBuf = new Uint8Array(totalCells));
     if (this.error) {
       const bitmap = ['10001  01110  10001', '10001  10001  10001', '10001  10001  10001', '11111  10001  11111', '00001  10001  00001', '00001  10001  00001', '00001  01110  00001'];
       const scale = Math.max(1, Math.floor(Math.min(cols * .8 / bitmap[0].length, rows * .35 / bitmap.length)));
@@ -417,7 +415,7 @@ class ArtField {
       for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
         if (bitmap[Math.floor((row - top) / scale)]?.[Math.floor((col - left) / scale)] === '1') light[row * cols + col] = .65 + .2 * Math.sin(col * .07 + row * .09);
       }
-      return { light, tone, cols, rows, cx: width / 2, cy: height * .43, size: 0 };
+      return { light, cols, rows, cx: width / 2, cy: height * .43, size: 0 };
     }
     const narrow = width <= 700 && !this.pad;
     const cx = this.pad ? width * .54 : narrow ? width * .55 : width / 2 + Math.min(width, 1500) * .25;
@@ -448,7 +446,7 @@ class ArtField {
       const px = Math.floor((cx + a * scale) * invCell), py = Math.floor((cy + c * scale) * invCell);
       if (px < 0 || py < 0 || px >= cols || py >= rows) return;
       const index = py * cols + px;
-      if (d > depth[index]) { depth[index] = d; light[index] = value; tone[index] = outer === true || value > .76 ? 1 : 0; }
+      if (d > depth[index]) { depth[index] = d; light[index] = value; }
     };
     if (this.multiForm && this.objectType) {
       const pts = studyForms[this.objectType].flatPoints || studyForms[this.objectType].points;
@@ -480,7 +478,7 @@ class ArtField {
         }
       }
     }
-    return { light, tone, cols, cx, cy, size };
+    return { light, cols, cx, cy, size };
   }
   draw(now) {
     const ctx = this.ctx; if (!ctx) return;
@@ -497,7 +495,7 @@ class ArtField {
       if (progress >= 1) this.objectTransition = null;
       else scramble = Math.sin(progress*Math.PI);
     }
-    const ink = themeInk, copper = themeCopper;
+    const ink = themeInk;
     ctx.clearRect(0, 0, width, height); ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 1;
     if (this.music) {
       // Before a track's waveform loads (or if SoundCloud is unavailable), a low resting band keeps the line across the section.
@@ -699,8 +697,6 @@ class ArtField {
     const halfCell = cell / 2, halfRow = rowHeight / 2;
     const audioScale = 1 + audioLevel * (this.spins ? .08 : .05);
     const hasSpinsOrErr = this.spins || this.error;
-    const dualTone = this.spins || this.pad;
-    const objTone = dualTone && object ? object.tone : null;
     const waveEvents = [];
     for (const event of this.events) {
       if (event.type !== 'wave') continue;
@@ -790,7 +786,6 @@ class ArtField {
           }
           value += waveBoost;
         }
-        const postWaveValue = value;
         const threshold = bayerNorm[bayerRow + (col & 3)];
         const lens = rowNearPtr && (x - ptrX) * (x - ptrX) + ptrDy2 < 11025;
         const characters = decode || characterPart || renderMode === 'ascii' || (renderMode === 'hybrid' && !lens);
@@ -805,11 +800,10 @@ class ArtField {
           dotBuf[dotLen++] = x + halfCell; dotBuf[dotLen++] = y + halfRow;
           continue;
         }
-        const copperCell = objTone !== null && ((objTone[objRowOffset + col] === 1 && objectValue > .12 && !decode) || (waveBoost > 0 && (inNav || decode ? waveBoost : postWaveValue - objectValue) > .22));
-        const nextInk = characterPart ? 1 : copperCell ? 2 : 0;
+        const nextInk = characterPart ? 1 : 0;
         if (inkMode !== nextInk) {
           inkMode = nextInk;
-          ctx.fillStyle = ctx.strokeStyle = nextInk === 1 ? '#ffffff' : nextInk === 2 ? copper : ink;
+          ctx.fillStyle = ctx.strokeStyle = nextInk === 1 ? '#ffffff' : ink;
         }
         const alpha = (this.footer ? (characterPart ? .30 + .65 * reveal : .30) : quietBackground ? .055 : .88) * textFade;
         if (alpha !== lastAlpha) ctx.globalAlpha = lastAlpha = alpha;
@@ -840,14 +834,14 @@ class ArtField {
         }
       }
       if (anyCorner) {
-        if (inkMode !== 2) { ctx.strokeStyle = ctx.fillStyle = copper; inkMode = 2; }
+        if (inkMode !== 0) { ctx.strokeStyle = ctx.fillStyle = ink; inkMode = 0; }
         ctx.lineWidth = 1;
-        ctx.globalAlpha = (isForest ? .28 : .34) * minFade;
+        ctx.globalAlpha = (isForest ? .22 : .26) * minFade;
         ctx.stroke();
       }
     }
-    if (inkMode !== 2 && (this.marks.size || this.events.length)) {
-      ctx.strokeStyle = ctx.fillStyle = copper; inkMode = 2;
+    if (inkMode !== 0 && (this.marks.size || this.events.length)) {
+      ctx.strokeStyle = ctx.fillStyle = ink; inkMode = 0;
     }
     for (const [key, mark] of this.marks) {
       if (mark.expires <= now) { this.marks.delete(key); continue; }

@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT / "scripts"))
 from build import build, markdown, validate_tools
 from posts import load_posts
@@ -1465,6 +1466,18 @@ class SiteTests(unittest.TestCase):
             else:
                 actual_non_redirect.add(rel)
         self.assertEqual(actual_non_redirect, expected_non_redirect)
+
+    def test_ascii_art_uses_monotone_accent_without_copper(self):
+        for path in (ROOT / "assets/plan/demo-art.js", DIST / "assets/plan/demo-art.js"):
+            label = path.relative_to(ROOT).as_posix()
+            self.assertTrue(path.is_file(), label)
+            js = path.read_text(encoding="utf-8")
+            self.assertIn("getPropertyValue('--accent')", js, label)
+            for forbidden in ("--copper", "themeCopper", "dualTone", "copperCell", "_toneBuf"):
+                self.assertNotIn(forbidden, js, f"{label}: unexpected {forbidden}")
+            js_lower = js.lower()
+            for hex_code in ("#c87d55", "#b08e70", "#d3ac85"):
+                self.assertNotIn(hex_code, js_lower, f"{label}: unexpected {hex_code}")
 
 
 class CounterTests(unittest.TestCase):
