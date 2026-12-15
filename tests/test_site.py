@@ -370,7 +370,9 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/projects/wowii-399c"', proofs_index)
         self.assertIn('href="/projects/oeis-a278847"', proofs_index)
         pdf_dist = dist / "assets/projects/wowii-399c-disproof.pdf"
+        expected_wowii_sha = "533884b1c78607bfaa44684fca07eb74d1b18c6a2ebc6bb8e7c742589b69b6a6"
         self.assertTrue(pdf_dist.is_file())
+        self.assertEqual(hashlib.sha256(pdf_dist.read_bytes()).hexdigest(), expected_wowii_sha)
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
             hashlib.sha256((ROOT / "assets/projects/wowii-399c-disproof.pdf").read_bytes()).hexdigest(),
@@ -1383,6 +1385,14 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn("sameAs", ld, slug)
         self.assertEqual(emitted_dois, {"wowii-399c": expected_doi})
         import hashlib
+        ds_by_slug = {dp["slug"]: dp for dp in ds_proofs}
+        for proof in proofs:
+            hosted_pdf = dist / proof["pdf"].lstrip("/")
+            self.assertEqual(
+                hashlib.sha256(hosted_pdf.read_bytes()).hexdigest(),
+                ds_by_slug[proof["id"]]["paper_sha256"],
+                f"Hosted PDF SHA-256 drift vs dataset for {proof['id']}",
+            )
         for canonical_pdf, alias_pdf in (
             ("assets/projects/wowii-399c.pdf", "assets/projects/wowii-399c-disproof.pdf"),
             ("assets/projects/cycles-weight-divisible-by-k.pdf", "assets/projects/cycles-weight-divisible-by-3.pdf"),

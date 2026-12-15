@@ -7,7 +7,7 @@
   "total_paper_pages": 205,
   "total_lean_lines": 100107,
   "total_primary_theorems": 128,
-  "total_verifier_runtime_ms": 768.01,
+  "total_verifier_runtime_ms": 1187.96,
   "proofs": [
     {
       "slug": "wowii-399c",
@@ -22,9 +22,9 @@
       },
       "repo_url": "https://github.com/lflowers01/wowii-399c",
       "locked_commit": "96a841ed3ceae3c4ec9c400d0ada11f866f512b8",
-      "head_commit": "a5e31cb5bdb141ddee19cb3fab90d0a5e5cf3fb0",
-      "paper_pdf_url": "https://github.com/lflowers01/wowii-399c/blob/a5e31cb5bdb141ddee19cb3fab90d0a5e5cf3fb0/paper/wowii-399c-disproof.pdf",
-      "paper_sha256": "af52233c93449b22410f4e07d261e422d8973a8c970eab9c7dfe6af968c06f85",
+      "head_commit": "2e0e683d2f498a9a32f0b401ad87fe73e0b6b9eb",
+      "paper_pdf_url": "https://github.com/lflowers01/wowii-399c/blob/2e0e683d2f498a9a32f0b401ad87fe73e0b6b9eb/paper/wowii-399c-disproof.pdf",
+      "paper_sha256": "533884b1c78607bfaa44684fca07eb74d1b18c6a2ebc6bb8e7c742589b69b6a6",
       "paper_pages": 7,
       "doi": "10.5281/zenodo.25149401",
       "palomar": {
@@ -1816,7 +1816,7 @@
       },
       "repo_url": "https://github.com/lflowers01/non-nested-matching",
       "locked_commit": "396056f4fa277c73f3d45e2f1d2a0366bffa60a4",
-      "head_commit": "ed990dd1d0ef7f4a5aea839f84ef14e3d78bbb00",
+      "head_commit": "b540604d624095bff79a188c2e9c2e994bda1572",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/non-nested-matching.pdf",
       "paper_sha256": "1e8df772512a93150cf099c04a5e2efe8c7d4145916f6f6b077e3ecdcf04867b",
       "paper_pages": 17,
@@ -8072,7 +8072,7 @@
       "paper_pages": 22,
       "doi": null,
       "palomar": {
-        "status": "q1-approved-slot5-queued",
+        "status": "q1-approved-cooldown-queued",
         "submission_id": null,
         "palomar_id": null
       },
@@ -10945,8 +10945,8 @@
       "paper_pages": 18,
       "doi": null,
       "palomar": {
-        "status": "preflight-passed-queued",
-        "submission_id": null,
+        "status": "verifying",
+        "submission_id": "r6rx8d64js4t",
         "palomar_id": null
       },
       "lean": {
