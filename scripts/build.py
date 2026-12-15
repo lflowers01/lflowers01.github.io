@@ -401,6 +401,7 @@ def build():
         "\n.reading-page .back-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surface) 78%,transparent);font:12px/1.3 'Departure',Departure-fallback,monospace;color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06)}"
         ".reading-page:not(:has(.proofs-catalog))>.report-summary{padding-bottom:20px;border-bottom:1px solid color-mix(in srgb,var(--copper) 30%,var(--line))}"
         ".reading-page:not(:has(.proofs-catalog)) .prose h2:not(.sr-only){padding-top:20px;border-top:1px solid color-mix(in srgb,var(--line) 72%,transparent)}"
+        "@media(max-width:700px){.reading-page h1{font-size:clamp(30px,7.8vw,36px);line-height:1.06}}"
         ".reading-page .prose blockquote{padding:14px 18px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:inset 3px 0 0 var(--copper),inset 0 1px 0 oklch(1 0 0 / 0.05)}"
     )
     if revamp_raw:

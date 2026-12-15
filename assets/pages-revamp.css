@@ -499,6 +499,11 @@ section.archive-entry .archive-period {
 }
 
 @media (max-width: 700px) {
+  .reading-page h1 {
+    font-size: clamp(30px, 7.8vw, 36px);
+    line-height: 1.06;
+  }
+
   .reading-page .project-card,
   .reading-page .entry-list a {
     padding: 18px 48px 18px 18px;
