@@ -7,7 +7,7 @@
   "total_paper_pages": 205,
   "total_lean_lines": 100107,
   "total_primary_theorems": 128,
-  "total_verifier_runtime_ms": 1166.56,
+  "total_verifier_runtime_ms": 768.01,
   "proofs": [
     {
       "slug": "wowii-399c",
@@ -1392,7 +1392,7 @@
       "paper_pages": 9,
       "doi": null,
       "palomar": {
-        "status": "review-ready",
+        "status": "registration-consented",
         "submission_id": "5xkv4tpfqfog",
         "palomar_id": null
       },
@@ -10122,7 +10122,7 @@
       "paper_pages": 15,
       "doi": null,
       "palomar": {
-        "status": "awaiting-review",
+        "status": "registration-consented",
         "submission_id": "wpirpz5ri5sl",
         "palomar_id": null
       },
@@ -14432,7 +14432,7 @@
       "paper_pages": 16,
       "doi": null,
       "palomar": {
-        "status": "review-ready",
+        "status": "registration-consented",
         "submission_id": "mixzmovr3hsd",
         "palomar_id": null
       },
@@ -27319,7 +27319,7 @@
       "paper_pages": 15,
       "doi": null,
       "palomar": {
-        "status": "review-ready",
+        "status": "registration-consented",
         "submission_id": "tsusippv7ytm",
         "palomar_id": null
       },

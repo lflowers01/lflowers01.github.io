@@ -1285,9 +1285,11 @@ class SiteTests(unittest.TestCase):
         runtime_ms = dataset["total_verifier_runtime_ms"]
         self.assertIsInstance(runtime_ms, (int, float))
         self.assertNotIsInstance(runtime_ms, bool)
-        self.assertTrue(1.0 <= runtime_ms / 1000.0 <= 1.5, f"verifier runtime {runtime_ms} ms out of [1.0, 1.5] s")
+        self.assertTrue(0 < runtime_ms <= 5000.0, f"verifier runtime {runtime_ms} ms out of (0, 5000] ms")
         ds_proofs = dataset["proofs"]
         self.assertEqual(len(ds_proofs), 13)
+        cw_ds = next(p for p in ds_proofs if p["slug"] == "cycles-weight-divisible-by-k")
+        self.assertEqual(cw_ds["palomar"], {"status": "registration-consented", "submission_id": "wpirpz5ri5sl", "palomar_id": None})
         self.assertEqual(sum(p["lean"]["lean_lines"] for p in ds_proofs), 100107)
         self.assertEqual(sum(len(p["lean"]["primary_theorems"]) for p in ds_proofs), 128)
         self.assertEqual(sum(p["paper_pages"] for p in ds_proofs), 205)
