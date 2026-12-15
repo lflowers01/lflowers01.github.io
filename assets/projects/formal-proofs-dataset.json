@@ -7,7 +7,7 @@
   "total_paper_pages": 205,
   "total_lean_lines": 100107,
   "total_primary_theorems": 128,
-  "total_verifier_runtime_ms": 1187.96,
+  "total_verifier_runtime_ms": 1744.07,
   "proofs": [
     {
       "slug": "wowii-399c",
@@ -1386,15 +1386,15 @@
       },
       "repo_url": "https://github.com/lflowers01/oeis-a278847",
       "locked_commit": "6951658a72039727ca5f383a3024914ee3663bb9",
-      "head_commit": "fd9788abe14a1b6e068ab561f02933653693b6b1",
+      "head_commit": "6354e41fa1a1bf2a780b530df3e211b851c92070",
       "paper_pdf_url": "https://github.com/lflowers01/oeis-a278847/blob/6951658a72039727ca5f383a3024914ee3663bb9/paper/oeis-a278847.pdf",
       "paper_sha256": "073819d99bd1a6afdaadf9226c76f0477520fa7b70b672f239107e244e6ccc6a",
       "paper_pages": 9,
-      "doi": null,
+      "doi": "10.5281/zenodo.25248546",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "5xkv4tpfqfog",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-15-000049"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",

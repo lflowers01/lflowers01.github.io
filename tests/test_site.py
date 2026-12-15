@@ -434,15 +434,26 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('@', main_body)
             self.assertNotIn('mailto:', main_body)
             self.assertIn('Verified in Lean 4 (kernel-checked, comparator-audited)', main_body)
-            self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+            self.assertIn('Registered on Palomar (PALOMAR-2026-12-15-000049)', main_body)
+            self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000049" target="_blank" rel="noopener"', page_html)
+            self.assertIn('10.5281/zenodo.25248546', main_body)
+            self.assertIn('href="https://doi.org/10.5281/zenodo.25248546" target="_blank" rel="noopener"', page_html)
+            self.assertIn('href="https://github.com/lflowers01/oeis-a278847/releases/tag/v1.0.0" target="_blank" rel="noopener"', page_html)
             self.assertNotIn('Registration pending', main_body)
             self.assertIn('Lucas Daniel Flowers', main_body)
             self.assertIn('Gemini 4 Carbon', main_body)
         a278_main = a278_html.split('<main', 1)[1].split('</main>', 1)[0]
         a278_entry = proofs_html.split('id="oeis-a278847"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', a278_entry)
-        self.assertNotIn('Registered on Palomar', a278_entry)
-        self.assertNotIn('Registered on Palomar', a278_main)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-15-000049)', a278_entry)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-15-000049)', a278_main)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-15-000049-v1.json" target="_blank" rel="noopener"', a278_main)
+        self.assertIn('Registered (2)', proofs_html)
+        self.assertNotIn('Submitted to Palomar', a278_entry)
+        self.assertNotIn('Submitted to Palomar', a278_main)
+        self.assertNotIn('5xkv4tpfqfog', a278_entry)
+        self.assertNotIn('5xkv4tpfqfog', a278_main)
+        self.assertNotIn('google-deepmind/formal-conjectures', a278_entry)
+        self.assertNotIn('google-deepmind/formal-conjectures', a278_main)
         for decl in (
             'OeisA278847.conjecture_1',
             'OeisA278847.dvd_iff_not_prime',
@@ -1183,12 +1194,16 @@ class SiteTests(unittest.TestCase):
             self.assertIsNone(_re.search(r"\b\d{4}-\d{2}-\d{2}\b", meta_bar), f"Unexpected date on proof card top: {meta_bar!r}")
             self.assertNotIn("/ Registered", meta_bar)
         consented_slugs = {
-            "oeis-a278847", "karpov-karabekyan-scoring-range", "oeis-a355350", "oeis-a161800",
+            "karpov-karabekyan-scoring-range", "oeis-a355350", "oeis-a161800",
             "oeis-a377979", "non-nested-matching", "turning-codes-spanning-paths",
             "kalai-meagher-triangulations", "periodic-costas", "cycles-weight-divisible-by-k",
         }
         preflight_slugs = {"oeis-a289315", "bipartite-strong-edge-ore"}
-        registered_slugs = {"wowii-399c"}
+        registered_statuses = {
+            "oeis-a278847": "Registered on Palomar (PALOMAR-2026-12-15-000049)",
+            "wowii-399c": "Registered on Palomar (PALOMAR-2026-12-13-000030, version 1)",
+        }
+        registered_slugs = set(registered_statuses)
         self.assertEqual({p["id"] for p in proofs}, consented_slugs | preflight_slugs | registered_slugs)
         for proof in proofs:
             slug = proof["id"]
@@ -1202,7 +1217,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('<span class="proof-meta-status" data-registered="false">Preflight passed</span>', entry_html, slug)
                 self.assertNotIn("Registered on Palomar", entry_html, slug)
             else:
-                self.assertEqual(proof["palomar_status"], "Registered on Palomar (PALOMAR-2026-12-13-000030, version 1)", slug)
+                self.assertEqual(proof["palomar_status"], registered_statuses[slug], slug)
                 self.assertIn('<span class="proof-meta-status" data-registered="true">Registered on Palomar</span>', entry_html, slug)
             for req_key in (
                 "title", "date", "area", "summary", "problem", "posed_by", "result",
@@ -1304,7 +1319,10 @@ class SiteTests(unittest.TestCase):
         import re as _re
         dist = ROOT / "dist"
         canonical_base = "https://www.lucasflowers.com"
-        expected_doi = "10.5281/zenodo.25149401"
+        expected_dois = {
+            "oeis-a278847": "10.5281/zenodo.25248546",
+            "wowii-399c": "10.5281/zenodo.25149401",
+        }
         for rel in ("assets/projects/formal-proofs-dataset.json", "assets/projects/formal-proofs-manifest.csv"):
             self.assertTrue((dist / rel).is_file(), rel)
             self.assertEqual((dist / rel).read_bytes(), (ROOT / rel).read_bytes(), rel)
@@ -1322,10 +1340,14 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(ds_proofs), 13)
         cw_ds = next(p for p in ds_proofs if p["slug"] == "cycles-weight-divisible-by-k")
         self.assertEqual(cw_ds["palomar"], {"status": "registration-consented", "submission_id": "wpirpz5ri5sl", "palomar_id": None})
+        a278_ds = next(p for p in ds_proofs if p["slug"] == "oeis-a278847")
+        self.assertEqual(a278_ds["palomar"], {"status": "registered", "submission_id": "5xkv4tpfqfog", "palomar_id": "PALOMAR-2026-12-15-000049"})
+        self.assertEqual(a278_ds["locked_commit"], "6951658a72039727ca5f383a3024914ee3663bb9")
+        self.assertEqual(a278_ds["head_commit"], "6354e41fa1a1bf2a780b530df3e211b851c92070")
         self.assertEqual(sum(p["lean"]["lean_lines"] for p in ds_proofs), 100107)
         self.assertEqual(sum(len(p["lean"]["primary_theorems"]) for p in ds_proofs), 128)
         self.assertEqual(sum(p["paper_pages"] for p in ds_proofs), 205)
-        self.assertEqual([(p["slug"], p.get("doi")) for p in ds_proofs if p.get("doi")], [("wowii-399c", expected_doi)])
+        self.assertEqual({p["slug"]: p.get("doi") for p in ds_proofs if p.get("doi")}, expected_dois)
         for dp in ds_proofs:
             self.assertEqual(dp["lean"]["sorry_count"], 0, dp["slug"])
             self.assertEqual(dp["lean"]["native_decide_count"], 0, dp["slug"])
@@ -1333,7 +1355,7 @@ class SiteTests(unittest.TestCase):
         proofs = load_posts(ROOT / "content/proofs", "proofs")
         self.assertEqual(len(proofs), 13)
         self.assertEqual({p["slug"] for p in ds_proofs}, {p["id"] for p in proofs})
-        self.assertEqual([(p["id"], p.get("doi")) for p in proofs if p.get("doi")], [("wowii-399c", expected_doi)])
+        self.assertEqual({p["id"]: p.get("doi") for p in proofs if p.get("doi")}, expected_dois)
         emitted_dois = {}
         for proof in proofs:
             slug = proof["id"]
@@ -1372,18 +1394,19 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(ld["encoding"], {"@type": "MediaObject", "contentUrl": canonical_base + proof["pdf"], "encodingFormat": "application/pdf"})
             self.assertEqual(ld["author"], {"@type": "Person", "name": "Lucas Daniel Flowers", "affiliation": {"@type": "CollegeOrUniversity", "name": "Purdue University"}})
             doi_values = _re.findall(r'<meta name="citation_doi" content="([^"]*)">', page_html)
-            if slug == "wowii-399c":
-                self.assertEqual(proof.get("doi"), expected_doi, slug)
-                self.assertEqual(doi_values, [expected_doi], slug)
-                self.assertIn(f'<meta name="citation_doi" content="{expected_doi}">', head_html, slug)
-                self.assertEqual(ld.get("sameAs"), f"https://doi.org/{expected_doi}", slug)
+            if slug in expected_dois:
+                exp_doi = expected_dois[slug]
+                self.assertEqual(proof.get("doi"), exp_doi, slug)
+                self.assertEqual(doi_values, [exp_doi], slug)
+                self.assertIn(f'<meta name="citation_doi" content="{exp_doi}">', head_html, slug)
+                self.assertEqual(ld.get("sameAs"), f"https://doi.org/{exp_doi}", slug)
                 emitted_dois[slug] = doi_values[0]
             else:
                 self.assertFalse(proof.get("doi"), slug)
                 self.assertEqual(doi_values, [], slug)
                 self.assertNotIn("citation_doi", page_html, slug)
                 self.assertNotIn("sameAs", ld, slug)
-        self.assertEqual(emitted_dois, {"wowii-399c": expected_doi})
+        self.assertEqual(emitted_dois, expected_dois)
         import hashlib
         ds_by_slug = {dp["slug"]: dp for dp in ds_proofs}
         for proof in proofs:

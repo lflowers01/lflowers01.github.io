@@ -79,7 +79,8 @@ async def run_checks(base_url: str):
         assert f"{nt_visible} of {total_entries} shown" == (await page.locator("[data-proofs-count]").inner_text())
         await page.locator('[data-proof-filter="registered"]').click()
         reg_visible = await page.locator(".proof-entry:visible").count()
-        assert reg_visible >= 1
+        assert reg_visible >= 2
+        assert await page.locator("#oeis-a278847").is_visible()
         assert await page.locator("#wowii-399c").is_visible()
 
         # 1d. Quick-jump <select> resets active filter if needed, scrolls, opens drawer, and focuses summary
@@ -122,6 +123,8 @@ async def run_checks(base_url: str):
         assert "Palomar submission pending" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
         assert "Registered on Palomar" in catalog_text
+        assert "PALOMAR-2026-12-15-000049" in catalog_text
+        assert "10.5281/zenodo.25248546" in catalog_text
         assert "PALOMAR-2026-12-13-000030" in catalog_text
         assert "10.5281/zenodo.25149401" in catalog_text
         assert "PR #10437 open (under review)" in catalog_text
@@ -251,9 +254,10 @@ async def run_checks(base_url: str):
         main_text = await page.locator("main").inner_text()
         assert "@" not in main_text
         assert "Zhi-Wei Sun" in main_text
-        assert "Submitted to Palomar (review complete; registration pending)" in main_text
+        assert "Registered on Palomar (PALOMAR-2026-12-15-000049)" in main_text
+        assert "10.5281/zenodo.25248546" in main_text
+        assert "Submitted to Palomar" not in main_text
         assert "Registration pending" not in main_text
-        assert "Registered on Palomar" not in main_text
         assert "OeisA278847.evenPowMatrix_permanent_dvd_of_composite" in main_text
 
         # Default n = 4 (m = 9) on A278847: 620,964 == 0 (mod 9)
