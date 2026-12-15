@@ -1,4 +1,4 @@
-"""Build the static site with Python 3.11+. No third-party dependencies."""
+"""Build the static site with Python 3.11+, markdown-it-py, and PyYAML."""
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 import hashlib
@@ -356,7 +356,7 @@ def build():
     for project in site['projects']:
         if project['image'].startswith('/assets/') and not (ROOT / project['image'].lstrip('/')).is_file():
             raise ValueError(f"Project {project['id']}: image does not exist: {project['image']}")
-    assert site["tracks"] and all(isinstance(t["id"], int) and t["id"] > 0 for t in site["tracks"])
+    assert site["tracks"] and all(isinstance(t["id"], int) and not isinstance(t["id"], bool) and t["id"] > 0 for t in site["tracks"])
     assert all(urlsplit(t["url"]).scheme == "https" and urlsplit(t["url"]).hostname == "soundcloud.com" for t in site["tracks"])
 
     asset_hashes = {}
@@ -389,11 +389,12 @@ def build():
             ".proof-actions{margin:0 0 28px;gap:8px}.proof-actions a{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 45%,var(--surface));font:12px/1.3 'Departure',Departure-fallback,monospace;color:var(--ink);text-decoration:none}.proof-actions a [aria-hidden]{color:var(--copper)}"
             ".proof-details>div{grid-template-columns:112px minmax(0,1fr);align-items:baseline}.proof-details dd{line-height:1.55;color:var(--soft)}.proof-details dd a{color:var(--ink)}.proof-toolchain,.proof-ai-credit{color:var(--soft)}"
             ".prose .proof-decls code{font:12px/1.6 'Departure',Departure-fallback,monospace;color:var(--accent)}.proof-decls details>summary{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer;list-style:none;font:12px/1.5 'Departure',Departure-fallback,monospace;color:var(--accent)}@media(max-width:700px),(pointer:coarse){.proof-decls details>summary{min-height:44px}}.proof-decls details>summary::-webkit-details-marker{display:none}.proof-decls details>summary::before{content:'+';color:var(--copper)}.proof-decls details[open]>summary::before{content:'-'}.proof-decls-list{margin-top:4px;line-height:1.6}"
-            ".proof-glance-box{margin:0 0 34px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 3%,var(--surface)),var(--surface));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06),0 14px 32px oklch(0 0 0 / 0.28)}.proof-glance-box .proof-details{margin:0;gap:0}.proof-glance-box .proof-details>div{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}.proof-glance-box .proof-details>div:first-child{padding-top:0}.proof-glance-box .proof-details>div:last-child{border-bottom:0;padding-bottom:2px}.proof-glance-box .proof-actions{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line)}"
-            ".g11-workbench{margin:0 0 46px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06),0 12px 28px oklch(0 0 0 / 0.28)}.g11-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font:12px/1.6 'Departure',Departure-fallback,monospace;font-variant-numeric:tabular-nums}.g11-workbench>.g11-bar:first-child{margin:-18px -20px 8px;padding:12px 20px;border-radius:7px 7px 0 0;background:color-mix(in srgb,var(--ink) 2.5%,var(--bg));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06)}.g11-svg{display:block;width:100%;height:auto;margin:6px 0 10px}"
-            "@media(max-width:640px){.proof-details>div{grid-template-columns:1fr;gap:2px}.proof-glance-box{padding:16px 16px 14px;margin-bottom:28px}}"
+            ".proof-glance-box{margin:0 0 34px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 97%,var(--ink)),var(--surface));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06),0 14px 32px oklch(0 0 0 / 0.28)}.proof-glance-box .proof-details{margin:0;gap:0}.proof-glance-box .proof-details>div{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}.proof-glance-box .proof-details>div:first-child{padding-top:0}.proof-glance-box .proof-details>div:last-child{border-bottom:0;padding-bottom:2px}.proof-glance-box .proof-actions{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line)}"
+            ".g11-workbench{margin:0 0 46px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06),0 12px 28px oklch(0 0 0 / 0.28)}.g11-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font:12px/1.6 'Departure',Departure-fallback,monospace;font-variant-numeric:tabular-nums}.g11-workbench>.g11-bar:first-child{margin:-18px -20px 8px;padding:12px 20px;border-radius:7px 7px 0 0;background:color-mix(in srgb,var(--bg) 97.5%,var(--ink));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06)}.g11-svg{display:block;width:100%;height:auto;margin:6px 0 10px}"
+            "@media(max-width:700px){.proof-details>div{grid-template-columns:1fr;gap:2px}.proof-glance-box{padding:16px 16px 14px;margin-bottom:28px}}"
         )
-        workbenches_css = minify_css(wb_marker + wb_raw)
+        wb_root = ":root,body{--bg:#000;--surface:#090b09;--ink:#edece4;--soft:#aaa99b;--line:#33382e;--accent:#b7c6a3;--copper:#b08e70;--grid:#1a211a;background:var(--bg);color:var(--ink)}\n"
+        workbenches_css = minify_css(wb_root + wb_marker + wb_raw)
     else:
         site_css_core_raw, workbenches_css = site_css_out, ""
     revamp_raw = read("assets/pages-revamp.css") if (ROOT / "assets/pages-revamp.css").is_file() else ""
@@ -406,7 +407,7 @@ def build():
     )
     if revamp_raw:
         site_css_core_raw += "\n" + revamp_raw
-        workbenches_css = minify_css((wb_marker + wb_raw + "\n" + revamp_raw) if workbenches_css else revamp_raw)
+        workbenches_css = minify_css((wb_root + wb_marker + wb_raw + "\n" + revamp_raw) if workbenches_css else revamp_raw)
     site_css_core = minify_css(site_css_core_raw)
     proof_css_core = minify_css(proof_core_raw)
     desk_css_out = minify_css(read("assets/desk.css"))
@@ -499,12 +500,16 @@ def build():
         og_img = f'<meta property="og:image" content="{escape(img_url, quote=True)}"><meta property="og:image:alt" content="{escape(title, quote=True)}">' if img_url else ""
         tw_card = "summary_large_image" if img_url else "summary"
         tw_img = f'<meta name="twitter:image" content="{escape(img_url, quote=True)}">' if img_url else ""
+        is_404 = path == "404.html"
+        is_noindex = path in {"404.html", "classic.html", "home-study.html"}
+        canonical_tag = "" if is_noindex else f'<link rel="canonical" href="{escape(canonical)}">'
+        og_type = "article" if (path.startswith("notes/") and path != "notes/index.html") or path in async_workbench_pages else "website"
+        crit_css = "<style>html,body{background:#000000;color:#edece4}html[data-theme=forest],body[data-theme=forest]{background:#173629;color:#f5f0e5}img{max-width:100%;height:auto}</style>"
         metadata = (f'<meta name="author" content="{escape(site["name"], quote=True)}">'
-                    f'<meta property="og:type" content="website"><meta property="og:site_name" content="{escape(site["name"], quote=True)}">'
+                    f'<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{escape(site["name"], quote=True)}">'
                     f'<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}">'
                     f'<meta property="og:url" content="{escape(canonical, quote=True)}">{og_img}<meta name="twitter:card" content="{tw_card}">'
                     f'<meta name="twitter:title" content="{escape(title, quote=True)}"><meta name="twitter:description" content="{escape(description, quote=True)}">{tw_img}')
-        is_404 = path == "404.html"
         boot_js = "" if is_404 else BOOTSTRAP_JS
         if workbenches_css and path in sync_workbench_pages:
             wb_link = '<link rel="stylesheet" href="/assets/workbenches.css">'
@@ -517,7 +522,7 @@ def build():
         preload_font = '<link rel="preload" href="/assets/plan/DepartureMono-1.500.woff2" as="font" type="font/woff2" crossorigin>' if (home or path in ("websites.html", "ai.html", "projects/ai-tools.html", "projects/formal-proofs.html", "notes/fifty-years-out.html")) else ""
         base_css_href = "/assets/proof-core.css" if path in async_workbench_pages else "/assets/site.css"
         pages[path] = external_links(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title><link rel="canonical" href="{escape(canonical)}">{metadata}{profile}{extra_head}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers — notebook" href="/feed.xml">{boot_js}<link rel="stylesheet" href="{base_css_href}">{wb_link}{preload_font}<script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/flower.js" defer></script>{home_js}{spec_js}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title>{canonical_tag}{metadata}{profile}{extra_head}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers | notebook" href="/feed.xml">{crit_css}{boot_js}<link rel="stylesheet" href="{base_css_href}">{wb_link}{preload_font}<script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/flower.js" defer></script>{home_js}{spec_js}</head>
 <body data-theme="oled" id="top" data-home="{str(home).lower()}" data-counter="{escape(site['counterEndpoint'],quote=True)}"><a class="skip" href="#main">Skip to content</a><canvas id="ambient-art" class="art-field ambient-art" aria-hidden="true"></canvas>{header.replace(nav, nav + ' aria-current="page"') if nav else header}{body}{footer}</body></html>''', urlsplit(base).hostname)
 
     def project_card(project, link_label=None, eager=False):
@@ -575,7 +580,7 @@ def build():
     pages['index.html'] = pages['index.html'].replace('<script src="/assets/notebook.js"', '<script src="/assets/sand.js" defer></script><script src="/assets/notebook.js"')
     study_values = dict(home_values)
     study_values['desk'] = desk.replace('data-storage-prefix="desk."', 'data-storage-prefix="study.desk." data-item-storage="study.desk.items.v1"')
-    page('home-study.html', 'Homepage study — Lucas Flowers', 'An alternate composition for Lucas Flowers’s homepage.', fill(read('templates/home-study.html'), study_values), True)
+    page('home-study.html', 'Homepage study | Lucas Flowers', 'An alternate composition for Lucas Flowers’s homepage.', fill(read('templates/home-study.html'), study_values), True)
     pages['home-study.html'] = (pages['home-study.html']
         .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/plan/demo-art.js"')
         .replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/home-bundle.css"><!-- /assets/desk.css + /assets/home-study.css --><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
@@ -583,21 +588,22 @@ def build():
         .replace('data-home="true"', 'data-home="false"')
         .replace('<script src="/assets/notebook.js"', '<script src="/assets/sand.js" defer></script><script src="/assets/notebook.js"')
         .replace('<header class="site-header">', '<div class="study-banner"><span>Homepage study</span><a href="/">Compare with current site</a></div><header class="site-header">'))
-    page('classic.html', 'Classic layout — Lucas Flowers', 'Previous separate music and notes layout.', fill(read('templates/home-classic.html'), home_values), True)
+    page('classic.html', 'Classic layout | Lucas Flowers', 'Previous separate music and notes layout.', fill(read('templates/home-classic.html'), home_values), True)
     pages['classic.html'] = pages['classic.html'].replace('</head>', '<meta name="robots" content="noindex"></head>')
-    pages['desk-demo.html'] = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/"><title>Desk layout</title></head><body><a href="/">The desk is now on the homepage.</a></body></html>'
+    pages['desk-demo.html'] = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/"><title>Desk layout</title><style>html,body{background:#000000;color:#edece4}</style></head><body><a href="/">The desk is now on the homepage.</a></body></html>'
 
     def reading(title, intro, content, back="/", back_label="Home"):
         return f'<main id="main" class="project-report reading-page"><a class="back-link" href="{back}">← {back_label}</a><h1>{escape(title)}</h1><p class="report-summary">{intro}</p><div class="prose">{content}</div></main>'
 
-    page("notes/index.html", "Notebook — Lucas Flowers", "Notes on projects, design, and engineering.", reading("Notebook", "Notes on projects, design, and engineering.", f'<ol class="entry-list">{index}</ol>' if index else '<p>More ideas soon.</p>'))
+    page("notes/index.html", "Notebook | Lucas Flowers", "Notes on projects, design, and engineering.", reading("Notebook", "Notes on projects, design, and engineering.", f'<ol class="entry-list">{index}</ol>' if index else '<p>More ideas soon.</p>'))
     for note in site["notes"]:
         note_fig_tpl = ROOT / f"templates/{note['id']}-figure.html"
         note_fig = read(f"templates/{note['id']}-figure.html") if note_fig_tpl.is_file() else ""
         note_data_js = f'<script src="/assets/{note["id"]}-data.js" defer></script>' if (ROOT / f"assets/{note['id']}-data.js").is_file() else ""
         note_js = f'<script src="/assets/{note["id"]}.js" defer></script>' if (ROOT / f"assets/{note['id']}.js").is_file() else ""
         body = reading(note["title"], f'<time datetime="{note["date"]}">{note["date"]}</time>', note_fig + markdown(note["body"]) + note_data_js + note_js, "/notes/", "All notes")
-        page(f"notes/{note['id']}.html", note["title"] + " — Lucas Flowers", note["excerpt"], body)
+        note_ld = '<script type="application/ld+json">' + data_json({"@context": "https://schema.org", "@type": "BlogPosting", "headline": note["title"], "description": note["excerpt"], "datePublished": note["date"], "url": base + "/notes/" + note["id"], "author": {"@type": "Person", "name": site["name"], "url": base + "/"}}) + '</script>'
+        page(f"notes/{note['id']}.html", note["title"] + " | Lucas Flowers", note["excerpt"], body, extra_head=note_ld)
     # High-school work: one archive page, listed at the bottom of the projects index, never on the homepage.
     archive = json.loads(read("content/archive.json"))
     for entry in archive:
@@ -608,11 +614,11 @@ def build():
         shot = f'<figure class="project-shot">{responsive_img(f"/assets/archive/{slug}.jpg", f"Screenshot of {entry_title}", sizes="(max-width: 700px) 92vw, 638px")}</figure>' if (ROOT / f"assets/archive/{slug}.jpg").exists() else ""
         links = " · ".join(f'<a href="{escape(l["url"], quote=True)}"{" target=\"_blank\" rel=\"noopener\"" if l["url"].startswith("https://") else ""}>{escape(l["label"])} ↗</a>' for l in entry["links"])
         return f'<section class="archive-entry" id="{entry["id"]}"><h2>{escape(entry["title"])}</h2><p class="archive-period">{escape(entry["period"])}</p>{shot}' + "".join(f"<p>{escape(t)}</p>" for t in entry["paragraphs"]) + (f"<p>{links}</p>" if links else "") + "</section>"
-    page("projects/archive.html", "High school archive — Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
+    page("projects/archive.html", "High school archive | Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
     archive_list = f'<details class="archive-list"><summary><h2>High school archive</h2><span class="archive-count">{len(archive)} projects</span></summary><p>Earlier work, kept for the record. Select a project to read about it.</p><ol class="entry-list">' + "".join(f'<li><a href="/projects/archive.html#{e["id"]}"><time>{escape(e["period"])}</time><h3>{escape(e["title"])}</h3><p>{escape(e["summary"])}</p><span class="row-arrow" aria-hidden="true">→</span></a></li>' for e in archive) + "</ol></details>"
     tools_card = project_card(tools_project, "Browse the tools")
     proofs_card = project_card(proofs_project, "Browse the proofs")
-    page("projects/index.html", "Projects — Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + proofs_card + "".join(project_card(p, eager=(i == 0)) for i, p in enumerate(standalone_projects)) + archive_list))
+    page("projects/index.html", "Projects | Lucas Flowers", "Current projects and independent builds by Lucas Flowers.", reading("Projects", "Current work, with room for what comes next.", '<h2 class="sr-only">Current projects</h2>' + tools_card + proofs_card + "".join(project_card(p, eager=(i == 0)) for i, p in enumerate(standalone_projects)) + archive_list))
     proofs_intro = "Machine-checked mathematics in Lean 4 and Mathlib, with kernel-audited declarations and companion papers."
     proof_total = len(site["proofs"])
     area_counts = {}
@@ -638,7 +644,7 @@ def build():
         "filters": "".join(proof_filter_btns),
         "entries": "".join(map(proof_entry, site["proofs"])),
     })
-    page("projects/formal-proofs.html", "Formal proofs — Lucas Flowers", proofs_intro,
+    page("projects/formal-proofs.html", "Formal proofs | Lucas Flowers", proofs_intro,
          reading("Formal proofs", proofs_intro, proofs_content, "/projects/", "All projects"))
     tools_intro = "Tools I built for AI agents and everyday work. Each one lives on GitHub with its own instructions."
     tool_filters = "".join(
@@ -648,11 +654,11 @@ def build():
     tools_content = fill(read("templates/ai-tools.html"), {
         "filters": tool_filters, "entries": "".join(map(tool_entry, tools)), "email": CONTACT_EMAIL,
     })
-    page("projects/ai-tools.html", "AI tools — Lucas Flowers", tools_intro,
+    page("projects/ai-tools.html", "AI tools | Lucas Flowers", tools_intro,
          reading("AI tools", tools_intro, tools_content, "/projects/", "All projects"))
     site_rows = ''.join(f'<li><a class="web-row" href="{w["url"]}"><div><h3>{escape(w["title"])}</h3><p>{escape(w["text"])}</p><span class="site-meta">{w["domain"]} ↗</span></div>{shot_img(w, eager=(idx == 0))}</a></li>' for idx, w in enumerate(websites))
-    page("websites.html", "Websites — Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
-    page("ai.html", "AI help — Lucas Flowers", "AI help for your team: one working session on a real task, a one-page plan, and no personal data in AI tools.", read("templates/ai.html"))
+    page("websites.html", "Websites | Lucas Flowers", "Websites built by Lucas Flowers, who is open to new web design clients.", fill(read("templates/websites.html"), {"site-rows": site_rows, "mail": "mailto:lucas@lucasflowers.net?subject=Website%20help"}))
+    page("ai.html", "AI help | Lucas Flowers", "AI help for your team: one working session on a real task, a one-page plan, and no personal data in AI tools.", read("templates/ai.html"))
     for client_page in ('websites.html', 'ai.html'):
         pages[client_page] = (pages[client_page]
             .replace('</head>', '<link rel="stylesheet" href="/assets/home-study.css"></head>')
@@ -664,7 +670,7 @@ def build():
         shot = read(f"templates/{project['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(project["image"], project["imageAlt"], sizes="(max-width: 500px) 68vw, (max-width: 880px) 92vw, 838px", eager=True)}</figure>' if project.get("image") else "")
         extra_js = f'<script src="/assets/{project["id"]}.js" defer></script>' if (ROOT / f"assets/{project['id']}.js").is_file() else ""
         content = meta + shot + markdown(project["body"]) + (f'<p class="report-source-wrap"><a class="report-source-link" href="{escape(project["repo"], quote=True)}" target="_blank" rel="noopener">Source ↗</a></p>' if project["repo"] else "") + extra_js
-        page(f"projects/{project['id']}.html", project["title"] + " — Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"), image=project.get("image", ""))
+        page(f"projects/{project['id']}.html", project["title"] + " | Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"), image=project.get("image", ""))
 
     for proof in site["proofs"]:
         disclosure = f'<aside class="tools-skill-pack proof-disclosure" aria-label="Disclosure"><p>{escape(proof["disclosure"])}</p></aside>'
@@ -687,18 +693,19 @@ def build():
         }
         if doi:
             scholar_ld["sameAs"] = "https://doi.org/" + doi
+        proof_author = proof.get("author", "Lucas Daniel Flowers")
         proof_head = (
             f'<meta name="citation_title" content="{escape(proof["title"], quote=True)}">'
-            '<meta name="citation_author" content="Lucas Daniel Flowers">'
+            f'<meta name="citation_author" content="{escape(proof_author, quote=True)}">'
             '<meta name="citation_author_institution" content="Purdue University">'
             f'<meta name="citation_publication_date" content="{escape(proof["date"].replace("-", "/"), quote=True)}">'
             f'<meta name="citation_pdf_url" content="{escape(base + proof["pdf"], quote=True)}">'
             + (f'<meta name="citation_doi" content="{escape(doi, quote=True)}">' if doi else "")
             + f'<script type="application/ld+json">{data_json(scholar_ld)}</script>'
         )
-        page(f"projects/{proof['id']}.html", proof["title"] + " — Lucas Flowers", proof["summary"], reading(proof["title"], escape(proof["summary"]), content, "/projects/formal-proofs.html", "Formal proofs"), image=proof.get("image", ""), extra_head=proof_head)
+        page(f"projects/{proof['id']}.html", proof["title"] + " | Lucas Flowers", proof["summary"], reading(proof["title"], escape(proof["summary"]), content, "/projects/formal-proofs.html", "Formal proofs"), image=proof.get("image", ""), extra_head=proof_head)
 
-    page("about.html", "About — Lucas Flowers", "Lucas Flowers, AI major at Purdue University, minoring in electrical and computer engineering.", reading("Hi, I'm Lucas.", "Artificial Intelligence at Purdue University, minoring in electrical and computer engineering.", '''<figure class="about-portrait"><img src="/assets/portrait.webp" width="420" height="630" alt="Lucas Flowers"></figure>
+    page("about.html", "About | Lucas Flowers", "Lucas Flowers, AI major at Purdue University, minoring in electrical and computer engineering.", reading("Hi, I'm Lucas.", "Artificial Intelligence at Purdue University, minoring in electrical and computer engineering.", '''<figure class="about-portrait"><img src="/assets/portrait.webp" width="420" height="630" alt="Lucas Flowers"></figure>
 <p>I'm from Phoenix and I'm in my first year at Purdue. I'm studying AI, minoring in electrical and computer engineering, and part of the John Martinson Honors College.</p>
 <p>I want to build machines that can sense what's around them and decide what to do. That means I need to understand the electronics as well as the software.</p>
 <h2>At Purdue</h2>
@@ -712,7 +719,7 @@ def build():
 <h2>Get in touch</h2>
 <p>I'm looking for research at Purdue and summer 2027 internships in robotics, embedded systems, manufacturing or applied AI, especially in Phoenix or San Diego. If you're working on something in one of those areas, I'd like to hear about it.</p>
 <p class="about-links"><a href="mailto:lucas@lucasflowers.net">lucas@lucasflowers.net</a><a href="https://linkedin.com/in/lucas-flowers-phx" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/lflowers01" target="_blank" rel="noopener">GitHub</a><a href="/Resume.pdf">Résumé (PDF)</a></p>'''))
-    page("404.html", "404 — Page not found", "Page not found.", '')
+    page("404.html", "404 | Page not found", "Page not found.", '')
     error_head = pages['404.html'].split('<body', 1)[0]
     error_head = re.sub(r'<script\b[^>]*>.*?</script>', '', error_head)
     pages['404.html'] = error_head.replace('</head>', '<meta name="robots" content="noindex"><script src="/assets/plan/demo-art.js" defer></script></head>') + '''<body data-theme="oled" class="not-found"><main id="main"><h1 class="sr-only">404</h1><p class="sr-only">Page not found</p><canvas id="error-art" class="art-field" tabindex="0" role="img" aria-label="ASCII 404. Hover for X dithering. Click or press Enter for ripples."></canvas><a href="/">Return home</a><noscript><pre class="error-fallback" aria-hidden="true">#   #   ###   #   #
@@ -768,19 +775,30 @@ def build():
     shutil.copyfile(ROOT / "assets/favicon.ico", OUT / "favicon.ico")
     (OUT / "CNAME").write_text(urlsplit(base).hostname + "\n", encoding="utf-8")
     (OUT / ".nojekyll").touch()
+    ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
     feed = ET.Element("rss", version="2.0")
     channel = ET.SubElement(feed, "channel")
-    for tag, value in {"title":"Lucas Flowers — notebook", "link":base + "/notes/", "description":"Notes on projects, design, and engineering."}.items():
+    for tag, value in {"title":"Lucas Flowers | notebook", "link":base + "/notes/", "description":"Notes on projects, design, and engineering."}.items():
         ET.SubElement(channel, tag).text = value
+    ET.SubElement(channel, "{http://www.w3.org/2005/Atom}link", href=base + "/feed.xml", rel="self", type="application/rss+xml")
+    latest_note_date = max((n["date"] for n in site["notes"]), default=site["updated"])
+    ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.fromisoformat(latest_note_date).replace(tzinfo=timezone.utc))
     for note in site["notes"]:
         item = ET.SubElement(channel, "item")
         for tag, value in {"title":note["title"], "link":base+f"/notes/{note['id']}", "guid":base+f"/notes/{note['id']}", "description":markdown(note["body"]), "pubDate":format_datetime(datetime.fromisoformat(note["date"]).replace(tzinfo=timezone.utc))}.items():
             ET.SubElement(item, tag).text = value
     ET.ElementTree(feed).write(OUT / "feed.xml", encoding="utf-8", xml_declaration=True)
+    lastmod_by_path = {
+        **{f"notes/{n['id']}.html": n["date"] for n in site["notes"]},
+        **{f"projects/{p['id']}.html": p["date"] for p in site["projects"] if p.get("date")},
+        **{f"projects/{p['id']}.html": p["date"] for p in site["proofs"] if p.get("date")},
+    }
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in pages:
         if path not in {"404.html", "desk-demo.html", "classic.html", "home-study.html"}:
-            ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base + "/" + public_path(path)
+            url_el = ET.SubElement(sitemap, "url")
+            ET.SubElement(url_el, "loc").text = base + "/" + public_path(path)
+            ET.SubElement(url_el, "lastmod").text = lastmod_by_path.get(path, site["updated"])
     ET.ElementTree(sitemap).write(OUT / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print(f"Built {len(pages)} pages, {len(site['notes'])} notes, RSS, sitemap and assets in {OUT}")

@@ -4,7 +4,7 @@ class FallingSand {
   constructor(canvas, paintInk, save) {
     this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.paintInk = paintInk; this.save = save;
     this.audioTarget = 0; this.audioEnergy = 0; this.shakeBudget = 0;
-    document.addEventListener('audio-waveform', event => { this.audioTarget = Number.isFinite(event.detail) ? Math.max(0, Math.min(1, event.detail)) : 0; if (this.enabled && !this.life && this.audioTarget > .08 && this.grid.some(Boolean)) this.start(); });
+    document.addEventListener('audio-waveform', event => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.audioTarget = 0; return; } this.audioTarget = Number.isFinite(event.detail) ? Math.max(0, Math.min(1, event.detail)) : 0; if (this.enabled && !this.life && this.audioTarget > .08 && this.grid.some(Boolean)) this.start(); });
     this.life = false; this.frozen = false; this.lifeClock = 0;
     this.enabled = false; this.draining = false; this.frame = 0; this.pour = null;
     this.resize();
@@ -101,7 +101,7 @@ class FallingSand {
     this.audioEnergy += (this.audioTarget-this.audioEnergy) * (1-Math.exp(-dt*4));
     // SoundCloud supplies amplitude, not PCM. Slow envelope energy is a bass-like proxy.
     const drive = Math.max(0, this.audioEnergy - Math.abs(this.audioTarget-this.audioEnergy)*.8);
-    if (this.enabled && drive > .08 && this.grid.some(Boolean)) {
+    if (this.enabled && drive > .08 && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.grid.some(Boolean)) {
       active = true; this.shakeBudget += drive*drive*24*dt;
       while (this.shakeBudget >= 1) {
         this.shakeBudget--;

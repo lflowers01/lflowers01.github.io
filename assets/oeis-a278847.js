@@ -121,17 +121,19 @@
 
       matrixLabel.innerHTML = `${n} x ${n} matrix entries M<sub>i,j</sub>`;
       if (n === 0) {
-        matrixTable.innerHTML = '<tbody><tr><td class="a278847-empty">0 x 0 empty matrix (per = 1)</td></tr></tbody>';
+        matrixTable.innerHTML = '<thead><tr><th scope="col">Matrix</th></tr></thead><tbody><tr><td class="a278847-empty">0 x 0 empty matrix (per = 1)</td></tr></tbody>';
       } else {
+        const headCells = ['<th scope="col">i / j</th>'];
+        for (let j = 1; j <= n; j++) headCells.push(`<th scope="col">j=${j}</th>`);
         const rowsHtml = [];
         for (let i = 1; i <= n; i++) {
-          const cells = [];
+          const cells = [`<th scope="row">i=${i}</th>`];
           for (let j = 1; j <= n; j++) {
             cells.push(`<td>${entryAt(state.preset, i, j).toString()}</td>`);
           }
           rowsHtml.push(`<tr>${cells.join('')}</tr>`);
         }
-        matrixTable.innerHTML = `<tbody>${rowsHtml.join('')}</tbody>`;
+        matrixTable.innerHTML = `<thead><tr>${headCells.join('')}</tr></thead><tbody>${rowsHtml.join('')}</tbody>`;
       }
 
       valOut.textContent = fmtBig(perm);

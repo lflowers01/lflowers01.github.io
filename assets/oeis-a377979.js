@@ -217,25 +217,25 @@
       var st = !item ? "tail" : d === 1 ? "rem" : "ok";
       var leftTxt = item ? name + "(" + item.m + ") = " + d : name + " : miss";
       var rightTxt = item ? "S:" + fmtSign(item.s) + " R:" + fmtSign(item.r) : "0";
-      return '<g class="a289-row" data-state="' + st + '"><rect x="' + bx + '" y="' + by + '" width="124" height="24"/><text x="' + (bx + 6) + '" y="' + (by + 12) + '">' + leftTxt + '</text><text class="a289-r" x="' + (bx + 118) + '" y="' + (by + 12) + '">' + rightTxt + "</text></g>";
+      return '<g class="a289-row" data-state="' + st + '"><rect x="' + bx + '" y="' + by + '" width="124" height="24"/><text x="' + (bx + 6) + '" y="' + (by + 12) + '" font-size="10">' + leftTxt + '</text><text class="a289-r" x="' + (bx + 118) + '" y="' + (by + 12) + '" text-anchor="end" font-size="10">' + rightTxt + "</text></g>";
     }
 
-    var svgR = '<text class="pc-rail-lbl" x="12" y="20">Square tests: 48d + 1 and 48d - 23</text>';
-    svgR += '<g class="a289-row" data-state="' + stA + '"><rect x="12" y="28" width="256" height="26"/><text x="20" y="41">48(' + d + ") + 1 = " + vA + '</text><text class="a289-r" x="260" y="41">' + lblA + "</text></g>";
-    svgR += '<g class="a289-row" data-state="' + stB + '"><rect x="12" y="58" width="256" height="26"/><text x="20" y="71">48(' + d + ") - 23 = " + vB + '</text><text class="a289-r" x="260" y="71">' + lblB + "</text></g>";
+    var svgR = '<text class="pc-rail-lbl" x="12" y="20" font-size="10">Square tests: 48d + 1 and 48d - 23</text>';
+    svgR += '<g class="a289-row" data-state="' + stA + '"><rect x="12" y="28" width="256" height="26"/><text x="20" y="41" font-size="10">48(' + d + ") + 1 = " + vA + '</text><text class="a289-r" x="260" y="41" text-anchor="end" font-size="10">' + lblA + "</text></g>";
+    svgR += '<g class="a289-row" data-state="' + stB + '"><rect x="12" y="58" width="256" height="26"/><text x="20" y="71" font-size="10">48(' + d + ") - 23 = " + vB + '</text><text class="a289-r" x="260" y="71" text-anchor="end" font-size="10">' + lblB + "</text></g>";
     svgR += '<line class="pc-sep" x1="12" y1="94" x2="268" y2="94"/>';
-    svgR += '<text class="pc-rail-lbl" x="12" y="110">Bilateral branches at d = ' + d + "</text>";
+    svgR += '<text class="pc-rail-lbl" x="12" y="110" font-size="10">Bilateral branches at d = ' + d + "</text>";
     svgR += branchBox("QA", 12, 118) + branchBox("QB", 144, 118) + branchBox("QC", 12, 146) + branchBox("QD", 144, 146);
     svgR += '<line class="pc-sep" x1="12" y1="180" x2="268" y2="180"/>';
     if (d === 1) {
-      svgR += '<text class="a289-poly" x="12" y="199">S sum: (-1) + (-1) = -2 (49 - 25 = 24)</text>';
-      svgR += '<text class="a289-poly" x="12" y="219">R sum: (-1) + (+1) = 0  (a(2) = 1)</text>';
+      svgR += '<text class="a289-poly" x="12" y="199" font-size="10">S sum: (-1) + (-1) = -2 (49 - 25 = 24)</text>';
+      svgR += '<text class="a289-poly" x="12" y="219" font-size="10">R sum: (-1) + (+1) = 0  (a(2) = 1)</text>';
     } else if (hits.length === 1) {
-      svgR += '<text class="a289-poly" x="12" y="199">S coeff: ' + fmtSign(sv) + "  (a(" + idx + ") = " + d + ", slot 8n+" + resSlot + ")</text>";
-      svgR += '<text class="a289-poly" x="12" y="219">R = 2 - R(1,0) + q*R(1,1) -&gt; ' + fmtSign(rv) + "</text>";
+      svgR += '<text class="a289-poly" x="12" y="199" font-size="10">S coeff: ' + fmtSign(sv) + "  (a(" + idx + ") = " + d + ", slot 8n+" + resSlot + ")</text>";
+      svgR += '<text class="a289-poly" x="12" y="219" font-size="10">R = 2 - R(1,0) + q*R(1,1) → ' + fmtSign(rv) + "</text>";
     } else {
-      svgR += '<text class="a289-poly" x="12" y="199">Neither 48d+1 nor 48d-23 is square</text>';
-      svgR += '<text class="a289-poly" x="12" y="219">Zero gap: [q' + d + "] S = 0 and [q" + d + "] R = 0</text>";
+      svgR += '<text class="a289-poly" x="12" y="199" font-size="10">Neither 48d+1 nor 48d-23 is square</text>';
+      svgR += '<text class="a289-poly" x="12" y="219" font-size="10">Zero gap: [q' + d + "] S = 0 and [q" + d + "] R = 0</text>";
     }
     discBody.innerHTML = svgR;
     discTitle.textContent = "Modulo-48 square completion and four-branch breakdown at degree d = " + d;
@@ -319,16 +319,16 @@
 
     var stA = sqA !== null ? "ok" : "tail";
     var stB = sqB !== null ? "ok" : "tail";
-    var svgR = '<text class="pc-rail-lbl" x="12" y="20">Shifted squares: 48(d+1)+1 &amp; 48(d+1)+25</text>';
-    svgR += '<g class="a289-row" data-state="' + stA + '"><rect x="12" y="28" width="256" height="26"/><text x="20" y="41">48(' + k + ") + 1 = " + uA + '</text><text class="a289-r" x="260" y="41">' + (sqA !== null ? sqA + "*" + sqA + " : R(1,0)" : "not a square") + "</text></g>";
-    svgR += '<g class="a289-row" data-state="' + stB + '"><rect x="12" y="58" width="256" height="26"/><text x="20" y="71">48(' + k + ") + 25 = " + uB + '</text><text class="a289-r" x="260" y="71">' + (sqB !== null ? sqB + "*" + sqB + " : R(1,1)" : "not a square") + "</text></g>";
+    var svgR = '<text class="pc-rail-lbl" x="12" y="20" font-size="10">Shifted squares: 48(d+1)+1 &amp; 48(d+1)+25</text>';
+    svgR += '<g class="a289-row" data-state="' + stA + '"><rect x="12" y="28" width="256" height="26"/><text x="20" y="41" font-size="10">48(' + k + ") + 1 = " + uA + '</text><text class="a289-r" x="260" y="41" text-anchor="end" font-size="10">' + (sqA !== null ? sqA + "*" + sqA + " : R(1,0)" : "not a square") + "</text></g>";
+    svgR += '<g class="a289-row" data-state="' + stB + '"><rect x="12" y="58" width="256" height="26"/><text x="20" y="71" font-size="10">48(' + k + ") + 25 = " + uB + '</text><text class="a289-r" x="260" y="71" text-anchor="end" font-size="10">' + (sqB !== null ? sqB + "*" + sqB + " : R(1,1)" : "not a square") + "</text></g>";
     svgR += '<line class="pc-sep" x1="12" y1="96" x2="268" y2="96"/>';
-    svgR += '<text class="pc-rail-lbl" x="12" y="114">Internal decomposition q*R(3,1) = R(1,0) - R(1,1)</text>';
-    svgR += '<g class="a289-row" data-state="' + (r10 !== 0 ? "ok" : "tail") + '"><rect x="12" y="122" width="256" height="24"/><text x="20" y="134">[q' + k + "] R(1,0) (A154293)</text><text class=\"a289-r\" x=\"260\" y=\"134\">" + fmtSign(r10) + "</text></g>";
-    svgR += '<g class="a289-row" data-state="' + (r11 !== 0 ? "ok" : "tail") + '"><rect x="12" y="150" width="256" height="24"/><text x="20" y="162">[q' + k + "] R(1,1) (A268539)</text><text class=\"a289-r\" x=\"260\" y=\"162\">" + fmtSign(r11) + "</text></g>";
+    svgR += '<text class="pc-rail-lbl" x="12" y="114" font-size="10">Internal decomposition q*R(3,1) = R(1,0) - R(1,1)</text>';
+    svgR += '<g class="a289-row" data-state="' + (r10 !== 0 ? "ok" : "tail") + '"><rect x="12" y="122" width="256" height="24"/><text x="20" y="134" font-size="10">[q' + k + "] R(1,0) (A154293)</text><text class=\"a289-r\" x=\"260\" y=\"134\" text-anchor=\"end\" font-size=\"10\">" + fmtSign(r10) + "</text></g>";
+    svgR += '<g class="a289-row" data-state="' + (r11 !== 0 ? "ok" : "tail") + '"><rect x="12" y="150" width="256" height="24"/><text x="20" y="162" font-size="10">[q' + k + "] R(1,1) (A268539)</text><text class=\"a289-r\" x=\"260\" y=\"162\" text-anchor=\"end\" font-size=\"10\">" + fmtSign(r11) + "</text></g>";
     svgR += '<line class="pc-sep" x1="12" y1="184" x2="268" y2="184"/>';
-    svgR += '<text class="a289-poly" x="12" y="204">[q' + d + "] R(3,1) = (" + fmtSign(r10) + ") - (" + fmtSign(r11) + ") = " + fmtSign(val) + "</text>";
-    svgR += '<text class="a289-poly" x="12" y="222">49 - 25 = 24 impossible here: disjoint!</text>';
+    svgR += '<text class="a289-poly" x="12" y="204" font-size="10">[q' + d + "] R(3,1) = (" + fmtSign(r10) + ") - (" + fmtSign(r11) + ") = " + fmtSign(val) + "</text>";
+    svgR += '<text class="a289-poly" x="12" y="222" font-size="10">49 - 25 = 24 impossible here: disjoint!</text>';
     discBody.innerHTML = svgR;
     discTitle.textContent = "Shifted modulo-48 discriminants for companion R(3,1)(q) at degree d = " + d;
     discDesc.textContent = "At k = d + 1 = " + k + ", 48k + 1 = " + uA + " and 48k + 25 = " + uB + ", giving coefficient " + val + ".";
@@ -419,15 +419,15 @@
       { a: 9, lbl: "a=9 (k=4)", range: "[q67] = 2, |c|<=16", tag: "witness" },
       { a: 2, lbl: "a=2 (even)", range: "[q6] = 2, max<=60: 556", tag: "witness" }
     ];
-    var svgR = '<text class="pc-rail-lbl" x="12" y="20">Step a       Proved regime / witness</text>';
+    var svgR = '<text class="pc-rail-lbl" x="12" y="20" font-size="10">Step a       Proved regime / witness</text>';
     for (var rIdx = 0; rIdx < rowsInfo.length; rIdx++) {
       var ri = rowsInfo[rIdx];
       var ry = 28 + rIdx * 28;
       var rst = ri.a === a ? (ri.a === 9 || ri.a === 2 ? "rem" : "ok") : "tail";
-      svgR += '<g class="a289-row" data-state="' + rst + '"><rect x="12" y="' + ry + '" width="256" height="24"/><text x="18" y="' + (ry + 12) + '">' + ri.lbl + "  " + ri.range + '</text><text class="a289-r" x="262" y="' + (ry + 12) + '">' + ri.tag + "</text></g>";
+      svgR += '<g class="a289-row" data-state="' + rst + '"><rect x="12" y="' + ry + '" width="256" height="24"/><text x="18" y="' + (ry + 12) + '" font-size="10">' + ri.lbl + "  " + ri.range + '</text><text class="a289-r" x="262" y="' + (ry + 12) + '" text-anchor="end" font-size="10">' + ri.tag + "</text></g>";
     }
     svgR += '<line class="pc-sep" x1="12" y1="200" x2="268" y2="200"/>';
-    svgR += '<text class="a289-poly" x="12" y="220">' + (a === 2 ? "Even a=2: [q6] R(2,0) = 2; [q400] = 1,552,050,243" : "Odd a=2k+1: |coeff| <= 2^k = " + boundVal + " for d > " + Math.floor((kOdd * kOdd) / 2)) + "</text>";
+    svgR += '<text class="a289-poly" x="12" y="220" font-size="10">' + (a === 2 ? "Even a=2: [q6] R(2,0) = 2; [q400] = 1,552,050,243" : "Odd a=2k+1: |coeff| <= 2^k = " + boundVal + " for d > " + Math.floor((kOdd * kOdd) / 2)) + "</text>";
     discBody.innerHTML = svgR;
     discTitle.textContent = "Four-part parametric false-theta step dichotomy highlighted at step a = " + a;
     discDesc.textContent = "Comparison across odd steps a = 1, 3, 5, 7, 9 and even step a = 2.";

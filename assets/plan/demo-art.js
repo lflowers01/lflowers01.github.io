@@ -953,6 +953,7 @@ themeToggle?.addEventListener('click', event => {
     themeToggle.title = themeToggle.getAttribute('aria-label');
     refreshFields();
   };
+  if (reducedMotion.matches) { update(); return; }
   if (document.startViewTransition) {
     document.documentElement.classList.add('theme-switching');
     const transition = document.startViewTransition(update);

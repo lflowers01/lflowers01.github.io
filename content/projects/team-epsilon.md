@@ -14,7 +14,7 @@ image_alt: Team Epsilon members posing with their robot in the shop, on the home
 - **Role:** Co-founder, president and the team's only programmer, May 2025 to May 2026. Now a mentor.
 - **Team:** More than ten students from five schools across Phoenix, from Maryvale to Scottsdale.
 - **Business:** Wrote the business plan, registered the team as a nonprofit, and raised more than $20,000 through grants and sponsorships.
-- **Results:** Rookie All-Star Award at the 2026 Utah Regional, and a Breakthrough Award in the off-season.
+- **Results:** Rookie All-Star Award at the 2026 Utah Regional, and an off-season engineering award.
 - **Tools:** Java (WPILib), PhotonVision, AprilTags, CTRE TalonFX and Kraken X60, swerve drive, simulation.
 
 ## Why we started it
@@ -41,7 +41,7 @@ Every motor subsystem runs closed-loop control (PID plus feedforward). The swerv
 
 The first season didn't go smoothly. A grant we were counting on didn't come through, and the robot struggled during summer practice because of design flaws. At our first competition we had a new problem after almost every match.
 
-Instead of finding someone to blame, we treated each failure as an engineering problem: figure out what went wrong, redesign, test again. Because everyone understood more than their own piece of the robot, more people could help fix it. By the end of the off-season we had earned a Breakthrough Award for that progress, and the next season we won Rookie All-Star in Utah.
+Instead of finding someone to blame, we treated each failure as an engineering problem: figure out what went wrong, redesign, test again. Because everyone understood more than their own piece of the robot, more people could help fix it. By the end of the off-season we had earned an off-season award for that progress, and the next season we won Rookie All-Star in Utah.
 
 ## What it led to
 

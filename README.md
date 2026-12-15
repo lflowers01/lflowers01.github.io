@@ -1,8 +1,8 @@
-# Lucas Flowers — personal website
+# Lucas Flowers: personal website
 
 The full site is now implemented alongside this research library. [Build, run, edit content, and hosting notes](SITE.md). Source content is in `content/`; `python scripts/build.py` generates `dist/`. The design-review pages remain available separately.
 
-The approved homepage now uses the experiment’s composition: larger portrait and adjacent photos, shared project previews on desktop, individual previews on mobile, a compact desk, and the refined footer. The main hero keeps its original single torus. `templates/home.html` and the shared `assets/home-study.css` / `assets/home-study.js` implement it; existing main-site browser storage is preserved. The [alternate homepage study](https://lucasflowers.net/home-study.html) remains a separate, noindex comparison with isolated `study.*` photo and desk storage. Its [design decisions](research_notes/homepage-study-plan.md) document the original study.
+The approved homepage now uses the experiment’s composition: larger portrait and adjacent photos, shared project previews on desktop, individual previews on mobile, a compact desk, and the refined footer. The main hero keeps its original single torus. `templates/home.html` and the shared `assets/home-study.css` / `assets/home-study.js` implement it; existing main-site browser storage is preserved. The [alternate homepage study](https://www.lucasflowers.com/home-study.html) remains a separate, noindex comparison with isolated `study.*` photo and desk storage. Its [design decisions](research_notes/homepage-study-plan.md) document the original study.
 
 The study’s hero randomly starts with one of four original 3D forms: nested torus, octahedron/cube cage, globe/gyroscope, or framed double helix. Click near its center (or press Enter/Space while focused) to scramble fixed grid cells and resolve to a different form. Drag rotates the inner object; the outer frame responds more gently. Click farther out for a ripple. Reduced motion changes forms immediately. Meshes are in `assets/home-study-objects.js`; the current homepage retains its original torus.
 
@@ -12,14 +12,14 @@ These are the folders you edit; `dist/` is generated output.
 
 | Content | Folder | How it appears |
 | --- | --- | --- |
-| Photos | [`assets/photos/`](assets/photos/) | Add/remove JPG, JPEG, PNG or WebP files. Three distinct photos are randomly chosen on refresh, shown as draggable portrait prints. Saved positions persist independently of the images. Click focuses the original; Escape or X closes it. |
+| Photos | [`assets/photos/`](assets/photos/) | Add/remove JPG, JPEG, PNG or WebP files. `content/photos.json` pins `_featured` prints (otherwise photos come from the folder), shown as three draggable portrait prints. Saved positions persist independently of the images. Click focuses the original; Escape or X closes it. |
 | Notes / blog posts | [`content/notes/`](content/notes/) | Drop in a Markdown file. The newest three become pinned notes; every published post gets a reading page and appears in the notebook index, RSS and sitemap. |
 | Projects | [`content/projects/`](content/projects/) | Drop in a Markdown report. Published reports get a reading page under `/projects/`. The homepage and Projects index lead with AI tools, where Academic Dashboard is listed. |
 | AI tools | [`content/tools.json`](content/tools.json) | Add an entry to the array to list it in `/projects/ai-tools`. |
 
 To add an AI tool, copy an entry in `content/tools.json` and give it a unique lowercase, hyphen-separated `id`. The ID is the URL fragment, and array order controls display order. Set `type` to `MCP`, `Skill`, or `App`. An `Available` tool needs an HTTPS `repo` URL. Use `In progress` to show the tool without install links. Use an empty array for absent features and empty strings for absent details. Add an optional `report` path such as `/projects/academic-dashboard` to link existing build notes. Run `python scripts/build.py` to validate and regenerate the collection.
 
-The full photo-folder path is `C:\Users\fartpad\Documents\GitHub\lflowers01.github.io\assets\photos`. Optional photo captions and alt text are keyed by filename in [`content/photos.json`](content/photos.json); otherwise the caption comes from the filename. The original files are kept unchanged; portrait cropping happens in CSS.
+The photo folder is `assets/photos/`. Optional `_featured` pins, photo captions and alt text are configured in [`content/photos.json`](content/photos.json); otherwise the caption comes from the filename. The original files are kept unchanged; portrait cropping happens in CSS.
 
 Put optional YAML front matter at the top of a note:
 
@@ -162,7 +162,7 @@ Vercel uses `vercel.json`: no framework preset, `python scripts/build.py`, outpu
 
 The music adapter polls the widget’s actual position as a fallback when progress events stop. It ignores events tagged for a different track, retains the last positive position through an end reset, and checks whether audio still advances before treating an error as a failure. An interrupted track gets at most one automatic reload at the last known position; manual Pause prevents automatic recovery. `tests/music_recovery_browser.py` uses a controlled widget fixture, not audible playback.
 
-The existing notes are currently `draft: true`. With no published notes, the desk shows one draggable “More ideas soon” placeholder; it is not a blog post or RSS item. Publishing a Markdown note replaces the placeholder automatically. On touchscreens, Kalam handwriting is rasterized as whole glyphs onto a small pixel grid, following browser line wraps and the paper’s 28px rows. This keeps the pixel handwriting style without the old filter punching gaps through the letters.
+Two notes are currently live alongside three `draft: true` drafts. When no published notes exist, the desk falls back to a draggable “More ideas soon” placeholder that stays out of RSS. Publishing Markdown notes replaces the placeholder automatically. On touchscreens, Kalam handwriting is rasterized as whole glyphs onto a small pixel grid, following browser line wraps and the paper’s 28px rows. This keeps the pixel handwriting style without the old filter punching gaps through the letters.
 
 The Purdue Hackers Previous / directory / Next strip uses the official Purdue Hackers logo and small borderless arrows directly beneath the hero’s profile links (`templates/webring.html`). Traversal links stay in the same tab and send the normal browser referrer. `ringNavigation` enables the strip; the footer keeps a directory link. Enrollment is a separate step through the Purdue Hackers #webring channel.
 

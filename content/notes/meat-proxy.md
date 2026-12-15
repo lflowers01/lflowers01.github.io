@@ -38,4 +38,4 @@ Who knows what the job market will be like. Will AI be oversaturated? Will I be 
 
 We're all going to end up like WALL-E soon anyway.
 
-It's not our fault. It's not even the corporations' fault. It's just the way humans are. More, more, more. We're never happy with where we are. It's so horrible. Innovation will be our downfall.
+I can't blame us or even the corporations for that. Humans naturally act this way. More, more, more. We're never happy with where we are. It's so horrible. Innovation will be our downfall.

@@ -277,7 +277,7 @@
         rTag = diams + ' diam';
       }
       const pfx = cfg.valid ? ('P' + (idx + 1)) : ('S' + (idx + 1));
-      return '<g class="a289-row" data-state="' + st + '"><rect x="12" y="' + y + '" width="256" height="27"/><text x="20" y="' + (y + 13.5) + '">' + pfx + ': ' + p.join('-&gt;') + '</text><text class="a289-r" x="262" y="' + (y + 13.5) + '">' + rTag + '</text></g>';
+      return '<g class="a289-row" data-state="' + st + '"><rect x="12" y="' + y + '" width="256" height="27"/><text x="20" y="' + (y + 13.5) + '" font-size="10.5">' + pfx + ': ' + p.join('→') + '</text><text class="a289-r" x="262" y="' + (y + 13.5) + '" text-anchor="end" font-size="10.5">' + rTag + '</text></g>';
     }).join('');
 
     const boxW = turns.length <= 4 ? 54 : 38;
@@ -286,16 +286,16 @@
     const turnBoxes = turns.map((item, idx) => {
       const x = startX + idx * (boxW + gap);
       const st = item.t === 'L' ? 'ok' : 'bad';
-      return '<g class="pc-box" data-state="' + st + '"><rect x="' + x + '" y="198" width="' + boxW + '" height="32"/><text x="' + Math.round(x + boxW / 2) + '" y="214">' + item.v + ':' + item.t + '</text></g>';
+      return '<g class="pc-box" data-state="' + st + '"><rect x="' + x + '" y="198" width="' + boxW + '" height="32"/><text x="' + Math.round(x + boxW / 2) + '" y="214" font-size="10.5">' + item.v + ':' + item.t + '</text></g>';
     }).join('');
 
     rightSvg.innerHTML =
       '<title id="tcRightSvgTitle">Path list and turn sequence for ' + cfg.code + ' on convex ' + cfg.n + '-gon</title>' +
       '<desc id="tcRightSvgDesc">Spanning paths and per-vertex Left/Right turn badges.</desc>' +
-      '<text class="pc-rail-lbl" x="14" y="20">' + (cfg.valid ? (cfg.paths.length + ' spanning paths x ' + (cfg.n - 1) + ' edges = ' + totalEdges + ' edges') : 'Every LRRL path hits 0 or 2 diameters (never odd)') + '</text>' +
+      '<text class="pc-rail-lbl" x="14" y="20" font-size="10.5">' + (cfg.valid ? (cfg.paths.length + ' spanning paths x ' + (cfg.n - 1) + ' edges = ' + totalEdges + ' edges') : 'Every LRRL path hits 0 or 2 diameters (never odd)') + '</text>' +
       '<g aria-hidden="true">' + rowsSvg + '</g>' +
       '<line class="pc-sep" x1="14" y1="170" x2="266" y2="170"/>' +
-      '<text class="pc-rail-lbl" x="14" y="188">Interior turn badges (' + turns.length + ' turns)</text>' +
+      '<text class="pc-rail-lbl" x="14" y="188" font-size="10.5">Interior turn badges (' + turns.length + ' turns)</text>' +
       '<g aria-hidden="true">' + turnBoxes + '</g>';
 
     stateOut.innerHTML = 'Convex ' + cfg.n + '-gon / Code ' + cfg.code + ' (' + cfg.symClass + ') : [' + path.join(', ') + ']';
@@ -386,7 +386,7 @@
       ['revComp  = ' + revComp, cRevComp, 'ok']
     ].map((r, idx) => {
       const y = 30 + idx * 34;
-      return '<g class="a289-row" data-state="' + r[2] + '"><rect x="12" y="' + y + '" width="256" height="28"/><text x="20" y="' + (y + 14) + '">' + r[0] + '</text><text class="a289-r" x="262" y="' + (y + 14) + '">' + r[1] + ' paths</text></g>';
+      return '<g class="a289-row" data-state="' + r[2] + '"><rect x="12" y="' + y + '" width="256" height="28"/><text x="20" y="' + (y + 14) + '" font-size="10.5">' + r[0] + '</text><text class="a289-r" x="262" y="' + (y + 14) + '" text-anchor="end" font-size="10.5">' + r[1] + ' paths</text></g>';
     }).join('');
 
     rightTitle.innerHTML = 'Klein-4 orbit counts gpFreq(S, -)';
@@ -395,11 +395,11 @@
     rightSvg.innerHTML =
       '<title id="tcRightSvgTitle">Klein-4 turning-code frequency comparison</title>' +
       '<desc id="tcRightSvgDesc">Counts of w, comp(w), rev(w), and revComp(w) across all ' + (is8 ? '40,320' : '5,040') + ' directed spanning paths.</desc>' +
-      '<text class="pc-rail-lbl" x="14" y="20">Exact count across ' + (is8 ? '8! = 40,320' : '7! = 5,040') + ' paths</text>' +
+      '<text class="pc-rail-lbl" x="14" y="20" font-size="10.5">Exact count across ' + (is8 ? '8! = 40,320' : '7! = 5,040') + ' paths</text>' +
       '<g aria-hidden="true">' + kRows + '</g>' +
       '<line class="pc-sep" x1="14" y1="174" x2="266" y2="174"/>' +
-      '<text class="a289-poly" x="14" y="196">revComp(w) = ' + cRevComp + ' always matches w = ' + cW + '</text>' +
-      '<text class="a289-poly" x="14" y="218">' + (is8 ? 'Odd Walsh mode I = {0..5} != 0 at n = 8' : 'All odd Walsh modes vanish for n <= 7') + '</text>';
+      '<text class="a289-poly" x="14" y="196" font-size="10.5">revComp(w) = ' + cRevComp + ' always matches w = ' + cW + '</text>' +
+      '<text class="a289-poly" x="14" y="218" font-size="10.5">' + (is8 ? 'Odd Walsh mode I = {0..5} != 0 at n = 8' : 'All odd Walsh modes vanish for n <= 7') + '</text>';
 
     stateOut.innerHTML = (is8 ? 'n = 8 witnessS8' : 'n = 7 GP subset') + ' / Klein-4 check on ' + sel.code + ' vs ' + sel.comp;
     verdictOut.dataset.valid = cW === cComp ? 'true' : 'false';
@@ -456,16 +456,16 @@
     rightSvg.innerHTML =
       '<title id="tcRightSvgTitle">Block continuation survival ratios from 2-anchor prefixes</title>' +
       '<desc id="tcRightSvgDesc">Survival fractions 1/2, 2/6, and 5/24 across block sizes 2, 3, and 4.</desc>' +
-      '<text class="pc-rail-lbl" x="14" y="20">Block size b   continuations   base</text>' +
+      '<text class="pc-rail-lbl" x="14" y="20" font-size="10.5">Block size b   continuations   base</text>' +
       '<g aria-hidden="true">' +
-        '<g class="a289-row" data-state="tail"><rect x="12" y="30" width="256" height="28"/><text x="20" y="44">b = 2 (m=4) :  1 / 2</text><text class="a289-r" x="262" y="44">1.4142</text></g>' +
-        '<g class="a289-row" data-state="tail"><rect x="12" y="66" width="256" height="28"/><text x="20" y="80">b = 3 (m=5) :  2 / 6  (Plucker)</text><text class="a289-r" x="262" y="80">1.4422</text></g>' +
-        '<g class="a289-row" data-state="ok"><rect x="12" y="102" width="256" height="28"/><text x="20" y="116">b = 4 (m=6) :  5 / 24 (Fin 4)</text><text class="a289-r" x="262" y="116">1.4802</text></g>' +
-        '<g class="a289-row" data-state="rem"><rect x="12" y="138" width="256" height="28"/><text x="20" y="152">b = 6 (comp):  61 / 720 (3,315 OT)</text><text class="a289-r" x="262" y="152">1.5089</text></g>' +
+        '<g class="a289-row" data-state="tail"><rect x="12" y="30" width="256" height="28"/><text x="20" y="44" font-size="10.5">b = 2 (m=4) :  1 / 2</text><text class="a289-r" x="262" y="44" text-anchor="end" font-size="10.5">1.4142</text></g>' +
+        '<g class="a289-row" data-state="tail"><rect x="12" y="66" width="256" height="28"/><text x="20" y="80" font-size="10.5">b = 3 (m=5) :  2 / 6  (Plucker)</text><text class="a289-r" x="262" y="80" text-anchor="end" font-size="10.5">1.4422</text></g>' +
+        '<g class="a289-row" data-state="ok"><rect x="12" y="102" width="256" height="28"/><text x="20" y="116" font-size="10.5">b = 4 (m=6) :  5 / 24 (Fin 4)</text><text class="a289-r" x="262" y="116" text-anchor="end" font-size="10.5">1.4802</text></g>' +
+        '<g class="a289-row" data-state="rem"><rect x="12" y="138" width="256" height="28"/><text x="20" y="152" font-size="10.5">b = 6 (comp):  61 / 720 (3,315 OT)</text><text class="a289-r" x="262" y="152" text-anchor="end" font-size="10.5">1.5089</text></g>' +
       '</g>' +
       '<line class="pc-sep" x1="14" y1="180" x2="266" y2="180"/>' +
-      '<text class="a289-poly" x="14" y="202">orient2D 5-pt id =&gt; no 3-cycle in Fin 4</text>' +
-      '<text class="a289-poly" x="14" y="222">4-block wins at n = 6, 8, 10 &amp; all n &gt;= 12</text>';
+      '<text class="a289-poly" x="14" y="202" font-size="10.5">orient2D 5-pt id =&gt; no 3-cycle in Fin 4</text>' +
+      '<text class="a289-poly" x="14" y="222" font-size="10.5">4-block wins at n = 6, 8, 10 &amp; all n &gt;= 12</text>';
 
     stateOut.innerHTML = 'General position (n = ' + boundN + ') / Computer-free 4-block cap vs Theorem 1.3 1-anchor';
     verdictOut.dataset.valid = wins4 ? 'true' : 'false';

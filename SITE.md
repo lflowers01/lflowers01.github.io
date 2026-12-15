@@ -1,10 +1,10 @@
-# Lucas Flowers — site
+# Lucas Flowers site
 
-The full website builds into `dist/`. The research, design plan (`build.html`), and interaction study (`design-demo.html`) remain separate and are not published by the build.
+The full website builds into `dist/` (30 HTML routes plus the `/desk-demo.html` redirect). The research, design plan (`build.html`), and interaction study (`design-demo.html`) remain separate and are not published by the build.
 
 ## Run locally
 
-Requires Python 3.11 or newer. Install the build dependencies with `python -m pip install -r requirements.txt` (Markdown-it and PyYAML). The local server uses only the Python standard library.
+Requires Python 3.11 or newer. Install the build dependencies with `python -m pip install -r requirements.txt` (`markdown-it-py` and `PyYAML`). The local server uses only the Python standard library.
 
 ```powershell
 python scripts/build.py
@@ -24,19 +24,19 @@ The browser check requires the existing Playwright Python package and Chromium. 
 
 Follow the folder workflow and front matter examples in [README.md](README.md#edit-the-website). Notes are discovered from `content/notes/*.md`, and project reports from `content/projects/*.md`; `site.json` contains site/music configuration only. No registry entry is needed. Copy-ready draft templates are in `content/_templates/`.
 
-Notes and projects sort newest first. The homepage shows the latest three notes and features AI tools above the two newest standalone project reports. The Projects index also leads with AI tools, which links to the Academic Dashboard report. Every published note and project gets a reading page. Set `draft: true` or start a filename with `_` to keep work out of published HTML, RSS and the sitemap. The filename determines the stable URL. Rename an existing file only if its URL should change. Deleting a file removes its generated page on rebuild. All files are validated before the previous output is removed.
+Notes and projects sort newest first. Currently the site publishes 2 live notes, 2 project collections (`ai-tools` and `formal-proofs`, covering 13 Lean 4 proofs), and 3 standalone project reports (including `team-epsilon`). The homepage shows the latest notes and features the `ai-tools` and `formal-proofs` collections alongside standalone project reports. The Projects index also leads with `ai-tools` (linking to the Academic Dashboard report) and `formal-proofs`. Every published note and project gets a reading page. Set `draft: true` or start a filename with `_` to keep work out of published HTML, RSS and the sitemap. The filename determines the stable URL. Rename an existing file only if its URL should change. Deleting a file removes its generated page on rebuild. All files are validated before the previous output is removed.
 
 Markdown supports CommonMark paragraphs, headings, links, images, emphasis, lists, block quotes and fenced code. Raw HTML is escaped. Front matter uses YAML; quote titles with colons. Optional `x` and `y` fields (0–1) set a note's initial position in the classic layout; the main desk calculates non-overlapping defaults automatically. Browser-saved arrangements take precedence, and clearing ink leaves notes and positions intact. The default positions are spread across the board.
 
 The `feed.xml` RSS feed contains all published source-authored notes and no private drawings. Feed-reader discovery is present in page metadata. Project `repo`, `image` and `image_alt` are optional; local images go in `/assets/`. Unknown metadata fields, invalid dates and unsafe URLs fail with a filename-specific error. A plain Markdown file gets its title from its first H1 or filename, its summary from its first paragraph, and its date from the filename prefix or file modification date; explicit dates are best for stable publishing.
 
-High-school work lives in `content/archive.json` and builds into one page, `/projects/archive.html`, listed at the bottom of `/projects/` and never on the homepage. An entry's screenshot is `assets/archive/<id>.jpg` when that file exists. The Squirrel Simulator build from the old site is served at `/assets/archive/squirrel-simulator.html` (33 MB, playable).
+High-school work (9 archive items) lives in `content/archive.json` and builds into one page, `/projects/archive.html`, listed at the bottom of `/projects/` and never on the homepage. An entry's screenshot is `assets/archive/<id>.jpg` when that file exists. The Squirrel Simulator build from the old site is served at `/assets/archive/squirrel-simulator.html` (33 MB, playable).
 
 ## Update personal information and photographs
 
 The homepage introduction and photographs are in `templates/home.html`. The full About page is generated in `scripts/build.py`; shared contact links are in `templates/footer.html`. Keep these contact links and the homepage/full About page consistent when changing the introduction. Replace `assets/plan/Resume.pdf` to update the downloadable résumé; the build copies it to `/Resume.pdf`.
 
-Homepage photographs live in **`C:\Users\fartpad\Documents\GitHub\lflowers01.github.io\assets\photos`**. Add or remove `.jpg`, `.jpeg`, `.png` or `.webp` files there, then run `python scripts/build.py`. Each refresh chooses three distinct photos from the folder (or all remaining photos if fewer than three). `content/photos.json` supplies optional captions and alt text keyed by filename; files without an override get a caption from their filename, so `my-new-photo.jpg` becomes “My new photo.” Metadata for a deleted file is ignored. Images are shown through a centered 3:4 portrait crop; clicking focuses the unchanged original in a dialog without changing the URL. Escape, the X button or the X key closes it. Drag or focus a print and use arrow keys to arrange it. The three positions are saved in localStorage, independently of which random photos fill them, and kept within the photo area when resizing. With no saved position for a slot, it returns to the evenly spaced default row. The historical carousel's 22 processed images were restored from `9f715fd:assets/carousel/` without original-file duplicates; the new Purdue image makes 23.
+Homepage photographs live in `assets/photos/`. Add or remove `.jpg`, `.jpeg`, `.png` or `.webp` files there, then run `python scripts/build.py`. `content/photos.json` supports a `_featured` list to pin featured photos on the homepage, along with optional captions and alt text keyed by filename; files without an override get a caption from their filename, so `my-new-photo.jpg` becomes “My new photo.” Metadata for a deleted file is ignored. Images are shown through a centered 3:4 portrait crop; clicking focuses the unchanged original in a dialog without changing the URL. Escape, the X button or the X key closes it. Drag or focus a print and use arrow keys to arrange it. The three positions are saved in localStorage, independently of which random photos fill them, and kept within the photo area when resizing. With no saved position for a slot, it returns to the evenly spaced default row. The historical carousel's 22 processed images were restored from `9f715fd:assets/carousel/` without original-file duplicates; the new Purdue image makes 23.
 
 ## Music
 
@@ -52,9 +52,9 @@ Some full songs expose a 30,000ms preview in metadata `duration`, even while the
 
 The included server supplies `GET /api/visits` and `POST /api/visits` with `{}`. GET never increments. The homepage POSTs once per tab session; reloads and other pages read the current total. The server atomically increments SQLite and caps requests at 30 per source/minute and 300 globally/minute. Rate-limit keys are short-lived HMACs, not raw visitor addresses. Old keys are removed on the next write. A missing service shows “Unavailable,” never a made-up number.
 
-This server binds to loopback by default. For a public self-hosted release, run it behind an HTTPS reverse proxy, set `SITE_ORIGIN=https://lucasflowers.net`, and keep `.local/` on persistent storage outside `dist/`. The current server uses the connecting address and intentionally doesn't trust arbitrary forwarded-address headers. Configure a trusted proxy-aware limiter before relying on per-visitor throttling behind a proxy; the global cap still applies. Use one counter database, not independent copies across processes/hosts.
+This server binds to loopback by default. For a public self-hosted release, run it behind an HTTPS reverse proxy, set `SITE_ORIGIN=https://lucasflowers.com`, and keep `.local/` on persistent storage outside `dist/`. The current server uses the connecting address and intentionally doesn't trust arbitrary forwarded-address headers. Configure a trusted proxy-aware limiter before relying on per-visitor throttling behind a proxy; the global cap still applies. Use one counter database, not independent copies across processes/hosts.
 
-`dist/` is also static-host compatible, including GitHub Pages. **GitHub Pages cannot run the Python counter.** It needs a separately deployed API at the configured `counterEndpoint`; otherwise the counter explicitly reports unavailable. Vercel production tracks `codex/webring-research`, builds with `python scripts/build.py` and publishes `dist/`. The domain is `https://lucasflowers.net` (redirecting to `https://www.lucasflowers.net`). GitHub `main` and DNS records were not changed.
+`dist/` is also static-host compatible, including GitHub Pages. **GitHub Pages cannot run the Python counter.** It needs a separately deployed API at the configured `counterEndpoint`; otherwise the counter explicitly reports unavailable. Vercel production tracks `codex/webring-research`, builds with `python scripts/build.py` and publishes `dist/`. The site domain is `https://lucasflowers.com` (contact email remains `lucas@lucasflowers.net`). GitHub `main` and DNS records were not changed.
 
 ### Vercel's durable counter
 
@@ -72,8 +72,8 @@ The visible link opens the Purdue Hackers directory. `ringNavigation` is now tru
 
 | Content | Source |
 | --- | --- |
-| Purdue, Robotics Engineering Technology, Honors College | `main:index.html` at `8b8de30` |
-| LinkedIn, email, GitHub, résumé | Same latest main; résumé copied byte-for-byte from `public/Resume.pdf` |
+| Purdue, Artificial Intelligence header, Robotics Engineering Technology, Honors College | `main:index.html` at `8b8de30` and current site header |
+| LinkedIn, email (`lucas@lucasflowers.net`), GitHub, résumé | Same latest main; résumé copied byte-for-byte from `public/Resume.pdf` |
 | Hiking, music, digital/physical art interests | `4003915:src/index.html`; retained as broad interests, without old current-role claims |
 | Browns Peak and Himeji photos | Byte-identical to `9f715fd:assets/carousel/browns-peak.png` and `himeji-castle.jpg`; the original Kyoto image remains in source |
 | Boiler up photo | Owner-supplied Purdue photograph, replacing Kyoto on the homepage; served as `assets/photos/boiler-up.webp` |
@@ -81,7 +81,7 @@ The visible link opens the Purdue Hackers directory. `ringNavigation` is now tru
 | Current project | This website, accurately labeled in progress |
 | Flower | Byte-identical to `main:favicon.png` at `8b8de30`, restored for the approved design study |
 
-Current homepage projects are Academic Dashboard and PaintedDesktop, as supplied in the latest owner edits. Ten high-school projects are preserved separately in `content/archive.json` and `/projects/archive.html`, accessible through the projects index. Historical projects stay off the homepage. The site’s review copy and personal-interest wording can be edited before release.
+Current published inventory is 2 live notes, 2 collections (`ai-tools` and `formal-proofs` with 13 Lean 4 proofs), and 3 standalone projects (including `team-epsilon`), across 30 HTML routes plus the `/desk-demo.html` redirect. Nine high-school projects are preserved separately in `content/archive.json` and `/projects/archive.html`, accessible through the projects index. Historical projects stay off the homepage. The site’s review copy and personal-interest wording can be edited before release.
 
 ## Notes and music visuals
 
@@ -102,7 +102,7 @@ The webring logo geometry is from the official `https://www.purduehackers.com/ph
 
 ## Search metadata and favicon
 
-The shared `page()` function in `scripts/build.py` emits page titles, descriptions, canonical URLs, author metadata, Open Graph/Twitter sharing tags, and favicon links. Homepage and About pages also include factual Person, WebSite and ProfilePage JSON-LD, connecting Lucas's name, Purdue affiliation, GitHub and LinkedIn. Project/note titles and summaries come from their Markdown front matter. The preferred URL is `https://www.lucasflowers.net`, matching the live apex-to-www redirect; sitemap and RSS URLs use this origin too.
+The shared `page()` function in `scripts/build.py` emits page titles, descriptions, canonical URLs, author metadata, Open Graph/Twitter sharing tags, and favicon links. Homepage and About pages also include factual Person, WebSite and ProfilePage JSON-LD, connecting Lucas's name, Purdue affiliation, GitHub and LinkedIn. Project/note titles and summaries come from their Markdown front matter. The preferred site URL is `https://lucasflowers.com`; sitemap and RSS URLs use this origin too.
 
 `assets/favicon.png` is a square 96 × 96 nearest-neighbor version of the original flower, centered on a transparent field. Only the original framed flower has a white backing; the surrounding padding is transparent. `assets/favicon.ico` contains 16, 32, 48 and 96px variants and is copied to `/favicon.ico` during the build. The original flower artwork remains unchanged. Keep the published favicon URLs stable. Google requires a square icon and recommends larger than 48px; eligibility does not guarantee display, and recrawling may take days or weeks.
 

@@ -23,6 +23,7 @@ for (const trigger of document.querySelectorAll('.flower-trigger')) {
     if (playbackURL) { URL.revokeObjectURL(playbackURL); playbackURL = null; }
   }
   async function updateFlower() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stopFlower(); return; }
     if (!hovered && !trigger.matches(':focus-visible')) { if (!active || completed) stopFlower(); return; }
     if (active) return;
     active = true; const version = ++revision;

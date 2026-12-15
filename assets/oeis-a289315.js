@@ -353,20 +353,20 @@
         const cm = cf1Coeff(qNum, s + 1);
         lineTxt = active
           ? ('m=' + (s + 1) + ' : 1 / (1 - (' + fmtB(cm) + ')X * G' + (s + 2) + ')')
-          : (s === n ? ('m=' + (s + 1) + ' : G' + (s + 1) + ' -> 1 (cut)') : ('m=' + (s + 1) + ' : omitted'));
+          : (s === n ? ('m=' + (s + 1) + ' : G' + (s + 1) + ' → 1 (cut)') : ('m=' + (s + 1) + ' : omitted'));
         coeffTag = 'c' + (s + 1) + '=' + fmtB(cm);
       } else {
         const dm = cf2Coeff(qNum, s);
         if (s === 0) {
-          lineTxt = active ? ('head : 1 + (' + fmtB(dm) + ')X * D1') : 'head : D0 -> 1 (n=0)';
+          lineTxt = active ? ('head : 1 + (' + fmtB(dm) + ')X * D1') : 'head : D0 → 1 (n=0)';
         } else {
           lineTxt = active
             ? ('m=' + s + ' : 1 / (1 - (' + fmtB(dm) + ')X * D' + (s + 1) + ')')
-            : (s === n ? ('m=' + s + ' : D' + s + ' -> 1 (cut)') : ('m=' + s + ' : omitted'));
+            : (s === n ? ('m=' + s + ' : D' + s + ' → 1 (cut)') : ('m=' + s + ' : omitted'));
         }
         coeffTag = 'd' + s + '=' + fmtB(dm);
       }
-      steps.push('<g class="a289-step" data-state="' + st + '"><rect x="' + x + '" y="' + y + '" width="218" height="25"/><text x="' + (x + 8) + '" y="' + (y + 12.5) + '">' + lineTxt + '</text><text class="a289-r" x="' + (x + 210) + '" y="' + (y + 12.5) + '">' + coeffTag + '</text></g>');
+      steps.push('<g class="a289-step" data-state="' + st + '"><rect x="' + x + '" y="' + y + '" width="218" height="25"/><text x="' + (x + 8) + '" y="' + (y + 12.5) + '" font-size="10.5">' + lineTxt + '</text><text class="a289-r" x="' + (x + 210) + '" y="' + (y + 12.5) + '" font-size="10.5" text-anchor="end">' + coeffTag + '</text></g>');
       if (s < 3) {
         const lCls = (s + 1 < n) ? 'a289-link' : 'a289-link a289-link-cut';
         steps.push('<line class="' + lCls + '" x1="' + (x + 20) + '" y1="' + (y + 25) + '" x2="' + (x + 20) + '" y2="' + (y + 33) + '"/>');
@@ -375,12 +375,12 @@
     ladderSvg.innerHTML =
       '<title id="a289LadderTitle">Stieltjes continued fraction ' + mode.toUpperCase() + ' staircase at q = ' + qNum + ' depth ' + n + '</title>' +
       '<desc id="a289LadderDesc">Active partial numerators through depth ' + n + ' and polynomial continuant ratio P' + mIdx + ' / Q' + mIdx + '.</desc>' +
-      '<text class="pc-rail-lbl" x="14" y="20">Partial numerators (' + mode.toUpperCase() + ', q = ' + qNum + ')</text>' +
+      '<text class="pc-rail-lbl" x="14" y="20" font-size="10.5">Partial numerators (' + mode.toUpperCase() + ', q = ' + qNum + ')</text>' +
       '<g aria-hidden="true">' + steps.join('') + '</g>' +
       '<line class="pc-sep" x1="14" y1="166" x2="266" y2="166"/>' +
-      '<text class="pc-rail-lbl" x="14" y="184">Continuants P' + mIdx + '(X) / Q' + mIdx + '(X) (Q' + mIdx + '(0) = 1)</text>' +
-      '<text class="a289-poly" x="14" y="204">P' + mIdx + ' = ' + pStr + '</text>' +
-      '<text class="a289-poly" x="14" y="223">Q' + mIdx + ' = ' + qStr + '</text>';
+      '<text class="pc-rail-lbl" x="14" y="184" font-size="10.5">Continuants P' + mIdx + '(X) / Q' + mIdx + '(X) (Q' + mIdx + '(0) = 1)</text>' +
+      '<text class="a289-poly" x="14" y="204" font-size="10.5">P' + mIdx + ' = ' + pStr + '</text>' +
+      '<text class="a289-poly" x="14" y="223" font-size="10.5">Q' + mIdx + ' = ' + qStr + '</text>';
 
     rightTitle.innerHTML = 'Stabilization &amp; remainder (d = 0..5)';
     rightBadge.dataset.tone = 'accent';
@@ -398,16 +398,16 @@
         st = diff === 0n ? 'ok' : 'rem';
         tag = diff === 0n ? '0 (deg>m)' : fmtSignedB(diff);
       }
-      sRows.push('<g class="a289-row" data-state="' + st + '"><rect x="12" y="' + y + '" width="256" height="24"/><text x="20" y="' + (y + 12) + '">X' + d + '  ' + fmtB(F[d]) + '</text><text x="152" y="' + (y + 12) + '">' + fmtB(trunc[d]) + '</text><text class="a289-r" x="262" y="' + (y + 12) + '">' + tag + '</text></g>');
+      sRows.push('<g class="a289-row" data-state="' + st + '"><rect x="12" y="' + y + '" width="256" height="24"/><text x="20" y="' + (y + 12) + '" font-size="10.5">X' + d + '  ' + fmtB(F[d]) + '</text><text x="152" y="' + (y + 12) + '" font-size="10.5">' + fmtB(trunc[d]) + '</text><text class="a289-r" x="262" y="' + (y + 12) + '" font-size="10.5" text-anchor="end">' + tag + '</text></g>');
     }
     const prodExpr = prodFactors.length ? prodFactors.join('*') : '1';
     seriesSvg.innerHTML =
       '<title id="a289SeriesTitle">Coefficients of F(X) versus depth-' + n + ' ' + mode.toUpperCase() + ' convergent at q = ' + qNum + '</title>' +
       '<desc id="a289SeriesDesc">Exact match for degrees d <= ' + n + ' and lead remainder ' + fmtSignedB(remProd) + ' at degree ' + mIdx + '.</desc>' +
-      '<text class="pc-rail-lbl" x="14" y="20">d   target a(d)      trunc[d]    status</text>' +
+      '<text class="pc-rail-lbl" x="14" y="20" font-size="10.5">d   target a(d)      trunc[d]    status</text>' +
       '<g aria-hidden="true">' + sRows.join('') + '</g>' +
       '<line class="pc-sep" x1="14" y1="200" x2="266" y2="200"/>' +
-      '<text class="a289-poly" x="14" y="220">[X' + mIdx + '](F*Q' + mIdx + ' - P' + mIdx + ') = ' + prodExpr + ' = ' + fmtSignedB(remProd) + '</text>';
+      '<text class="a289-poly" x="14" y="220" font-size="10.5">[X' + mIdx + '](F*Q' + mIdx + ' - P' + mIdx + ') = ' + prodExpr + ' = ' + fmtSignedB(remProd) + '</text>';
 
     k1L.innerHTML = 'Stabilized deg';
     k1V.innerHTML = 'd &lt;= ' + n + ' (' + (n + 1) + (n === 0 ? ' coeff)' : ' coeffs)');

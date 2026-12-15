@@ -1,3 +1,4 @@
+:root,body{--bg:#000;--surface:#090b09;--ink:#edece4;--soft:#aaa99b;--line:#33382e;--accent:#b7c6a3;background:var(--bg);color:var(--ink)}
 .desk-study{margin:35px 6% 70px}.desk-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}.desk-heading h2{font:18px/1.5 Departure,monospace}
 .desk-study .desk-surface{position:relative;--desk-height:820px;height:var(--desk-height);display:block!important;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:12px;background:radial-gradient(#b5c2a31c .65px,transparent 1px) 0 0/12px 12px,linear-gradient(125deg,#131710,#090b08);box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.1),inset 0 2px 14px oklch(0 0 0 / 0.55),inset 0 0 0 1px oklch(1 0 0 / 0.05),0 22px 48px oklch(0 0 0 / 0.42);overflow:clip;isolation:isolate}
 :is([data-theme=forest],html[data-theme=forest] body) .desk-study .desk-surface{background:radial-gradient(#c6d7ab18 .65px,transparent 1px) 0 0/12px 12px,linear-gradient(125deg,#244733,#193426)}
@@ -15,9 +16,9 @@
 .desk-heading .icon-button{border-radius:6px;background:color-mix(in srgb,var(--bg) 65%,var(--surface));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.08),0 1px 2px oklch(0 0 0 / 0.24);transition:border-color 150ms ease,background-color 150ms ease,box-shadow 150ms ease}
 .drawing-modes{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 65%,var(--surface));box-shadow:inset 0 1px 3px oklch(0 0 0 / 0.42),inset 0 1px 0 oklch(1 0 0 / 0.05)}
 .drawing-modes .icon-button{border-color:transparent;border-radius:4px;background:transparent;box-shadow:none;color:var(--soft)}
-.drawing-modes [aria-pressed=true]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 52%,var(--line));background:color-mix(in srgb,var(--accent) 16%,var(--surface));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.1),0 1px 3px oklch(0 0 0 / 0.32)}
+.drawing-modes [aria-pressed=true]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 52%,var(--line));background:color-mix(in srgb,var(--surface) 84%,var(--accent));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.1),0 1px 3px oklch(0 0 0 / 0.32)}
 @media(prefers-reduced-motion:reduce){.desk-heading .icon-button{transition:none}}
-@media(hover:hover) and (pointer:fine){.drawing-modes .icon-button:hover:not([aria-pressed=true]){color:var(--ink);border-color:color-mix(in srgb,var(--line) 80%,transparent);background:oklch(1 0 0 / 0.04)}.desk-heading>.note-tools>.icon-button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}}
+@media(hover:hover) and (pointer:fine){.drawing-modes .icon-button:hover:not([aria-pressed=true]){color:var(--ink);border-color:color-mix(in srgb,var(--line) 80%,transparent);background:oklch(1 0 0 / 0.04)}.desk-heading>.note-tools>.icon-button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--surface) 90%,var(--accent))}}
 
 #touch-drawing{display:none}
 @media(pointer:coarse){
@@ -25,7 +26,7 @@
   .desk-study #note-drawing[data-touch-drawing=true]{touch-action:none}
   .desk-heading button{touch-action:manipulation}
   .desk-heading #touch-drawing{width:64px;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px}
-  #touch-drawing[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  #touch-drawing[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--surface) 90%,var(--accent))}
   #touch-drawing svg{width:16px;height:16px;flex-shrink:0}
   #touch-drawing span{font:10px/1 Departure,monospace}
   .desk-grip,.note-handle{min-height:44px}

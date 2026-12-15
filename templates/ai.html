@@ -16,7 +16,7 @@
         <p class="web-note">Those results came from specific tasks. I want to find out where your team can save time too, including the time it takes to check and fix the output.</p>
         <!-- ASCII art reference: https://asciiart.website/art/3339 -->
         <figure class="ai-typing">
-          <div tabindex="0" aria-describedby="ai-typing-manual">
+          <div role="group" aria-label="Manual workflow" tabindex="0" aria-describedby="ai-typing-manual">
             <pre role="img" aria-label="Frustrated person typing at a vintage computer without AI">     #####
     #### _\_  ________
     ##=-[<span class="ai-typing-eye"><span>.</span></span>]<span class="ai-typing-eye"><span>.</span></span>]| \      \
@@ -28,7 +28,7 @@
 _(____<span class="ai-typing-hands">nm</span>_______ /____\____</pre>
             <span id="ai-typing-manual" role="tooltip">Not using AI</span>
           </div>
-          <div tabindex="0" aria-describedby="ai-typing-assisted">
+          <div role="group" aria-label="AI-assisted workflow" tabindex="0" aria-describedby="ai-typing-assisted">
             <pre role="img" aria-label="Happy person at a vintage computer with an AI draft ready to review">     #####
     #### _\_  ________
     ##=-[<span class="ai-typing-eye"><span>.</span></span>]<span class="ai-typing-eye"><span>.</span></span>]| \      \
@@ -89,7 +89,7 @@ _(____<span class="ai-typing-hands">nm</span>_______ /____\____</pre>
     <section id="start" class="web-start" aria-labelledby="start-title">
       <h2 id="start-title">Set up your free call</h2>
       <p class="web-note">Tell me what you want to try. I'll email you to find a time for the call.</p>
-      <form id="inquiry-form" class="inquiry" data-subject="AI help inquiry" hidden novalidate>
+      <form id="inquiry-form" class="inquiry" aria-labelledby="start-title" data-subject="AI help inquiry" hidden novalidate>
         <input type="hidden" name="service" value="ai">
         <div class="inquiry-grid">
           <label><span class="q">Your name</span><input name="name" autocomplete="name" required maxlength="2000"></label>

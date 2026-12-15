@@ -3,7 +3,12 @@
 // A fixed preview keeps the work visible without following or covering the pointer.
 const studyProjects = [...document.querySelectorAll('.study-project-list .project-card')];
 function selectStudyProject(card) {
-  for (const project of studyProjects) project.classList.toggle('is-selected', project === card);
+  for (const project of studyProjects) {
+    const selected = project === card;
+    project.classList.toggle('is-selected', selected);
+    if (selected) project.setAttribute('aria-current', 'true');
+    else project.removeAttribute('aria-current');
+  }
 }
 for (const card of studyProjects) {
   card.addEventListener('pointerenter', () => selectStudyProject(card));
