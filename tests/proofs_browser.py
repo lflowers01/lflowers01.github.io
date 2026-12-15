@@ -108,7 +108,7 @@ async def run_checks(base_url: str):
         assert "OEIS A289315" in catalog_text
         assert "Mechanical preflight passed (Palomar submission pending)" in catalog_text
         assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
-        assert "Submitted to Palomar (registration pending)" in catalog_text
+        assert "Submitted to Palomar (registration pending)" not in catalog_text
         assert "Submitted to Palomar (intake in progress)" not in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
@@ -125,7 +125,7 @@ async def run_checks(base_url: str):
         assert "PALOMAR-2026-12-13-000030" in catalog_text
         assert "10.5281/zenodo.25149401" in catalog_text
         assert "PR #10437 open (under review)" in catalog_text
-        assert "Registration pending" in catalog_text
+        assert "Registration pending" not in catalog_text
 
         await expand_btn.click()
         assert await expand_btn.get_attribute("aria-expanded") == "false"
@@ -251,6 +251,9 @@ async def run_checks(base_url: str):
         main_text = await page.locator("main").inner_text()
         assert "@" not in main_text
         assert "Zhi-Wei Sun" in main_text
+        assert "Submitted to Palomar (review complete; registration pending)" in main_text
+        assert "Registration pending" not in main_text
+        assert "Registered on Palomar" not in main_text
         assert "OeisA278847.evenPowMatrix_permanent_dvd_of_composite" in main_text
 
         # Default n = 4 (m = 9) on A278847: 620,964 == 0 (mod 9)
@@ -344,7 +347,7 @@ async def run_checks(base_url: str):
         nnm_text = await page.locator("main").inner_text()
         assert "@" not in nnm_text
         assert "J\u00e1nos Bar\u00e1t" in nnm_text
-        assert "Submitted to Palomar (registration pending)" in nnm_text
+        assert "Submitted to Palomar (review complete; registration pending)" in nnm_text
         assert "Registered on Palomar" not in nnm_text
         assert "6 comparator-audited declarations" in nnm_text
         await page.locator(".proof-decls details summary").click()
@@ -382,7 +385,7 @@ async def run_checks(base_url: str):
         assert "Alexander Karpov" in sr_text
         assert "Daniel Karabekyan" in sr_text
         assert "Ruben Karabekyan" not in sr_text
-        assert "Submitted to Palomar (registration pending)" in sr_text
+        assert "Submitted to Palomar (review complete; registration pending)" in sr_text
         assert "Submitted to Palomar (intake in progress)" not in sr_text
         assert "Registered on Palomar" not in sr_text
         assert "14 comparator-audited declarations" in sr_text
@@ -463,8 +466,8 @@ async def run_checks(base_url: str):
         assert "@" not in km_text
         assert "Gil Kalai" in km_text
         assert "Karen Meagher" in km_text
-        assert "Palomar submission pending" in km_text
-        assert "Submitted to Palomar" not in km_text
+        assert "Submitted to Palomar (review complete; registration pending)" in km_text
+        assert "Palomar submission pending" not in km_text
         assert "Registered on Palomar" not in km_text
         assert "6 comparator-audited declarations" in km_text
         await page.locator(".proof-decls details summary").click()
@@ -512,7 +515,7 @@ async def run_checks(base_url: str):
         assert "@" not in pc_text
         assert "Solomon W. Golomb" in pc_text
         assert "Herbert Taylor" in pc_text
-        assert "Submitted to Palomar (registration pending)" in pc_text
+        assert "Submitted to Palomar (review complete; registration pending)" in pc_text
         assert "Registered on Palomar" not in pc_text
         assert "7 comparator-audited declarations" in pc_text
         await page.locator(".proof-decls details summary").click()
@@ -634,7 +637,7 @@ async def run_checks(base_url: str):
         assert "@" not in tc_text
         assert "Mahmoud Elashmawi" in tc_text
         assert "Jelena Gli\u0161i\u0107" in tc_text
-        assert "Submitted to Palomar (registration pending)" in tc_text
+        assert "Submitted to Palomar (review complete; registration pending)" in tc_text
         assert "Mechanical preflight passed" not in tc_text
         assert "Registered on Palomar" not in tc_text
         assert "33 comparator-audited declarations" in tc_text
@@ -743,7 +746,7 @@ async def run_checks(base_url: str):
         assert "cf(e) = 11" in (await page.locator("#bseK2V").inner_text())
 
         # 3. Responsive, touch-target & theme checks across Formal Proofs pages at 320, 390, 768, 1440px
-        for route in ("/projects/formal-proofs", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a377979", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/bipartite-strong-edge-ore", "/projects/turning-codes-spanning-paths", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
+        for route in ("/projects/formal-proofs", "/projects/wowii-399c", "/projects/cycles-weight-divisible-by-k", "/projects/oeis-a278847", "/projects/oeis-a161800", "/projects/oeis-a377979", "/projects/oeis-a355350", "/projects/oeis-a289315", "/projects/non-nested-matching", "/projects/bipartite-strong-edge-ore", "/projects/turning-codes-spanning-paths", "/projects/karpov-karabekyan-scoring-range", "/projects/kalai-meagher-triangulations", "/projects/periodic-costas"):
             await page.goto(base_url + route)
             await page.evaluate("document.fonts.ready")
             back_box = await page.locator(".reading-page .back-link").bounding_box()
@@ -754,6 +757,9 @@ async def run_checks(base_url: str):
                     await page.evaluate("(t) => { document.body.dataset.theme = t; }", theme)
                     await page.wait_for_timeout(80)
                     assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, width, theme)
+                    if width == 390:
+                        h1_box = await page.locator("h1").first.bounding_box()
+                        assert h1_box is not None and h1_box["height"] <= 150, (route, width, theme, h1_box)
 
         # 4. No-JS resilience
         nojs = await browser.new_page(viewport={"width": 1200, "height": 900}, java_script_enabled=False)

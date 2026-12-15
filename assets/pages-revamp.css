@@ -499,9 +499,10 @@ section.archive-entry .archive-period {
 }
 
 @media (max-width: 700px) {
+  .project-report h1,
   .reading-page h1 {
-    font-size: clamp(30px, 7.8vw, 36px);
-    line-height: 1.06;
+    font-size: clamp(1.85rem, 6.8vw, 2.25rem);
+    line-height: 1.14;
   }
 
   .reading-page .project-card,
@@ -532,6 +533,14 @@ section.archive-entry .archive-period {
 
   .about-portrait {
     transform: rotate(1deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .project-report h1,
+  .reading-page h1 {
+    font-size: clamp(1.65rem, 6.8vw, 1.95rem);
+    line-height: 1.16;
   }
 }
 

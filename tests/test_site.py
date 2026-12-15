@@ -431,9 +431,15 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('@', main_body)
             self.assertNotIn('mailto:', main_body)
             self.assertIn('Verified in Lean 4 (kernel-checked, comparator-audited)', main_body)
-            self.assertIn('Registration pending', main_body)
+            self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+            self.assertNotIn('Registration pending', main_body)
             self.assertIn('Lucas Daniel Flowers', main_body)
             self.assertIn('Gemini 4 Carbon', main_body)
+        a278_main = a278_html.split('<main', 1)[1].split('</main>', 1)[0]
+        a278_entry = proofs_html.split('id="oeis-a278847"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', a278_entry)
+        self.assertNotIn('Registered on Palomar', a278_entry)
+        self.assertNotIn('Registered on Palomar', a278_main)
         for decl in (
             'OeisA278847.conjecture_1',
             'OeisA278847.dvd_iff_not_prime',
@@ -560,9 +566,10 @@ class SiteTests(unittest.TestCase):
         main_body = nnm_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (registration pending)', main_body)
-        self.assertIn('Submitted to Palomar (registration pending)', proofs_html)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
         nnm_entry = proofs_html.split('id="non-nested-matching"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', nnm_entry)
         self.assertNotIn('Registered on Palomar', nnm_entry)
         self.assertNotIn('PALOMAR-', nnm_entry)
         self.assertNotIn('Registered on Palomar', main_body)
@@ -612,13 +619,13 @@ class SiteTests(unittest.TestCase):
         main_body = sr_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
         self.assertNotIn('Submitted to Palomar (intake in progress)', main_body)
         self.assertNotIn('Submitted to Palomar (intake in progress)', proofs_html)
         self.assertIn('Daniel Karabekyan', main_body)
         self.assertIn('PALOMAR-2026-11-06-000015-v1', main_body)
         sr_entry = proofs_html.split('id="karpov-karabekyan-scoring-range"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (registration pending)', sr_entry)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', sr_entry)
         self.assertNotIn('Registered on Palomar', sr_entry)
         self.assertNotIn('PALOMAR-', sr_entry)
         self.assertNotIn('Registered on Palomar', main_body)
@@ -737,13 +744,14 @@ class SiteTests(unittest.TestCase):
         main_body = km_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Palomar submission pending', main_body)
-        self.assertIn('Palomar submission pending', proofs_html)
-        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertNotIn('Palomar submission pending', main_body)
         self.assertIn('Aligned with formal-conjectures open PR #9817 (awaiting review)', main_body)
         self.assertIn('Aligned with formal-conjectures open PR #9817 (awaiting review)', proofs_html)
         self.assertIn('PALOMAR-2026-12-06-000008', main_body)
         km_entry = proofs_html.split('id="kalai-meagher-triangulations"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', km_entry)
+        self.assertNotIn('Palomar submission pending', km_entry)
         self.assertNotIn('Registered on Palomar', km_entry)
         self.assertNotIn('PALOMAR-', km_entry)
         self.assertNotIn('Registered on Palomar', main_body)
@@ -799,12 +807,13 @@ class SiteTests(unittest.TestCase):
         main_body = pc_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (registration pending)', main_body)
-        self.assertIn('Submitted to Palomar (registration pending)', proofs_html)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
         self.assertNotIn('Submitted to Palomar (review pending)', main_body)
         self.assertIn('Aligned with formal-conjectures PeriodicCostas.lean (PR #10378)', main_body)
         self.assertIn('Aligned with formal-conjectures PeriodicCostas.lean (PR #10378)', proofs_html)
         pc_entry = proofs_html.split('id="periodic-costas"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', pc_entry)
         self.assertNotIn('Registered on Palomar', pc_entry)
         self.assertNotIn('PALOMAR-', pc_entry)
         self.assertNotIn('Registered on Palomar', main_body)
@@ -982,14 +991,14 @@ class SiteTests(unittest.TestCase):
         main_body = tc_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
         self.assertNotIn('Mechanical preflight passed', main_body)
-        self.assertIn('Submitted to Palomar (registration pending)', proofs_html)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
         self.assertIn('Mahmoud Elashmawi', main_body)
         self.assertIn('Jelena Gli\u0161i\u0107', main_body)
         self.assertIn('PALOMAR-2026-11-08-000007-v1', main_body)
         tc_entry = proofs_html.split('id="turning-codes-spanning-paths"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (registration pending)', tc_entry)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', tc_entry)
         self.assertNotIn('Mechanical preflight passed', tc_entry)
         self.assertNotIn('Registered on Palomar', tc_entry)
         self.assertNotIn('PALOMAR-', tc_entry)
@@ -1170,8 +1179,28 @@ class SiteTests(unittest.TestCase):
         for meta_bar in _re.findall(r'<div class="tool-meta">(.*?)</div>', index_html, _re.S):
             self.assertIsNone(_re.search(r"\b\d{4}-\d{2}-\d{2}\b", meta_bar), f"Unexpected date on proof card top: {meta_bar!r}")
             self.assertNotIn("/ Registered", meta_bar)
+        consented_slugs = {
+            "oeis-a278847", "karpov-karabekyan-scoring-range", "oeis-a355350", "oeis-a161800",
+            "oeis-a377979", "non-nested-matching", "turning-codes-spanning-paths",
+            "kalai-meagher-triangulations", "periodic-costas", "cycles-weight-divisible-by-k",
+        }
+        preflight_slugs = {"oeis-a289315", "bipartite-strong-edge-ore"}
+        registered_slugs = {"wowii-399c"}
+        self.assertEqual({p["id"] for p in proofs}, consented_slugs | preflight_slugs | registered_slugs)
         for proof in proofs:
             slug = proof["id"]
+            entry_html = index_html.split(f'id="{slug}"', 1)[1].split('</article>', 1)[0]
+            if slug in consented_slugs:
+                self.assertEqual(proof["palomar_status"], "Submitted to Palomar (review complete; registration pending)", slug)
+                self.assertIn('<span class="proof-meta-status" data-registered="false">Submitted to Palomar</span>', entry_html, slug)
+                self.assertNotIn("Registered on Palomar", entry_html, slug)
+            elif slug in preflight_slugs:
+                self.assertEqual(proof["palomar_status"], "Mechanical preflight passed (Palomar submission pending)", slug)
+                self.assertIn('<span class="proof-meta-status" data-registered="false">Preflight passed</span>', entry_html, slug)
+                self.assertNotIn("Registered on Palomar", entry_html, slug)
+            else:
+                self.assertEqual(proof["palomar_status"], "Registered on Palomar (PALOMAR-2026-12-13-000030, version 1)", slug)
+                self.assertIn('<span class="proof-meta-status" data-registered="true">Registered on Palomar</span>', entry_html, slug)
             for req_key in (
                 "title", "date", "area", "summary", "problem", "posed_by", "result",
                 "verification", "toolchain", "palomar_status", "repo", "commit", "pdf",

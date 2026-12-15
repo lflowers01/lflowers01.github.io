@@ -43,7 +43,7 @@ declarations:
   - TurningCodes.twoArc_turn_decoupling
   - TurningCodes.convexCoveredBy_n_log_n
   - TurningCodes.gpCoveredBy_convex_n_log_n
-palomar_status: Submitted to Palomar (registration pending)
+palomar_status: Submitted to Palomar (review complete; registration pending)
 repo: https://github.com/lflowers01/turning-codes-spanning-paths
 commit: c6ec4a90187c7e601e9029e07dd04dd605cdada5
 pdf: /assets/projects/turning-codes-spanning-paths.pdf
@@ -81,7 +81,7 @@ In general position, the five-point Grassmann–Plücker identity `[s₂, b, c][
 
 ## What Lean checks
 
-All 33 declarations in [`Challenge.lean`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/Challenge.lean) and [`Solution.lean`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/Solution.lean) ([`comparator.json`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/comparator.json)) are kernel-checked on `Lean v4.36.0` and `Mathlib v4.36.0` at commit [`c6ec4a9`](https://github.com/lflowers01/turning-codes-spanning-paths/tree/c6ec4a90187c7e601e9029e07dd04dd605cdada5) with **zero `sorry`**, **zero `native_decide`**, and standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Internal lemmas in `TurningCodesLib/` certify `witnessS8`, the five-point Plücker identity, 2/6 and 5/24 continuation bounds, and four-pointer splices, while [`verify/verify_turning_codes.py`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/verify/verify_turning_codes.py) checks *K*<sub>4</sub>/*K*<sub>6</sub>/*K*<sub>8</sub> censuses (`4/4`, `10/16`, `44/64`), 1-orbit convex coverings across all 2,046 codes on 3 ≤ *n* ≤ 12 (open for *n* ≥ 13), and dyadic coverings at *n* ∈ {80, 160} alongside the [paper (PDF)](/assets/projects/turning-codes-spanning-paths.pdf). Submitted to Palomar (registration pending).
+All 33 declarations in [`Challenge.lean`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/Challenge.lean) and [`Solution.lean`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/Solution.lean) ([`comparator.json`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/comparator.json)) are kernel-checked on `Lean v4.36.0` and `Mathlib v4.36.0` at commit [`c6ec4a9`](https://github.com/lflowers01/turning-codes-spanning-paths/tree/c6ec4a90187c7e601e9029e07dd04dd605cdada5) with **zero `sorry`**, **zero `native_decide`**, and standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Internal lemmas in `TurningCodesLib/` certify `witnessS8`, the five-point Plücker identity, 2/6 and 5/24 continuation bounds, and four-pointer splices, while [`verify/verify_turning_codes.py`](https://github.com/lflowers01/turning-codes-spanning-paths/blob/c6ec4a90187c7e601e9029e07dd04dd605cdada5/verify/verify_turning_codes.py) checks *K*<sub>4</sub>/*K*<sub>6</sub>/*K*<sub>8</sub> censuses (`4/4`, `10/16`, `44/64`), 1-orbit convex coverings across all 2,046 codes on 3 ≤ *n* ≤ 12 (open for *n* ≥ 13), and dyadic coverings at *n* ∈ {80, 160} alongside the [paper (PDF)](/assets/projects/turning-codes-spanning-paths.pdf). Submitted to Palomar (review complete; registration pending).
 
 ## Credits & prior work
 
