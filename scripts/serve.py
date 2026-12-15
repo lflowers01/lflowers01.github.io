@@ -1,9 +1,11 @@
 """Serve dist/ and a durable, aggregate SQLite counter. Bind locally by default."""
 import argparse
 from contextlib import contextmanager
+import gzip
 import hashlib
 import hmac
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import io
 import json
 import os
 from pathlib import Path
@@ -56,13 +58,61 @@ class Counter:
             return db.execute("SELECT visits FROM counter WHERE id=1").fetchone()[0]
 
 
+COMPRESSIBLE_EXTS = {".js", ".css", ".html", ".svg", ".json", ".xml", ".txt"}
+
+
 def handler(counter, origin=None):
+    dist_root = (ROOT / "dist").resolve()
+
     class Handler(SimpleHTTPRequestHandler):
+        extensions_map = {
+            **SimpleHTTPRequestHandler.extensions_map,
+            ".css": "text/css",
+            ".html": "text/html",
+            ".js": "text/javascript",
+            ".json": "application/json",
+            ".svg": "image/svg+xml",
+            ".txt": "text/plain",
+            ".webp": "image/webp",
+            ".woff2": "font/woff2",
+            ".xml": "application/xml",
+        }
+
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(ROOT / "dist"), **kwargs)
 
         def log_message(self, *_):
             pass  # No visitor address or request history is retained by this server.
+
+        def _wants_gzip(self):
+            return any(
+                tok.strip().split(";", 1)[0] == "gzip" and ";q=0" not in tok.replace(" ", "")
+                for tok in self.headers.get("Accept-Encoding", "").lower().split(",")
+            )
+
+        def _send_static(self, status, body, ctype, suffix, mtime=None):
+            parts = urlsplit(self.path)
+            base_type = ctype.split(";", 1)[0].strip().lower()
+            compressible = base_type.startswith("text/") or suffix in COMPRESSIBLE_EXTS
+            if base_type.startswith("text/") and "charset=" not in ctype.lower():
+                ctype = f"{ctype}; charset=utf-8"
+            self.send_response(status)
+            self.send_header("Content-Type", ctype)
+            if status == 200 and parts.path.startswith("/assets/") and "v=" in parts.query:
+                self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            elif base_type == "text/html" or suffix == ".html":
+                self.send_header("Cache-Control", "no-cache")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            if mtime is not None:
+                self.send_header("Last-Modified", self.date_time_string(mtime))
+            if compressible and len(body) > 256:
+                self.send_header("Vary", "Accept-Encoding")
+                if self._wants_gzip():
+                    body = gzip.compress(body, compresslevel=6)
+                    self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return None if self.command == "HEAD" else io.BytesIO(body)
 
         def json(self, status, data):
             body = json.dumps(data).encode()
@@ -74,22 +124,60 @@ def handler(counter, origin=None):
             if status == 429:
                 self.send_header("Retry-After", "60")
             self.end_headers()
-            self.wfile.write(body)
+            if self.command != "HEAD":
+                self.wfile.write(body)
 
-        def do_GET(self):
-            if urlsplit(self.path).path == "/api/visits":
+        def send_head(self):
+            parts = urlsplit(self.path)
+            target = Path(self.translate_path(self.path))
+            resolved = target.resolve()
+            if resolved != dist_root and dist_root not in resolved.parents:
+                self.send_error(404, "File not found")
+                return None
+            if target.is_dir():
+                if not parts.path.endswith("/"):
+                    new_url = parts.path + "/" + ("?" + parts.query if parts.query else "")
+                    self.send_response(301)
+                    self.send_header("Location", new_url)
+                    self.send_header("Content-Length", "0")
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    self.end_headers()
+                    return None
+                target = target / "index.html"
+            if not target.is_file():
+                self.send_error(404, "File not found")
+                return None
+            try:
+                st = target.stat()
+                body = target.read_bytes()
+            except OSError:
+                self.send_error(404, "File not found")
+                return None
+            return self._send_static(200, body, self.guess_type(str(target)), target.suffix.lower(), st.st_mtime)
+
+        def _route_read(self):
+            parts = urlsplit(self.path)
+            if parts.path == "/api/visits":
                 try:
                     self.json(200, {"visits": counter.value()})
                 except sqlite3.Error:
                     self.json(503, {"error": "Counter temporarily unavailable"})
-            elif urlsplit(self.path).path.startswith("/api/"):
+            elif parts.path.startswith("/api/"):
                 self.json(404, {"error": "Not found"})
             else:
                 # Match Vercel cleanUrls: /about serves about.html.
-                parts = urlsplit(self.path)
                 if parts.path != "/" and "." not in parts.path.rsplit("/", 1)[-1] and (ROOT / "dist" / (parts.path.lstrip("/") + ".html")).is_file():
                     self.path = parts.path + ".html" + ("?" + parts.query if parts.query else "")
-                super().do_GET()
+                if self.command == "HEAD":
+                    super().do_HEAD()
+                else:
+                    super().do_GET()
+
+        def do_GET(self):
+            self._route_read()
+
+        def do_HEAD(self):
+            self._route_read()
 
         def do_POST(self):
             if self.path != "/api/visits":
@@ -112,14 +200,10 @@ def handler(counter, origin=None):
                 self.json(503, {"error": "Counter temporarily unavailable"})
 
         def send_error(self, code, message=None, explain=None):
-            if code == 404 and (ROOT / "dist/404.html").exists():
-                body = (ROOT / "dist/404.html").read_bytes()
-                self.send_response(404)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                if self.command != "HEAD":
-                    self.wfile.write(body)
+            if code == 404 and (ROOT / "dist/404.html").is_file():
+                buf = self._send_static(404, (ROOT / "dist/404.html").read_bytes(), "text/html; charset=utf-8", ".html")
+                if buf:
+                    self.copyfile(buf, self.wfile)
             else:
                 super().send_error(code, message, explain)
     return Handler

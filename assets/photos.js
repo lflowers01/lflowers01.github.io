@@ -31,7 +31,9 @@ if (photoDrawer) {
     const image = document.createElement('img'), caption = document.createElement('figcaption');
     frame.dataset.photo = photo.id; frame.tabIndex = 0;
     frame.setAttribute('aria-label', `${photo.caption}. Move photo with arrow keys.`);
-    image.src = photo.src; if (photo.srcset) { image.srcset = photo.srcset; image.sizes = '(max-width: 700px) 32vw, 266px'; } image.loading = 'lazy'; image.draggable = false;
+    image.loading = 'lazy'; image.decoding = 'async'; image.width = 250; image.height = 333; image.alt = photo.alt; image.draggable = false;
+    if (photo.srcset) { image.sizes = '(max-width: 700px) 32vw, 266px'; image.srcset = photo.srcset; }
+    image.src = photo.src;
     link.type = 'button'; link.className = 'photo-open'; link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-label', `View ${photo.caption}`);
     link.addEventListener('click', () => {
@@ -39,7 +41,6 @@ if (photoDrawer) {
       focusedImage.src = photo.src; focusedImage.alt = photo.alt; focusedCaption.textContent = photo.caption;
       focus.showModal();
     });
-    image.alt = photo.alt; image.width = 250; image.height = 333; image.decoding = 'async';
     caption.textContent = photo.caption; link.append(image); frame.append(link, caption);
     const range = () => ({ x: Math.max(1, photoDrawer.clientWidth - frame.offsetWidth - 24), y: Math.max(1, photoDrawer.clientHeight - frame.offsetHeight - 24) });
     const point = () => positions[slot] || { x: Math.max(0, Math.min(1, (frame.offsetLeft - 12) / range().x)), y: Math.max(0, Math.min(1, (frame.offsetTop - 12) / range().y)) };

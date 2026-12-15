@@ -4,6 +4,39 @@
     <p>Every published theorem is kernel-checked from scratch against Mathlib under strict <code>leanchecker</code>, <code>leanprover/comparator</code>, prior-art, and editorial review gates, with zero <code>sorry</code>, zero <code>native_decide</code>, and only Lean&rsquo;s three foundational axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
     <a href="https://github.com/leanprover/comparator">Audited with leanprover/comparator <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
   </aside>
+  <section id="witness-lab" class="g11-workbench witness-lab" aria-label="Interactive finite witness and multi-kernel lab">
+    <div class="g11-bar wl-bar">
+      <span class="g11-set wl-kicker">13 Lean 4 proofs &middot; 100,107 lines &middot; 128 theorems &middot; 0 sorry &middot; 0 native_decide &middot; 4 kernels</span>
+      <span class="wl-links"><a href="/assets/projects/formal-proofs-dataset.json">Dataset (JSON)</a><a href="/assets/projects/formal-proofs-manifest.csv">Manifest (CSV)</a></span>
+    </div>
+    <div class="tools-filters wl-tabs" role="tablist" aria-label="Live finite witness" data-wl-tabs>
+      <button type="button" role="tab" id="wl-tab-sun" data-wl-tab="sun" aria-selected="true" aria-controls="wl-stage" tabindex="0">Sun permanent (A278847)</button>
+      <button type="button" role="tab" id="wl-tab-g11" data-wl-tab="g11" aria-selected="false" aria-controls="wl-stage" tabindex="-1">G&#8321;&#8321; witness (399c)</button>
+      <button type="button" role="tab" id="wl-tab-costas" data-wl-tab="costas" aria-selected="false" aria-controls="wl-stage" tabindex="-1">Periodic Costas (n &le; 15)</button>
+      <button type="button" role="tab" id="wl-tab-poly" data-wl-tab="poly" aria-selected="false" aria-controls="wl-stage" tabindex="-1">Octagon HM(8) &amp; hypercube</button>
+    </div>
+    <div class="wl-stage" id="wl-stage" role="tabpanel" aria-labelledby="wl-tab-sun">
+      <div class="wl-canvas">
+        <div class="wl-pills" role="group" aria-label="Witness parameters" data-wl-pills>
+          <button type="button" class="wl-pill" data-wl-n="1" aria-pressed="false" tabindex="-1">n = 1</button>
+          <button type="button" class="wl-pill" data-wl-n="2" aria-pressed="false" tabindex="-1">n = 2</button>
+          <button type="button" class="wl-pill" data-wl-n="3" aria-pressed="false" tabindex="-1">n = 3</button>
+          <button type="button" class="wl-pill" data-wl-n="4" aria-pressed="true" tabindex="0">n = 4</button>
+          <button type="button" class="wl-pill" data-wl-n="5" aria-pressed="false" tabindex="-1">n = 5</button>
+          <button type="button" class="wl-pill" data-wl-n="6" aria-pressed="false" tabindex="-1">n = 6</button>
+          <button type="button" class="wl-pill" data-wl-n="7" aria-pressed="false" tabindex="-1">n = 7</button>
+        </div>
+        <pre class="wl-grid-out" id="wlGridOut">n = 4 (2n + 1 = 9, composite 3 &times; 3)
+rows [i&sup2; + j&sup2;]: [2,5,10,17] [5,8,13,20] [10,13,18,25] [17,20,25,32]
+per[i&sup2; + j&sup2;] = 620,964 = 9 &times; 68,996 + 0</pre>
+      </div>
+      <div class="wl-verdict-box" role="status" aria-live="polite" data-valid="true">
+        <div class="wl-verdict-head"><span id="wlKernelTag">Lean 4 + leanchecker + con-ron + nanoda</span><span id="wlTiming">Verified in &lt;1 ms</span></div>
+        <p id="wlSummary"><strong>Composite modulus divides per(M):</strong> 620,964 mod 9 = 0, matching Zhi-Wei Sun&rsquo;s conjecture across n = 1..7.</p>
+        <p id="wlDetail">Recomputed live in your browser via O(n 2<sup>n</sup>) BigInt Ryser subset DP. <a href="/projects/oeis-a278847#main">Read the proof</a></p>
+      </div>
+    </div>
+  </section>
   <div class="proofs-toolbar" data-proofs-toolbar hidden>
     <div class="proofs-toolbar-top">
       <div class="proofs-jump-wrap">

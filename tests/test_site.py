@@ -262,10 +262,14 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("project-template.html", home)
         self.assertIn('href="/projects/archive"', home)
         self.assertNotIn("<iframe", home)  # Remote audio connects only after explicit play.
+        notes = load_posts(ROOT / "content/notes", "notes")
+        notes_index = (ROOT / "dist/notes/index.html").read_text(encoding="utf-8")
         feed = ET.parse(ROOT / "dist/feed.xml")
-        self.assertEqual(len(feed.findall("./channel/item")), len(load_posts(ROOT / "content/notes", "notes")))
-        for note in load_posts(ROOT / "content/notes", "notes"):
+        self.assertEqual(len(feed.findall("./channel/item")), len(notes))
+        for note in notes[:3]:
             self.assertIn(f'/notes/{note["id"]}"', home)
+        for note in notes:
+            self.assertIn(f'/notes/{note["id"]}"', notes_index)
             self.assertTrue((ROOT / 'dist/notes' / (note['id'] + '.html')).is_file())
         self.assertNotIn("/notes/a-place-to-leave-things", home)
         ET.parse(ROOT / "dist/sitemap.xml")
@@ -275,17 +279,36 @@ class SiteTests(unittest.TestCase):
         dist = ROOT / "dist"
         site_css = (dist / "assets/site.css").read_text(encoding="utf-8")
         self.assertNotIn("@import", site_css)
+        self.assertNotIn("Arial", site_css)
+        self.assertIn(".report-source-link", site_css)
         self.assertIn("/assets/plan/DepartureMono-1.500.woff2", site_css)
-        for page_rel in ("index.html", "websites.html", "ai.html", "projects/ai-tools.html"):
+        for page_rel in (
+            "index.html",
+            "websites.html",
+            "ai.html",
+            "projects/ai-tools.html",
+            "projects/formal-proofs.html",
+            "notes/fifty-years-out.html",
+        ):
             html = (dist / page_rel).read_text(encoding="utf-8")
-            self.assertRegex(html, r'<link rel="preload" href="/assets/plan/DepartureMono-1\.500\.woff2[^"]*" as="font" type="font/woff2" crossorigin>')
+            self.assertRegex(
+                html,
+                r'<link rel="preload" href="/assets/plan/DepartureMono-1\.500\.woff2[^"]*" as="font" type="font/woff2" crossorigin>',
+                page_rel,
+            )
         kalam = (dist / "assets/fonts/Kalam-Regular.woff2").read_bytes()
         departure = (dist / "assets/plan/DepartureMono-1.500.woff2").read_bytes()
         self.assertEqual(kalam[:4], b"wOF2")
         self.assertEqual(departure[:4], b"wOF2")
         self.assertLess(len(kalam), 45_000)
         self.assertLess(len(departure), 12_000)
-        for unreferenced in ("assets/plan/portrait-original.png", "assets/photos/boiler-up.png", "assets/fonts/Kalam-Regular.ttf", "assets/plan/demo.js"):
+        for unreferenced in (
+            "assets/plan/portrait-original.png",
+            "assets/photos/boiler-up.png",
+            "assets/fonts/Kalam-Regular.ttf",
+            "assets/plan/demo.js",
+            "assets/pages-revamp.css",
+        ):
             self.assertFalse((dist / unreferenced).exists(), unreferenced)
 
     def test_responsive_images_intrinsic_dimensions_and_script_scoping(self):
@@ -836,12 +859,13 @@ class SiteTests(unittest.TestCase):
         main_body = cw_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', main_body)
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', proofs_html)
-        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
+        self.assertNotIn('verification in progress', main_body)
         self.assertIn('Aligned with formal-conjectures CyclesOfWeightDivisibleByK.lean (PR #10020)', main_body)
         self.assertIn('Aligned with formal-conjectures CyclesOfWeightDivisibleByK.lean (PR #10020)', proofs_html)
         cw_entry = proofs_html.split('id="cycles-weight-divisible-by-k"', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('verification in progress', cw_entry)
         self.assertNotIn('Registered on Palomar', cw_entry)
         self.assertNotIn('PALOMAR-', cw_entry)
         self.assertNotIn('Registered on Palomar', main_body)
@@ -1242,6 +1266,174 @@ class SiteTests(unittest.TestCase):
             other_html = (dist / other).read_text(encoding="utf-8")
             self.assertNotIn("/assets/fifty-years-out.js", other_html)
             self.assertNotIn("/assets/fifty-years-out-data.js", other_html)
+
+    def test_scholar_metadata_dataset_assets_and_pipeline_note(self):
+        import html as _html
+        import re as _re
+        dist = ROOT / "dist"
+        canonical_base = "https://www.lucasflowers.com"
+        expected_doi = "10.5281/zenodo.25149401"
+        for rel in ("assets/projects/formal-proofs-dataset.json", "assets/projects/formal-proofs-manifest.csv"):
+            self.assertTrue((dist / rel).is_file(), rel)
+            self.assertEqual((dist / rel).read_bytes(), (ROOT / rel).read_bytes(), rel)
+        dataset = json.loads((dist / "assets/projects/formal-proofs-dataset.json").read_text(encoding="utf-8"))
+        self.assertEqual(dataset["expected_proofs"], 13)
+        self.assertEqual(dataset["verified_proofs"], 13)
+        self.assertEqual(dataset["total_lean_lines"], 100107)
+        self.assertEqual(dataset["total_primary_theorems"], 128)
+        self.assertEqual(dataset["total_paper_pages"], 205)
+        runtime_ms = dataset["total_verifier_runtime_ms"]
+        self.assertIsInstance(runtime_ms, (int, float))
+        self.assertNotIsInstance(runtime_ms, bool)
+        self.assertTrue(1.0 <= runtime_ms / 1000.0 <= 1.5, f"verifier runtime {runtime_ms} ms out of [1.0, 1.5] s")
+        ds_proofs = dataset["proofs"]
+        self.assertEqual(len(ds_proofs), 13)
+        self.assertEqual(sum(p["lean"]["lean_lines"] for p in ds_proofs), 100107)
+        self.assertEqual(sum(len(p["lean"]["primary_theorems"]) for p in ds_proofs), 128)
+        self.assertEqual(sum(p["paper_pages"] for p in ds_proofs), 205)
+        self.assertEqual([(p["slug"], p.get("doi")) for p in ds_proofs if p.get("doi")], [("wowii-399c", expected_doi)])
+        for dp in ds_proofs:
+            self.assertEqual(dp["lean"]["sorry_count"], 0, dp["slug"])
+            self.assertEqual(dp["lean"]["native_decide_count"], 0, dp["slug"])
+            self.assertEqual(dp["lean"]["axioms"], ["propext", "Classical.choice", "Quot.sound"], dp["slug"])
+        proofs = load_posts(ROOT / "content/proofs", "proofs")
+        self.assertEqual(len(proofs), 13)
+        self.assertEqual({p["slug"] for p in ds_proofs}, {p["id"] for p in proofs})
+        self.assertEqual([(p["id"], p.get("doi")) for p in proofs if p.get("doi")], [("wowii-399c", expected_doi)])
+        emitted_dois = {}
+        for proof in proofs:
+            slug = proof["id"]
+            page_html = (dist / f"projects/{slug}.html").read_text(encoding="utf-8")
+            head_html = page_html.split("</head>", 1)[0]
+            self.assertNotIn("lucasflowers.net", head_html, slug)
+            self.assertIn(f'<link rel="canonical" href="{canonical_base}/projects/{slug}">', head_html, slug)
+            self.assertIn(f'<meta name="citation_title" content="{_html.escape(proof["title"], quote=True)}">', head_html, slug)
+            self.assertIn('<meta name="citation_author" content="Lucas Daniel Flowers">', head_html, slug)
+            self.assertIn('<meta name="citation_author_institution" content="Purdue University">', head_html, slug)
+            self.assertIn(f'<meta name="citation_publication_date" content="{proof["date"].replace("-", "/")}">', head_html, slug)
+            pdf_urls = _re.findall(r'<meta name="citation_pdf_url" content="([^"]+)">', head_html)
+            self.assertEqual(len(pdf_urls), 1, slug)
+            self.assertTrue(proof["pdf"].startswith("/assets/projects/") and proof["pdf"].endswith(".pdf"), slug)
+            self.assertTrue(pdf_urls[0].startswith(f"{canonical_base}/assets/projects/"), slug)
+            self.assertEqual(pdf_urls[0], canonical_base + proof["pdf"], slug)
+            self.assertTrue((dist / proof["pdf"].lstrip("/")).is_file(), slug)
+            og_images = _re.findall(r'<meta property="og:image" content="([^"]+)">', head_html)
+            self.assertEqual(len(og_images), 1, slug)
+            self.assertTrue(proof["image"].startswith("/assets/projects/"), slug)
+            self.assertTrue(og_images[0].startswith(f"{canonical_base}/assets/projects/"), slug)
+            self.assertEqual(og_images[0], canonical_base + proof["image"], slug)
+            self.assertTrue((dist / proof["image"].lstrip("/")).is_file(), slug)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image">', head_html, slug)
+            self.assertIn(f'<meta name="twitter:image" content="{canonical_base}{proof["image"]}">', head_html, slug)
+            ld_match = _re.search(r'<script type="application/ld\+json">(.*?)</script>', head_html)
+            self.assertIsNotNone(ld_match, slug)
+            ld = json.loads(ld_match.group(1))
+            self.assertEqual(ld["@context"], "https://schema.org")
+            self.assertEqual(ld["@type"], "ScholarlyArticle")
+            self.assertEqual(ld["headline"], proof["title"])
+            self.assertEqual(ld["description"], proof["summary"])
+            self.assertEqual(ld["datePublished"], proof["date"])
+            self.assertEqual(ld["url"], f"{canonical_base}/projects/{slug}")
+            self.assertEqual(ld["codeRepository"], proof["repo"])
+            self.assertEqual(ld["encoding"], {"@type": "MediaObject", "contentUrl": canonical_base + proof["pdf"], "encodingFormat": "application/pdf"})
+            self.assertEqual(ld["author"], {"@type": "Person", "name": "Lucas Daniel Flowers", "affiliation": {"@type": "CollegeOrUniversity", "name": "Purdue University"}})
+            doi_values = _re.findall(r'<meta name="citation_doi" content="([^"]*)">', page_html)
+            if slug == "wowii-399c":
+                self.assertEqual(proof.get("doi"), expected_doi, slug)
+                self.assertEqual(doi_values, [expected_doi], slug)
+                self.assertIn(f'<meta name="citation_doi" content="{expected_doi}">', head_html, slug)
+                self.assertEqual(ld.get("sameAs"), f"https://doi.org/{expected_doi}", slug)
+                emitted_dois[slug] = doi_values[0]
+            else:
+                self.assertFalse(proof.get("doi"), slug)
+                self.assertEqual(doi_values, [], slug)
+                self.assertNotIn("citation_doi", page_html, slug)
+                self.assertNotIn("sameAs", ld, slug)
+        self.assertEqual(emitted_dois, {"wowii-399c": expected_doi})
+        import hashlib
+        for canonical_pdf, alias_pdf in (
+            ("assets/projects/wowii-399c.pdf", "assets/projects/wowii-399c-disproof.pdf"),
+            ("assets/projects/cycles-weight-divisible-by-k.pdf", "assets/projects/cycles-weight-divisible-by-3.pdf"),
+        ):
+            canonical_path = dist / canonical_pdf
+            alias_path = dist / alias_pdf
+            self.assertTrue(canonical_path.is_file(), canonical_pdf)
+            self.assertTrue(alias_path.is_file(), alias_pdf)
+            self.assertEqual(
+                hashlib.sha256(canonical_path.read_bytes()).hexdigest(),
+                hashlib.sha256(alias_path.read_bytes()).hexdigest(),
+                f"PDF SHA mismatch: {canonical_pdf} vs {alias_pdf}",
+            )
+        self.assertFalse((dist / "notes/verifying-thirteen-lean-proofs.html").exists())
+        self.assertFalse((ROOT / "content/notes/verifying-thirteen-lean-proofs.md").exists())
+        for rel in ("index.html", "notes/index.html", "projects/formal-proofs.html", "sitemap.xml", "feed.xml"):
+            self.assertNotIn("verifying-thirteen-lean-proofs", (dist / rel).read_text(encoding="utf-8"), rel)
+        banned_voice_words = (
+            "harness", "delve", "tapestry", "seamless", "leverage", "synergy",
+            "robust", "cutting-edge", "paradigm", "game-changer", "supercharge", "unprecedented",
+        )
+        banned_voice_re = _re.compile(r"\b(?:" + "|".join(_re.escape(w) for w in banned_voice_words) + r")\b", _re.I)
+        voice_sources = [ROOT / "templates/formal-proofs.html", *sorted((ROOT / "content/proofs").glob("*.md"))]
+        self.assertGreaterEqual(len(voice_sources), 14)
+        for src_path in voice_sources:
+            src_rel = src_path.relative_to(ROOT).as_posix()
+            self.assertTrue(src_path.is_file(), src_rel)
+            src_text = src_path.read_text(encoding="utf-8")
+            self.assertEqual(banned_voice_re.findall(src_text), [], f"{src_rel}: banned voice words found")
+            self.assertNotIn("\u2014", src_text, f"{src_rel}: em-dash found")
+            for em_entity in ("&mdash;", "&#8212;", "&#x2014;", "&#X2014;"):
+                self.assertNotIn(em_entity, src_text, f"{src_rel}: HTML em-dash {em_entity} found")
+
+    def test_pages_revamp_css_links_and_30_page_inventory(self):
+        dist = ROOT / "dist"
+        site_css = (dist / "assets/site.css").read_text(encoding="utf-8")
+        self.assertNotIn("Arial", site_css)
+        self.assertTrue(not (dist / "assets/pages-revamp.css").exists())
+        self.assertIn(".report-source-link", site_css)
+        about_html = (dist / "about.html").read_text(encoding="utf-8")
+        self.assertIn('class="about-links"', about_html)
+        painted_html = (dist / "projects/painted-desktop.html").read_text(encoding="utf-8")
+        self.assertIn('class="report-source-link"', painted_html)
+        for project in load_posts(ROOT / "content/projects", "projects"):
+            proj_html = (dist / f"projects/{project['id']}.html").read_text(encoding="utf-8")
+            if project["repo"]:
+                self.assertIn('class="report-source-link"', proj_html, project["id"])
+            else:
+                self.assertNotIn('class="report-source-link"', proj_html, project["id"])
+        proofs = load_posts(ROOT / "content/proofs", "proofs")
+        expected_non_redirect = {
+            "index.html",
+            "websites.html",
+            "ai.html",
+            "about.html",
+            "home-study.html",
+            "classic.html",
+            "404.html",
+            "projects/index.html",
+            "projects/ai-tools.html",
+            "projects/formal-proofs.html",
+            "projects/academic-dashboard.html",
+            "projects/painted-desktop.html",
+            "projects/team-epsilon.html",
+            "projects/archive.html",
+            "notes/index.html",
+            "notes/fifty-years-out.html",
+            "notes/meat-proxy.html",
+            *(f"projects/{p['id']}.html" for p in proofs),
+        }
+        self.assertEqual(len(expected_non_redirect), 30)
+        actual_non_redirect = set()
+        for html_path in dist.rglob("*.html"):
+            rel = html_path.relative_to(dist).as_posix()
+            if rel.startswith("assets/archive/"):
+                continue
+            text = html_path.read_text(encoding="utf-8")
+            self.assertNotIn("pages-revamp.css", text, rel)
+            if 'http-equiv="refresh"' in text.lower():
+                self.assertEqual(rel, "desk-demo.html")
+            else:
+                actual_non_redirect.add(rel)
+        self.assertEqual(actual_non_redirect, expected_non_redirect)
 
 
 class CounterTests(unittest.TestCase):

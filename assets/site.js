@@ -1,5 +1,7 @@
 'use strict';
 
+if (document.documentElement.dataset.theme) document.body.dataset.theme = document.documentElement.dataset.theme;
+
 async function loadCounter() {
   const output = document.getElementById('visit-count');
   if (!output) return;
@@ -20,7 +22,7 @@ async function loadCounter() {
     output.textContent = 'Unavailable'; status.textContent = 'The shared counter could not be reached.';
   }
 }
-loadCounter();
+requestAnimationFrame(() => setTimeout(loadCounter, 0));
 
 const badge = document.getElementById('site-badge');
 badge?.addEventListener('click', () => {

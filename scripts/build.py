@@ -52,6 +52,23 @@ def clean_links(html):
     return re.sub(r'(href="/[^"#?]*?)\.html(?=[#?"])', r'\1', html)
 
 
+BOOTSTRAP_JS = "<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('lf.theme.v1');if(t==='oled'||t==='forest')document.documentElement.dataset.theme=t}catch(e){}</script>"
+SPECULATION_RULES = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/assets/archive/*"}}]},"eagerness":"moderate"}]}</script>'
+
+
+def minify_css(css):
+    css = re.sub(r'''("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|/\*[\s\S]*?\*/''', lambda m: m.group(1) or "\n", css)
+    out = []
+    for idx, tok in enumerate(re.split(r'''("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')''', css)):
+        if idx % 2 == 0:
+            tok = re.sub(r"\s+", " ", tok)
+            tok = re.sub(r"\s*([{};,])\s*", r"\1", tok)
+            tok = re.sub(r":\s+(?!;)", ":", tok)
+            tok = tok.replace(";}", "}")
+        out.append(tok)
+    return "".join(out).strip()
+
+
 def image_size(path):
     data = (ROOT / path.lstrip("/")).read_bytes()
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -357,7 +374,58 @@ def build():
         .replace("@import url('/assets/plan/demo.css');", demo_css, 1)
         .replace("url('/assets/fonts/Kalam-Regular.woff2')", f"url('{ver('/assets/fonts/Kalam-Regular.woff2')}')")
     )
-    site_css_ver = "/assets/site.css?v=" + hashlib.sha256(site_css_out.encode("utf-8")).hexdigest()[:8]
+    wb_marker = "/* Formal proof workbench"
+    if wb_marker in site_css_out:
+        site_css_core_raw, wb_raw = site_css_out.split(wb_marker, 1)
+        site_css_core_raw += (
+            "\n.prose code{overflow-wrap:anywhere}"
+            ".prose :not(pre)>code{font-family:Consolas,ui-monospace,monospace;font-size:.9em;color:var(--ink)}"
+            ".prose a code{color:inherit}"
+            ".reading-page h1{text-wrap:balance}"
+            ".tools-skill-pack p a{display:inline;min-height:0}"
+            ".tools-skill-pack p+p{margin-top:10px}"
+            ".proof-disclosure{margin:-16px 0 24px;padding:12px 16px}.proof-disclosure p{font-size:13px;line-height:1.65}.reading-page .proof-disclosure{margin:0 0 28px}"
+            ".reading-page:has(.proofs-catalog,.proof-glance-box) .back-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:34px}"
+            ".proof-actions{margin:0 0 28px;gap:8px}.proof-actions a{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 45%,var(--surface));font:12px/1.3 'Departure',Departure-fallback,monospace;color:var(--ink);text-decoration:none}.proof-actions a [aria-hidden]{color:var(--copper)}"
+            ".proof-details>div{grid-template-columns:112px minmax(0,1fr);align-items:baseline}.proof-details dd{line-height:1.55;color:var(--soft)}.proof-details dd a{color:var(--ink)}.proof-toolchain,.proof-ai-credit{color:var(--soft)}"
+            ".prose .proof-decls code{font:12px/1.6 'Departure',Departure-fallback,monospace;color:var(--accent)}.proof-decls details>summary{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer;list-style:none;font:12px/1.5 'Departure',Departure-fallback,monospace;color:var(--accent)}@media(max-width:700px),(pointer:coarse){.proof-decls details>summary{min-height:44px}}.proof-decls details>summary::-webkit-details-marker{display:none}.proof-decls details>summary::before{content:'+';color:var(--copper)}.proof-decls details[open]>summary::before{content:'-'}.proof-decls-list{margin-top:4px;line-height:1.6}"
+            ".proof-glance-box{margin:0 0 34px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 3%,var(--surface)),var(--surface));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06),0 14px 32px oklch(0 0 0 / 0.28)}.proof-glance-box .proof-details{margin:0;gap:0}.proof-glance-box .proof-details>div{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}.proof-glance-box .proof-details>div:first-child{padding-top:0}.proof-glance-box .proof-details>div:last-child{border-bottom:0;padding-bottom:2px}.proof-glance-box .proof-actions{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line)}"
+            ".g11-workbench{margin:0 0 46px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06),0 12px 28px oklch(0 0 0 / 0.28)}.g11-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font:12px/1.6 'Departure',Departure-fallback,monospace;font-variant-numeric:tabular-nums}.g11-workbench>.g11-bar:first-child{margin:-18px -20px 8px;padding:12px 20px;border-radius:7px 7px 0 0;background:color-mix(in srgb,var(--ink) 2.5%,var(--bg));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06)}.g11-svg{display:block;width:100%;height:auto;margin:6px 0 10px}"
+            "@media(max-width:640px){.proof-details>div{grid-template-columns:1fr;gap:2px}.proof-glance-box{padding:16px 16px 14px;margin-bottom:28px}}"
+        )
+        workbenches_css = minify_css(wb_marker + wb_raw)
+    else:
+        site_css_core_raw, workbenches_css = site_css_out, ""
+    revamp_raw = read("assets/pages-revamp.css") if (ROOT / "assets/pages-revamp.css").is_file() else ""
+    proof_core_raw = site_css_core_raw + (
+        "\n.reading-page .back-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surface) 78%,transparent);font:12px/1.3 'Departure',Departure-fallback,monospace;color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06)}"
+        ".reading-page:not(:has(.proofs-catalog))>.report-summary{padding-bottom:20px;border-bottom:1px solid color-mix(in srgb,var(--copper) 30%,var(--line))}"
+        ".reading-page:not(:has(.proofs-catalog)) .prose h2:not(.sr-only){padding-top:20px;border-top:1px solid color-mix(in srgb,var(--line) 72%,transparent)}"
+        ".reading-page .prose blockquote{padding:14px 18px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:inset 3px 0 0 var(--copper),inset 0 1px 0 oklch(1 0 0 / 0.05)}"
+    )
+    if revamp_raw:
+        site_css_core_raw += "\n" + revamp_raw
+        workbenches_css = minify_css((wb_marker + wb_raw + "\n" + revamp_raw) if workbenches_css else revamp_raw)
+    site_css_core = minify_css(site_css_core_raw)
+    proof_css_core = minify_css(proof_core_raw)
+    desk_css_out = minify_css(read("assets/desk.css"))
+    home_study_css_out = minify_css(read("assets/home-study.css"))
+    css_outputs = {
+        "/assets/site.css": site_css_core,
+        "/assets/proof-core.css": proof_css_core,
+        "/assets/desk.css": desk_css_out,
+        "/assets/home-study.css": home_study_css_out,
+        "/assets/home-bundle.css": desk_css_out + "\n" + home_study_css_out,
+    }
+    if workbenches_css:
+        css_outputs["/assets/workbenches.css"] = workbenches_css
+    css_vers = {
+        css_path: f"{css_path}?v={hashlib.sha256(css_text.encode('utf-8')).hexdigest()[:8]}"
+        for css_path, css_text in css_outputs.items()
+    }
+    site_css_ver = css_vers["/assets/site.css"]
+    sync_workbench_pages = {"projects/formal-proofs.html", "notes/fifty-years-out.html"}
+    async_workbench_pages = {f"projects/{p['id']}.html" for p in site["proofs"]}
 
     def responsive_img(src, alt, sizes="(max-width: 700px) 92vw, 640px", eager=False):
         w, h = image_size(src)
@@ -392,7 +460,12 @@ def build():
         if missing:
             raise ValueError(f"content/photos.json _featured: no such photo: {missing}")
         photos = [by_id[f] for f in featured]
-    photo_html = "".join(f'<figure><a href="{p["src"]}"><img src="{p["src"]}" width="250" height="333" loading="lazy" alt="{escape(p["alt"],quote=True)}"></a><figcaption>{escape(p["caption"])}</figcaption></figure>' for p in photos[:3])
+    photo_html = "".join(
+        f'<figure><a href="{p["src"]}"><img src="{p["src"]}"'
+        + (f' srcset="{escape(p["srcset"], quote=True)}" sizes="(max-width: 700px) 32vw, 266px"' if p.get("srcset") else "")
+        + f' width="250" height="333" loading="lazy" alt="{escape(p["alt"],quote=True)}"></a><figcaption>{escape(p["caption"])}</figcaption></figure>'
+        for p in photos[:3]
+    )
 
     header = read("templates/header.html").replace('src="assets/', 'src="/assets/')
     ring = '<a href="https://ring.purduehackers.com/" target="_blank" rel="noopener">Purdue Hackers webring ↗</a>'
@@ -402,7 +475,7 @@ def build():
     footer = fill(read("templates/footer.html"), {"ring": ring, "email": CONTACT_EMAIL})
     pages = {}
 
-    def page(path, title, description, body, home=False):
+    def page(path, title, description, body, home=False, image="", extra_head=""):
         nav = next((f'href="/{p}"' for p in ('about.html', 'projects/', 'websites.html', 'notes/') if path.startswith(p)), None)
         canonical = base + "/" + public_path(path)
         profile = ''
@@ -421,13 +494,29 @@ def build():
                      'name': title, 'mainEntity': {'@id': person_id}, 'isPartOf': {'@id': base + '/#website'}}
                 ]
             }) + '</script>'
+        img_url = (image if image.startswith("https://") else base + image) if image else ""
+        og_img = f'<meta property="og:image" content="{escape(img_url, quote=True)}"><meta property="og:image:alt" content="{escape(title, quote=True)}">' if img_url else ""
+        tw_card = "summary_large_image" if img_url else "summary"
+        tw_img = f'<meta name="twitter:image" content="{escape(img_url, quote=True)}">' if img_url else ""
         metadata = (f'<meta name="author" content="{escape(site["name"], quote=True)}">'
                     f'<meta property="og:type" content="website"><meta property="og:site_name" content="{escape(site["name"], quote=True)}">'
                     f'<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}">'
-                    f'<meta property="og:url" content="{escape(canonical, quote=True)}"><meta name="twitter:card" content="summary">'
-                    f'<meta name="twitter:title" content="{escape(title, quote=True)}"><meta name="twitter:description" content="{escape(description, quote=True)}">')
+                    f'<meta property="og:url" content="{escape(canonical, quote=True)}">{og_img}<meta name="twitter:card" content="{tw_card}">'
+                    f'<meta name="twitter:title" content="{escape(title, quote=True)}"><meta name="twitter:description" content="{escape(description, quote=True)}">{tw_img}')
+        is_404 = path == "404.html"
+        boot_js = "" if is_404 else BOOTSTRAP_JS
+        if workbenches_css and path in sync_workbench_pages:
+            wb_link = '<link rel="stylesheet" href="/assets/workbenches.css">'
+        elif workbenches_css and path in async_workbench_pages:
+            wb_link = '<link rel="stylesheet" href="/assets/workbenches.css" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="/assets/workbenches.css"></noscript>'
+        else:
+            wb_link = ''
+        home_js = '<script src="/assets/notebook.js" defer></script><script src="/assets/plan/demo-photo.js" defer></script><script src="/assets/music.js" defer></script><script src="/assets/photos.js" defer></script>' if home else ''
+        spec_js = "" if is_404 else SPECULATION_RULES
+        preload_font = '<link rel="preload" href="/assets/plan/DepartureMono-1.500.woff2" as="font" type="font/woff2" crossorigin>' if (home or path in ("websites.html", "ai.html", "projects/ai-tools.html", "projects/formal-proofs.html", "notes/fifty-years-out.html")) else ""
+        base_css_href = "/assets/proof-core.css" if path in async_workbench_pages else "/assets/site.css"
         pages[path] = external_links(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title><link rel="canonical" href="{escape(canonical)}">{metadata}{profile}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers — notebook" href="/feed.xml"><link rel="preload" href="/assets/plan/DepartureMono-1.500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/flower.js" defer></script>{'<script src="/assets/notebook.js" defer></script><script src="/assets/plan/demo-photo.js" defer></script><script src="/assets/music.js" defer></script><script src="/assets/photos.js" defer></script>' if home else ''}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#000000"><title>{escape(title)}</title><link rel="canonical" href="{escape(canonical)}">{metadata}{profile}{extra_head}<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="alternate" type="application/rss+xml" title="Lucas Flowers — notebook" href="/feed.xml">{boot_js}<link rel="stylesheet" href="{base_css_href}">{wb_link}{preload_font}<script src="/assets/plan/demo-art.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/flower.js" defer></script>{home_js}{spec_js}</head>
 <body data-theme="oled" id="top" data-home="{str(home).lower()}" data-counter="{escape(site['counterEndpoint'],quote=True)}"><a class="skip" href="#main">Skip to content</a><canvas id="ambient-art" class="art-field ambient-art" aria-hidden="true"></canvas>{header.replace(nav, nav + ' aria-current="page"') if nav else header}{body}{footer}</body></html>''', urlsplit(base).hostname)
 
     def project_card(project, link_label=None, eager=False):
@@ -480,7 +569,7 @@ def build():
     featured_values = dict(home_values, projects=featured_tools + featured_proofs + "".join(map(project_card, standalone_projects[:1])))
     page('index.html', 'Lucas Flowers | Artificial Intelligence', 'Lucas Flowers is an AI major at Purdue University, minoring in electrical and computer engineering, in the John Martinson Honors College. Projects in AI, robotics, embedded systems and web development.', fill(read('templates/home.html'), featured_values), True)
     pages['index.html'] = (pages['index.html']
-        .replace('</head>', '<link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/home-study.css"><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
+        .replace('</head>', '<link rel="stylesheet" href="/assets/home-bundle.css"><!-- /assets/desk.css + /assets/home-study.css --><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
         .replace('<body data-theme=', '<body data-home-study data-theme='))
     pages['index.html'] = pages['index.html'].replace('<script src="/assets/notebook.js"', '<script src="/assets/sand.js" defer></script><script src="/assets/notebook.js"')
     study_values = dict(home_values)
@@ -488,7 +577,7 @@ def build():
     page('home-study.html', 'Homepage study — Lucas Flowers', 'An alternate composition for Lucas Flowers’s homepage.', fill(read('templates/home-study.html'), study_values), True)
     pages['home-study.html'] = (pages['home-study.html']
         .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/plan/demo-art.js"')
-        .replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/home-study.css"><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
+        .replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/home-bundle.css"><!-- /assets/desk.css + /assets/home-study.css --><script src="/assets/desk.js" defer></script><script src="/assets/home-study.js" defer></script></head>')
         .replace('<body data-theme=', '<body data-home-study data-theme=')
         .replace('data-home="true"', 'data-home="false"')
         .replace('<script src="/assets/notebook.js"', '<script src="/assets/sand.js" defer></script><script src="/assets/notebook.js"')
@@ -571,19 +660,42 @@ def build():
     for project in site["projects"]:
         meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''}</dl>'
         figure_tpl = ROOT / f"templates/{project['id']}-figure.html"
-        shot = read(f"templates/{project['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(project["image"], project["imageAlt"], sizes="(max-width: 700px) 92vw, 838px", eager=True)}</figure>' if project.get("image") else "")
+        shot = read(f"templates/{project['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(project["image"], project["imageAlt"], sizes="(max-width: 500px) 68vw, (max-width: 880px) 92vw, 838px", eager=True)}</figure>' if project.get("image") else "")
         extra_js = f'<script src="/assets/{project["id"]}.js" defer></script>' if (ROOT / f"assets/{project['id']}.js").is_file() else ""
-        content = meta + shot + markdown(project["body"]) + (f'<p><a href="{escape(project["repo"], quote=True)}" target="_blank" rel="noopener">Source ↗</a></p>' if project["repo"] else "") + extra_js
-        page(f"projects/{project['id']}.html", project["title"] + " — Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"))
+        content = meta + shot + markdown(project["body"]) + (f'<p class="report-source-wrap"><a class="report-source-link" href="{escape(project["repo"], quote=True)}" target="_blank" rel="noopener">Source ↗</a></p>' if project["repo"] else "") + extra_js
+        page(f"projects/{project['id']}.html", project["title"] + " — Lucas Flowers", project["summary"], reading(project["title"], escape(project["summary"]), content, "/projects/", "All projects"), image=project.get("image", ""))
 
     for proof in site["proofs"]:
         disclosure = f'<aside class="tools-skill-pack proof-disclosure" aria-label="Disclosure"><p>{escape(proof["disclosure"])}</p></aside>'
         glance = f'<section class="proof-glance-box" aria-label="Formalization summary">{proof_glance_dl(proof, include_author=False)}{proof_detail_actions(proof)}</section>'
         figure_tpl = ROOT / f"templates/{proof['id']}-figure.html"
-        shot = read(f"templates/{proof['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(proof["image"], proof["imageAlt"], sizes="(max-width: 700px) 92vw, 838px", eager=True)}</figure>' if proof.get("image") else "")
+        shot = read(f"templates/{proof['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(proof["image"], proof["imageAlt"], sizes="(max-width: 500px) 68vw, (max-width: 880px) 92vw, 838px", eager=True)}</figure>' if proof.get("image") else "")
         extra_js = f'<script src="/assets/{proof["id"]}.js" defer></script>' if (ROOT / f"assets/{proof['id']}.js").is_file() else ""
         content = disclosure + glance + shot + markdown(proof["body"]) + extra_js
-        page(f"projects/{proof['id']}.html", proof["title"] + " — Lucas Flowers", proof["summary"], reading(proof["title"], escape(proof["summary"]), content, "/projects/formal-proofs.html", "Formal proofs"))
+        doi = proof.get("doi", "").strip()
+        scholar_ld = {
+            "@context": "https://schema.org",
+            "@type": "ScholarlyArticle",
+            "headline": proof["title"],
+            "description": proof["summary"],
+            "datePublished": proof["date"],
+            "url": base + "/projects/" + proof["id"],
+            "codeRepository": proof["repo"],
+            "encoding": {"@type": "MediaObject", "contentUrl": base + proof["pdf"], "encodingFormat": "application/pdf"},
+            "author": {"@type": "Person", "name": "Lucas Daniel Flowers", "affiliation": {"@type": "CollegeOrUniversity", "name": "Purdue University"}},
+        }
+        if doi:
+            scholar_ld["sameAs"] = "https://doi.org/" + doi
+        proof_head = (
+            f'<meta name="citation_title" content="{escape(proof["title"], quote=True)}">'
+            '<meta name="citation_author" content="Lucas Daniel Flowers">'
+            '<meta name="citation_author_institution" content="Purdue University">'
+            f'<meta name="citation_publication_date" content="{escape(proof["date"].replace("-", "/"), quote=True)}">'
+            f'<meta name="citation_pdf_url" content="{escape(base + proof["pdf"], quote=True)}">'
+            + (f'<meta name="citation_doi" content="{escape(doi, quote=True)}">' if doi else "")
+            + f'<script type="application/ld+json">{data_json(scholar_ld)}</script>'
+        )
+        page(f"projects/{proof['id']}.html", proof["title"] + " — Lucas Flowers", proof["summary"], reading(proof["title"], escape(proof["summary"]), content, "/projects/formal-proofs.html", "Formal proofs"), image=proof.get("image", ""), extra_head=proof_head)
 
     page("about.html", "About — Lucas Flowers", "Lucas Flowers, AI major at Purdue University, minoring in electrical and computer engineering.", reading("Hi, I'm Lucas.", "Artificial Intelligence at Purdue University, minoring in electrical and computer engineering.", '''<figure class="about-portrait"><img src="/assets/portrait.webp" width="420" height="630" alt="Lucas Flowers"></figure>
 <p>I'm from Phoenix and I'm in my first year at Purdue. I'm studying AI, minoring in electrical and computer engineering, and part of the John Martinson Honors College.</p>
@@ -598,10 +710,10 @@ def build():
 <p>Away from the workshop, I like backpacking, fitness, music and making art. I also went to Japan on an exchange in 2025.</p>
 <h2>Get in touch</h2>
 <p>I'm looking for research at Purdue and summer 2027 internships in robotics, embedded systems, manufacturing or applied AI, especially in Phoenix or San Diego. If you're working on something in one of those areas, I'd like to hear about it.</p>
-<p><a href="mailto:lucas@lucasflowers.net">lucas@lucasflowers.net</a><br><a href="https://linkedin.com/in/lucas-flowers-phx" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/lflowers01" target="_blank" rel="noopener">GitHub</a> · <a href="/Resume.pdf">Résumé (PDF)</a></p>'''))
+<p class="about-links"><a href="mailto:lucas@lucasflowers.net">lucas@lucasflowers.net</a><a href="https://linkedin.com/in/lucas-flowers-phx" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/lflowers01" target="_blank" rel="noopener">GitHub</a><a href="/Resume.pdf">Résumé (PDF)</a></p>'''))
     page("404.html", "404 — Page not found", "Page not found.", '')
     error_head = pages['404.html'].split('<body', 1)[0]
-    error_head = re.sub(r'<script src="[^"]+" defer></script>', '', error_head)
+    error_head = re.sub(r'<script\b[^>]*>.*?</script>', '', error_head)
     pages['404.html'] = error_head.replace('</head>', '<meta name="robots" content="noindex"><script src="/assets/plan/demo-art.js" defer></script></head>') + '''<body data-theme="oled" class="not-found"><main id="main"><h1 class="sr-only">404</h1><p class="sr-only">Page not found</p><canvas id="error-art" class="art-field" tabindex="0" role="img" aria-label="ASCII 404. Hover for X dithering. Click or press Enter for ripples."></canvas><a href="/">Return home</a><noscript><pre class="error-fallback" aria-hidden="true">#   #   ###   #   #
 #   #  #   #  #   #
 #####  #   #  #####
@@ -611,8 +723,8 @@ def build():
     def version_tags(html):
         def sub(m):
             attr, asset_path = m.group(1), m.group(2)
-            if asset_path == "/assets/site.css":
-                return f'{attr}="{site_css_ver}"'
+            if asset_path in css_vers:
+                return f'{attr}="{css_vers[asset_path]}"'
             if asset_path == "/assets/favicon.png":
                 return m.group(0)
             if asset_path.endswith((".css", ".js", ".woff2")) and (ROOT / asset_path.lstrip("/")).is_file():
@@ -620,7 +732,13 @@ def build():
             return m.group(0)
         return re.sub(r'\b(href|src)="(/assets/[^"?#]+)"', sub, html)
 
-    skip_dist = {"assets/plan/portrait-original.png", "assets/photos/boiler-up.png", "assets/fonts/Kalam-Regular.ttf", "assets/plan/demo.js", "assets/plan/demo.css", "assets/plan/Resume.pdf", "assets/plan/CV.pdf"}
+    referenced_photos = {p["id"] for p in photos}
+    unreferenced_photos = {
+        f"assets/photos/{img.name}"
+        for img in (ROOT / "assets/photos").iterdir()
+        if img.is_file() and img.name not in referenced_photos and not any(quote(img.name) in h for h in pages.values())
+    }
+    skip_dist = {"assets/plan/portrait-original.png", "assets/photos/boiler-up.png", "assets/fonts/Kalam-Regular.ttf", "assets/plan/demo.js", "assets/plan/demo.css", "assets/plan/Resume.pdf", "assets/plan/CV.pdf", "assets/pages-revamp.css"} | unreferenced_photos
     # Only replace this builder's dedicated output directory.
     assert OUT.resolve() == ROOT.resolve() / "dist"
     if OUT.exists():
@@ -633,11 +751,17 @@ def build():
     for asset in (ROOT / "assets").rglob("*"):
         if asset.relative_to(ROOT).as_posix() in skip_dist:
             continue
-        if asset.is_file() and (asset.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".woff2", ".ttf", ".css", ".js", ".txt", ".pdf"} or asset.parent.name == "archive"):
+        if asset.is_file() and (asset.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".woff2", ".ttf", ".css", ".js", ".txt", ".pdf", ".json", ".csv"} or asset.parent.name == "archive"):
             dest = OUT / asset.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(asset, dest)
-    (OUT / "assets/site.css").write_text(site_css_out, encoding="utf-8")
+            if asset.suffix.lower() == ".css" and asset.parent.name != "archive":
+                dest.write_text(minify_css(asset.read_text(encoding="utf-8")), encoding="utf-8")
+            else:
+                shutil.copyfile(asset, dest)
+    for css_path, css_text in css_outputs.items():
+        dest = OUT / css_path.lstrip("/")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(css_text, encoding="utf-8")
     shutil.copyfile(ROOT / "assets/plan/Resume.pdf", OUT / "Resume.pdf")
     shutil.copyfile(ROOT / "assets/plan/CV.pdf", OUT / "CV.pdf")
     shutil.copyfile(ROOT / "assets/favicon.ico", OUT / "favicon.ico")

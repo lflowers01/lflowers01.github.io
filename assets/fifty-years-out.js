@@ -11,6 +11,10 @@
       world: 'World & energy',
     };
 
+    const hayOf = item => (
+      item._hay ??= `${item.year} ${item.era} ${item.headline} ${item.ai} ${item.econ} ${item.life} ${item.world} ${item.watch}`.toLowerCase()
+    );
+
     const state = {
       selectedYear: 2027,
       scenario: 'central',
@@ -102,13 +106,13 @@
       );
     }
 
-    function renderChart() {
-      const scen = DATA.scenarios[state.scenario];
-      scenarioSub.textContent = scen.sub;
-      const s = scen.series;
-      const cur = s[state.selectedYear - 2027];
-      const cx = xForYear(state.selectedYear);
-
+    const CURVES = [
+      { key: 'rStep', cls: 'ft-s-rel', dash: '' },
+      { key: 'seniorStock', cls: 'ft-s-sen', dash: '' },
+      { key: 'baumolShare', cls: 'ft-s-bau', dash: ' stroke-dasharray="5 3"' },
+      { key: 'roboticsShare', cls: 'ft-s-rob', dash: ' stroke-dasharray="2 3"' },
+    ];
+    const GRID_SVG = (() => {
       const parts = [];
       for (const g of [0, 25, 50, 75, 100]) {
         const y = yForPct(g).toFixed(1);
@@ -119,22 +123,44 @@
         const x = xForYear(yt).toFixed(1);
         parts.push(`<text class="ft-axis-lbl" x="${x}" y="190" text-anchor="middle">${yt}</text>`);
       }
+      return parts.join('');
+    })();
+    const scenarioPathCache = new Map();
+    let renderedScenario = null;
+    let cursorEl = null;
+    let dotEls = null;
 
-      const curves = [
-        { key: 'rStep', cls: 'ft-s-rel', dash: '' },
-        { key: 'seniorStock', cls: 'ft-s-sen', dash: '' },
-        { key: 'baumolShare', cls: 'ft-s-bau', dash: ' stroke-dasharray="5 3"' },
-        { key: 'roboticsShare', cls: 'ft-s-rob', dash: ' stroke-dasharray="2 3"' },
-      ];
-      for (const c of curves) {
-        parts.push(`<path data-series="${c.key}" class="ft-curve ${c.cls}" d="${buildPath(s, c.key)}"${c.dash}/>`);
+    function renderChart() {
+      const scen = DATA.scenarios[state.scenario];
+      const s = scen.series;
+      const cur = s[state.selectedYear - 2027];
+      const cxStr = xForYear(state.selectedYear).toFixed(1);
+
+      if (renderedScenario !== state.scenario || !cursorEl || !dotEls) {
+        scenarioSub.textContent = scen.sub;
+        let pathsSvg = scenarioPathCache.get(state.scenario);
+        if (!pathsSvg) {
+          pathsSvg = CURVES
+            .map(c => `<path data-series="${c.key}" class="ft-curve ${c.cls}" d="${buildPath(s, c.key)}"${c.dash}/>`)
+            .join('');
+          scenarioPathCache.set(state.scenario, pathsSvg);
+        }
+        const dotsSvg = CURVES
+          .map(c => `<circle class="ft-dot ${c.cls}" cx="${cxStr}" cy="${yForPct(cur[c.key]).toFixed(1)}" r="3.8"/>`)
+          .join('');
+        svg.innerHTML = `${GRID_SVG}${pathsSvg}<line class="ft-cursor" x1="${cxStr}" y1="14" x2="${cxStr}" y2="172"/>${dotsSvg}`;
+        cursorEl = svg.querySelector('.ft-cursor');
+        dotEls = [...svg.querySelectorAll('.ft-dot')];
+        renderedScenario = state.scenario;
+        return;
       }
-      parts.push(`<line class="ft-cursor" x1="${cx.toFixed(1)}" y1="14" x2="${cx.toFixed(1)}" y2="172"/>`);
-      for (const c of curves) {
-        const cy = yForPct(cur[c.key]).toFixed(1);
-        parts.push(`<circle class="ft-dot ${c.cls}" cx="${cx.toFixed(1)}" cy="${cy}" r="3.8"/>`);
+
+      cursorEl.setAttribute('x1', cxStr);
+      cursorEl.setAttribute('x2', cxStr);
+      for (let i = 0; i < CURVES.length; i++) {
+        dotEls[i].setAttribute('cx', cxStr);
+        dotEls[i].setAttribute('cy', yForPct(cur[CURVES[i].key]).toFixed(1));
       }
-      svg.innerHTML = parts.join('');
     }
 
     function renderSpotlight() {
@@ -173,8 +199,21 @@
       }
     }
 
+    let lastLedgerKey = null;
+    let activeRowEl = null;
+    const rowByYear = new Map();
+
     function renderLedger() {
       const q = state.query.trim().toLowerCase();
+      const ledgerKey = `${state.decade}|${state.tag}|${q}|${state.expandRows}`;
+      if (ledgerKey === lastLedgerKey) {
+        if (activeRowEl) activeRowEl.setAttribute('aria-current', 'false');
+        activeRowEl = rowByYear.get(state.selectedYear) || null;
+        if (activeRowEl) activeRowEl.setAttribute('aria-current', 'true');
+        return;
+      }
+      lastLedgerKey = ledgerKey;
+
       const useScroll = state.decade === 'all' || state.expandRows || q.length > 0 || state.tag !== 'all';
       ledgerEl.classList.toggle('is-scroll', useScroll);
 
@@ -184,13 +223,12 @@
           if (item.year < start || item.year > start + 9) return false;
         }
         if (state.tag !== 'all' && item.tag !== state.tag) return false;
-        if (q.length > 0) {
-          const hay = `${item.year} ${item.era} ${item.headline} ${item.ai} ${item.econ} ${item.life} ${item.world} ${item.watch}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q.length > 0 && !hayOf(item).includes(q)) return false;
         return true;
       });
 
+      rowByYear.clear();
+      activeRowEl = null;
       if (filtered.length === 0) {
         ledgerEl.innerHTML = '<p class="ft-empty">No years match that filter. Clear the search box or switch back to All domains.</p>';
         return;
@@ -203,6 +241,11 @@
           : '';
         return `<button type="button" class="ft-year-row" data-year="${item.year}" aria-current="${isCur ? 'true' : 'false'}"><span class="ft-row-yr">${item.year}</span><span class="ft-row-head">${esc(item.headline)}</span><span class="ft-row-tag">${esc(TAG_LABELS[item.tag])}</span>${expandedHtml}</button>`;
       }).join('');
+      for (const btn of ledgerEl.querySelectorAll('[data-year]')) {
+        const yr = Number(btn.dataset.year);
+        rowByYear.set(yr, btn);
+        if (yr === state.selectedYear) activeRowEl = btn;
+      }
     }
 
     function selectYear(yr, syncDecade = false) {
@@ -316,8 +359,23 @@
       selectYear(Number(row.dataset.year), false);
     });
 
-    renderChart();
-    renderSpotlight();
-    renderLedger();
+    const initCursor = svg.querySelector('.ft-cursor');
+    const initDots = svg.querySelectorAll('.ft-dot');
+    const initRows = ledgerEl.querySelectorAll('[data-year]');
+    if (initCursor && initDots.length === CURVES.length && initRows.length === 10) {
+      cursorEl = initCursor;
+      dotEls = [...initDots];
+      renderedScenario = 'central';
+      lastLedgerKey = '2027|all||false';
+      for (const btn of initRows) {
+        const yr = Number(btn.dataset.year);
+        rowByYear.set(yr, btn);
+        if (yr === 2027) activeRowEl = btn;
+      }
+    } else {
+      renderChart();
+      renderSpotlight();
+      renderLedger();
+    }
   }
 }

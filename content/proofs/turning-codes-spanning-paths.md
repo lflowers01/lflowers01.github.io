@@ -52,6 +52,8 @@ ai_system: Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMin
 disclosure: 'Author: Lucas Daniel Flowers (Purdue University). Disclosure: Candidate screening, mathematical derivations, standalone Python verification, Lean 4 formalization, manuscript drafting, and this interactive page were carried out with Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMind) under the direction and responsibility of Lucas Daniel Flowers, with read-only pre-submission editorial review by OpenAI Codex CLI (gpt-6.2-sol).'
 source_label: 'arXiv:2612.11185'
 source_url: https://arxiv.org/abs/2612.11185v1
+image: /assets/projects/turning-codes-spanning-paths.webp
+image_alt: 'Preview card for the Lean 4 proofs on O(n log n) convex coverings and general-position bounds for planar spanning-path turning codes'
 ---
 
 ## Left and right turns along planar spanning paths

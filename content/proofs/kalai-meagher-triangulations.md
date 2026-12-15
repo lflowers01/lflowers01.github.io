@@ -27,6 +27,8 @@ ai_system: Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMin
 disclosure: 'Author: Lucas Daniel Flowers (Department of Mathematics, Purdue University). Disclosure: Prior-art auditing, static certificate construction, standalone Python verification, Lean 4 formalization, manuscript drafting, and this interactive page were carried out with Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMind) under the direction and responsibility of Lucas Daniel Flowers, with read-only pre-submission editorial review by Google Antigravity (gemini-4-neon) and OpenAI Codex (gpt-6.2-sol).'
 source_label: 'MathOverflow #114646'
 source_url: https://mathoverflow.net/questions/114646/intersecting-family-of-triangulations
+image: /assets/projects/kalai-meagher-triangulations.webp
+image_alt: 'Preview card for the Lean 4 proofs of the Kalai-Meagher Catalan bound and ear-star equality on intersecting polygon triangulations through n = 10'
 ---
 
 ## Intersecting triangulations and ear-stars

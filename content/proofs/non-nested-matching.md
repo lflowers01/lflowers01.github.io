@@ -25,6 +25,8 @@ ai_system: Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMin
 disclosure: 'Author: Lucas Daniel Flowers (Purdue University). Disclosure: Literature screening, finite certificate search, proof construction, standalone Python verification, Lean 4 formalization, manuscript drafting, and this interactive page were carried out with Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMind) under the direction and responsibility of Lucas Daniel Flowers, with read-only pre-submission editorial review by OpenAI Codex CLI (gpt-6.2-sol).'
 source_label: 'arXiv:2511.02892'
 source_url: https://arxiv.org/abs/2511.02892v1
+image: /assets/projects/non-nested-matching.webp
+image_alt: 'Preview card for the Lean 4 bounds and exact off-diagonal formulas for ordered non-nested matching Ramsey numbers'
 ---
 
 ## Ordered chords without nesting

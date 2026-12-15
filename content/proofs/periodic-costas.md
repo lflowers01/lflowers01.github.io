@@ -28,6 +28,8 @@ ai_system: Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMin
 disclosure: 'Author: Lucas Daniel Flowers (Department of Mathematics, Purdue University). Disclosure: Prior-art auditing, algebraic proof exploration, bit-parallel certificate construction, standalone Python verification, Lean 4 formalization, manuscript drafting, and this interactive page were carried out with Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMind) under the direction and responsibility of Lucas Daniel Flowers, with read-only pre-submission editorial review by Google Antigravity (gemini-4-neon).'
 source_label: 'arXiv:2210.16661'
 source_url: https://arxiv.org/abs/2210.16661
+image: /assets/projects/periodic-costas.webp
+image_alt: 'Preview card for the Lean 4 proofs on singly periodic Costas permutations and Golomb-Taylor classification through order 15'
 ---
 
 ## Costas arrays on a cylinder

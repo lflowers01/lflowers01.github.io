@@ -38,15 +38,18 @@ async def run_checks(base_url: str):
         await page.wait_for_url(base_url + "/projects/formal-proofs")
         await page.evaluate("document.fonts.ready")
 
-        # 1a. Compact collapsed initial state: toolbar visible, all drawers closed, ~75-85% shorter than expanded
+        # 1a. Compact collapsed initial state at 1440x960: toolbar visible, all drawers closed, ~75-85% shorter than expanded
+        assert page.viewport_size == {"width": 1440, "height": 960}, page.viewport_size
         assert await page.locator("[data-proofs-toolbar]").is_visible()
         total_entries = await page.locator(".proof-entry").count()
-        assert total_entries >= 12
+        assert total_entries == 13, total_entries
         assert await page.locator(".proof-entry > details.proof-entry-drawer[open]").count() == 0
         collapsed_main_box = await page.locator("main").bounding_box()
-        assert collapsed_main_box["height"] < 1900, collapsed_main_box
+        wl_box = await page.locator("#witness-lab").bounding_box()
+        assert wl_box is not None and 170 <= wl_box["height"] <= 340, wl_box
+        assert collapsed_main_box is not None and 0 < collapsed_main_box["height"] < 1850, collapsed_main_box
         first_row_box = await page.locator(".proof-entry").first.bounding_box()
-        assert 60 <= first_row_box["height"] <= 96, first_row_box
+        assert first_row_box is not None and 60 <= first_row_box["height"] <= 96, first_row_box
 
         # 1b. Individual <summary> drawer toggle (unboxed right arrow, no extra PDF button clutter)
         assert await page.locator(".proof-pdf-pill").count() == 0
@@ -127,6 +130,91 @@ async def run_checks(base_url: str):
         await expand_btn.click()
         assert await expand_btn.get_attribute("aria-expanded") == "false"
         assert await page.locator(".proof-entry > details.proof-entry-drawer[open]").count() == 0
+        recollapsed_main_box = await page.locator("main").bounding_box()
+        assert recollapsed_main_box is not None and recollapsed_main_box["height"] < 1850, recollapsed_main_box
+
+        # 1f. Live Witness & Counterexample Lab (#witness-lab) tabs, pills, dataset hydration, and keyboard navigation
+        async def read_wl_pill_focus():
+            return await page.evaluate('''() => {
+                const el = document.activeElement;
+                return {
+                    tag: el ? el.tagName : null,
+                    isPill: Boolean(el && el.classList.contains('wl-pill') && el.closest('#witness-lab [data-wl-pills]')),
+                    pressed: el ? el.getAttribute('aria-pressed') : null,
+                    dataset: el && el.dataset ? Object.assign({}, el.dataset) : {},
+                };
+            }''')
+
+        wl_stage = page.locator("#wl-stage")
+        assert await wl_stage.get_attribute("aria-labelledby") == "wl-tab-sun"
+        wl_verdict = page.locator("#witness-lab .wl-verdict-box")
+        assert await wl_verdict.get_attribute("data-valid") == "true"
+        assert "620,964 mod 9 = 0" in (await page.locator("#wlSummary").inner_text())
+        n3_pill = page.locator('#witness-lab button.wl-pill[data-wl-n="3"]')
+        await n3_pill.focus()
+        await page.keyboard.press("Enter")
+        focus_after_enter = await read_wl_pill_focus()
+        assert focus_after_enter["tag"] != "BODY" and focus_after_enter["isPill"], focus_after_enter
+        assert focus_after_enter["dataset"].get("wlN") == "3" and focus_after_enter["pressed"] == "true", focus_after_enter
+        assert await wl_verdict.get_attribute("data-valid") == "false"
+        assert "mod 7 =" in (await page.locator("#wlSummary").inner_text())
+
+        await page.keyboard.press("ArrowRight")
+        focus_after_right = await read_wl_pill_focus()
+        assert focus_after_right["tag"] != "BODY" and focus_after_right["isPill"], focus_after_right
+        assert focus_after_right["dataset"].get("wlN") == "4", (
+            f"ArrowRight from n=3 expected wlN='4', got {focus_after_right} "
+            "(check duplicate keydown listeners on [data-wl-pills] in assets/formal-proofs.js)"
+        )
+        await page.keyboard.press("Enter")
+        focus_n4_enter = await read_wl_pill_focus()
+        assert focus_n4_enter["tag"] != "BODY" and focus_n4_enter["isPill"], focus_n4_enter
+        assert focus_n4_enter["dataset"].get("wlN") == "4" and focus_n4_enter["pressed"] == "true", focus_n4_enter
+        assert await wl_verdict.get_attribute("data-valid") == "true"
+
+        await page.locator('#witness-lab button.wl-pill[data-wl-n="7"]').focus()
+        await page.keyboard.press("ArrowRight")
+        focus_wrap = await read_wl_pill_focus()
+        assert focus_wrap["tag"] != "BODY" and focus_wrap["isPill"] and focus_wrap["dataset"].get("wlN") == "1", focus_wrap
+        await page.keyboard.press("ArrowLeft")
+        focus_back = await read_wl_pill_focus()
+        assert focus_back["tag"] != "BODY" and focus_back["isPill"] and focus_back["dataset"].get("wlN") == "7", focus_back
+
+        sun_tab = page.locator("#wl-tab-sun")
+        await sun_tab.focus()
+        await page.keyboard.press("ArrowRight")
+        assert await page.locator("#wl-tab-g11").get_attribute("aria-selected") == "true"
+        assert await wl_stage.get_attribute("aria-labelledby") == "wl-tab-g11"
+        assert await wl_verdict.get_attribute("data-valid") == "true"
+        assert "5 > 14/3" in (await page.locator("#wlSummary").inner_text())
+        await page.locator('#witness-lab button.wl-pill[data-wl-preset="witness"]').focus()
+        await page.keyboard.press("ArrowRight")
+        focus_g11_right = await read_wl_pill_focus()
+        assert focus_g11_right["tag"] != "BODY" and focus_g11_right["isPill"] and focus_g11_right["dataset"].get("wlPreset") == "four", focus_g11_right
+        await page.keyboard.press("Enter")
+        focus_g11_enter = await read_wl_pill_focus()
+        assert focus_g11_enter["tag"] != "BODY" and focus_g11_enter["isPill"] and focus_g11_enter["dataset"].get("wlPreset") == "four", focus_g11_enter
+        assert await wl_verdict.get_attribute("data-valid") == "false"
+        assert "Fails 2-domination" in (await page.locator("#wlSummary").inner_text())
+        await page.locator("#wl-tab-costas").click()
+        assert await wl_stage.get_attribute("aria-labelledby") == "wl-tab-costas"
+        assert await wl_verdict.get_attribute("data-valid") == "true"
+        await page.locator('#witness-lab [data-wl-costas="7"]').click()
+        assert await wl_verdict.get_attribute("data-valid") == "false"
+        assert "Odd-order step-sum obstruction" in (await page.locator("#wlSummary").inner_text())
+        await page.locator("#wl-tab-poly").click()
+        assert await wl_stage.get_attribute("aria-labelledby") == "wl-tab-poly"
+        assert await wl_verdict.get_attribute("data-valid") == "true"
+        assert "HM(8) = 32 < 42" in (await page.locator("#wlSummary").inner_text())
+        await page.locator('#witness-lab button.wl-pill[data-wl-poly="hm8"]').focus()
+        await page.keyboard.press("ArrowRight")
+        focus_poly_right = await read_wl_pill_focus()
+        assert focus_poly_right["tag"] != "BODY" and focus_poly_right["isPill"] and focus_poly_right["dataset"].get("wlPoly") == "gray6", focus_poly_right
+        await page.keyboard.press("Enter")
+        focus_poly_enter = await read_wl_pill_focus()
+        assert focus_poly_enter["tag"] != "BODY" and focus_poly_enter["isPill"] and focus_poly_enter["dataset"].get("wlPoly") == "gray6", focus_poly_enter
+        assert await wl_verdict.get_attribute("data-valid") == "true"
+        assert "64/64" in (await page.locator("#wlGridOut").inner_text())
 
         # Catalog heading hover stays --ink, uses a 1px underline, and suppresses reading-page h2::after
         title_link = page.locator('.proof-entry h2 a.proof-title-link').first
@@ -465,8 +553,8 @@ async def run_checks(base_url: str):
         cw_text = await page.locator("main").inner_text()
         assert "@" not in cw_text
         assert "Ajit A. Diwan" in cw_text
-        assert "Mechanical preflight passed (Palomar submission pending)" in cw_text
-        assert "Submitted to Palomar" not in cw_text
+        assert "Submitted to Palomar (review complete; registration pending)" in cw_text
+        assert "verification in progress" not in cw_text
         assert "Registered on Palomar" not in cw_text
         assert "6 comparator-audited declarations" in cw_text
         await page.locator(".proof-decls details summary").click()

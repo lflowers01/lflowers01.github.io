@@ -16,7 +16,7 @@ declarations:
   - Arxiv2407_01198.exists_cycle_weight_dvd_four_of_even_vertex_weights
   - Arxiv2407_01198.exists_cycle_weight_dvd_of_two_mul_sub_one
   - Arxiv2407_01198.exists_arbitrarily_large_sharpness
-palomar_status: Mechanical preflight passed (Palomar submission pending)
+palomar_status: Submitted to Palomar (review complete; registration pending)
 upstream_status: 'Aligned with formal-conjectures CyclesOfWeightDivisibleByK.lean (PR #10020)'
 upstream_url: https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean
 repo: https://github.com/lflowers01/cycles-weight-divisible-by-k
@@ -27,6 +27,8 @@ ai_system: Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMin
 disclosure: 'Author: Lucas Daniel Flowers (Purdue University). Disclosure: Candidate screening, structural proof construction, standalone Python verification, Lean 4 formalization, manuscript drafting, and this interactive page were carried out with Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMind), with independent read-only prior-art and pre-submission editorial review by Google Antigravity (gemini-4-neon) and OpenAI Codex CLI (gpt-6.2-sol), under the direction and responsibility of Lucas Daniel Flowers.'
 source_label: 'arXiv:2407.01198'
 source_url: https://arxiv.org/abs/2407.01198
+image: /assets/projects/cycles-weight-divisible-by-k.webp
+image_alt: 'Diagram for the Lean 4 proof that minimum degree 4 forces a simple cycle of total vertex-and-edge weight divisible by 3'
 ---
 
 ## Weighted cycles between degree k and 2k − 1
@@ -53,7 +55,7 @@ If no zero-sum simple cycle exists, deleting a vertex of maximum deficit inducts
 
 ## What Lean checks
 
-All six declarations in [`Challenge.lean`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/Challenge.lean) and [`Solution.lean`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/Solution.lean) (see **Theorems** above and [`comparator.json`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/comparator.json)) are kernel-checked on `Lean v4.36.0` and `Mathlib v4.36.0` at commit [`773e6c9`](https://github.com/lflowers01/cycles-weight-divisible-by-k/tree/773e6c906b131b36ee17c635c7cdf516c23e1d8c) with **zero `sorry`**, **zero `native_decide`**, and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), matching `cycleWeight` in [`CyclesOfWeightDivisibleByK.lean`](https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean) (`e9d6584f`, PR `#10020`). Independently, [`verify/verify_cycles_div_k.py`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/verify/verify_cycles_div_k.py) checks ℤ/3ℤ zero-cycle-free counts (`0 / 59,049` on *K*<sub>5</sub>, `24 / 19,683` on *K*<sub>5</sub> − *e*, `72 / 243` on `C^`, `42 / 729` on `C~`, `126 / 2,187` on `D]w`) alongside the [companion paper (PDF)](/assets/projects/cycles-weight-divisible-by-3.pdf). Mechanical preflight passed (Palomar submission pending).
+All six declarations in [`Challenge.lean`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/Challenge.lean) and [`Solution.lean`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/Solution.lean) (see **Theorems** above and [`comparator.json`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/comparator.json)) are kernel-checked on `Lean v4.36.0` and `Mathlib v4.36.0` at commit [`773e6c9`](https://github.com/lflowers01/cycles-weight-divisible-by-k/tree/773e6c906b131b36ee17c635c7cdf516c23e1d8c) with **zero `sorry`**, **zero `native_decide`**, and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), matching `cycleWeight` in [`CyclesOfWeightDivisibleByK.lean`](https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean) (`e9d6584f`, PR `#10020`). Independently, [`verify/verify_cycles_div_k.py`](https://github.com/lflowers01/cycles-weight-divisible-by-k/blob/773e6c906b131b36ee17c635c7cdf516c23e1d8c/verify/verify_cycles_div_k.py) checks ℤ/3ℤ zero-cycle-free counts (`0 / 59,049` on *K*<sub>5</sub>, `24 / 19,683` on *K*<sub>5</sub> − *e*, `72 / 243` on `C^`, `42 / 729` on `C~`, `126 / 2,187` on `D]w`) alongside the [companion paper (PDF)](/assets/projects/cycles-weight-divisible-by-3.pdf). Submitted to Palomar (review complete; registration pending).
 
 ## Credits & prior work
 

@@ -49,7 +49,7 @@ class PostTests(unittest.TestCase):
             for name in ('content', 'templates', 'assets'):
                 shutil.copytree(ROOT/name, root/name)
             note = root/'content/notes/drop-test.md'
-            note.write_text('---\ntitle: Drop test\ndate: 2026-10-21\n---\n\nA note from a dropped file.', encoding='utf-8')
+            note.write_text('---\ntitle: Drop test\ndate: 2099-01-01\n---\n\nA note from a dropped file.', encoding='utf-8')
             project = root/'content/projects/drop-project.md'
             project.write_text('# New build\n\nA project without a screenshot or repository.', encoding='utf-8')
             (root/'content/notes/secret-draft.md').write_text('---\ndraft: true\n---\n\nNot public.', encoding='utf-8')

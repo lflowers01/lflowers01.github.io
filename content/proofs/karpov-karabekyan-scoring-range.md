@@ -33,6 +33,8 @@ ai_system: Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMin
 disclosure: 'Author: Lucas Daniel Flowers (Purdue University). Disclosure: Candidate screening, mathematical derivations, standalone Python verification, Lean 4 formalization, manuscript preparation, and this interactive page were carried out with Google Antigravity (gemini-4-carbon and gemini-4-neon, Google DeepMind) under the direction and responsibility of Lucas Daniel Flowers, with read-only pre-submission editorial review by OpenAI Codex CLI (gpt-6.2-sol).'
 source_label: 'arXiv:2612.15764'
 source_url: https://arxiv.org/abs/2612.15764v1
+image: /assets/projects/karpov-karabekyan-scoring-range.webp
+image_alt: 'Preview card for the Lean 4 characterization of fixed-voter weak-order ranges under k-approval and positional scoring rules'
 ---
 
 ## Beyond Borda's parity law

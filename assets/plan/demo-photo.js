@@ -104,16 +104,22 @@ portrait.onload = () => {
   drawPhoto();
 };
 portrait.onerror = () => { if (photoContext) { photoContext.fillStyle = '#ddd'; photoContext.font = '12px sans-serif'; photoContext.fillText('Portrait unavailable', 20, 150); } };
-portrait.src = '/assets/portrait.webp';
-photoCanvas.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') photoHover = true; clearTimeout(photoHide); drawPhoto(); });
+const loadPortrait = () => { if (!portrait.src) portrait.src = '/assets/portrait.webp'; };
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    if (entries[0]?.isIntersecting) { io.disconnect(); loadPortrait(); }
+  }, { rootMargin: '200px' });
+  io.observe(photoCanvas);
+} else loadPortrait();
+photoCanvas.addEventListener('pointerenter', event => { loadPortrait(); if (event.pointerType === 'mouse') photoHover = true; clearTimeout(photoHide); drawPhoto(); });
 photoCanvas.addEventListener('pointermove', event => {
   if (photoProgress > .01) return;
   const rect = photoCanvas.getBoundingClientRect();
   photoPoint = { x: (event.clientX - rect.left) * 260 / rect.width, y: (event.clientY - rect.top) * 300 / rect.height }; drawPhoto();
 });
 photoCanvas.addEventListener('pointerleave', () => { photoHover = false; drawPhoto(); hidePhotoLater(); });
-photoCanvas.addEventListener('click', () => { clearTimeout(photoHide); if (photoTarget !== 1) animatePhoto(1); if (!photoHover && !photoKeyboard) hidePhotoLater(2600); });
-photoCanvas.addEventListener('focus', () => { if (photoCanvas.matches(':focus-visible')) { photoKeyboard = true; clearTimeout(photoHide); animatePhoto(1); } });
+photoCanvas.addEventListener('click', () => { loadPortrait(); clearTimeout(photoHide); if (photoTarget !== 1) animatePhoto(1); if (!photoHover && !photoKeyboard) hidePhotoLater(2600); });
+photoCanvas.addEventListener('focus', () => { loadPortrait(); if (photoCanvas.matches(':focus-visible')) { photoKeyboard = true; clearTimeout(photoHide); animatePhoto(1); } });
 photoCanvas.addEventListener('blur', () => { photoKeyboard = false; hidePhotoLater(); });
 photoCanvas.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); clearTimeout(photoHide); animatePhoto(1); } });
 reducedMotion.addEventListener('change', () => { cancelAnimationFrame(photoFrame); photoFrame = 0; photoProgress = photoTarget; drawPhoto(); });
