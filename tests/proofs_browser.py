@@ -79,8 +79,9 @@ async def run_checks(base_url: str):
         assert f"{nt_visible} of {total_entries} shown" == (await page.locator("[data-proofs-count]").inner_text())
         await page.locator('[data-proof-filter="registered"]').click()
         reg_visible = await page.locator(".proof-entry:visible").count()
-        assert reg_visible >= 2
+        assert reg_visible >= 3
         assert await page.locator("#oeis-a278847").is_visible()
+        assert await page.locator("#oeis-a355350").is_visible()
         assert await page.locator("#wowii-399c").is_visible()
 
         # 1d. Quick-jump <select> resets active filter if needed, scrolls, opens drawer, and focuses summary
@@ -125,6 +126,8 @@ async def run_checks(base_url: str):
         assert "Registered on Palomar" in catalog_text
         assert "PALOMAR-2026-12-15-000049" in catalog_text
         assert "10.5281/zenodo.25248546" in catalog_text
+        assert "PALOMAR-2026-12-16-000057" in catalog_text
+        assert "10.5281/zenodo.25349437" in catalog_text
         assert "PALOMAR-2026-12-13-000030" in catalog_text
         assert "10.5281/zenodo.25149401" in catalog_text
         assert "PR #10437 open (under review)" in catalog_text
@@ -302,8 +305,9 @@ async def run_checks(base_url: str):
         a355_text = await page.locator("main").inner_text()
         assert "@" not in a355_text
         assert "Paul D. Hanna" in a355_text
-        assert "Submitted to Palomar (review complete; registration pending)" in a355_text
-        assert "Registered on Palomar" not in a355_text
+        assert "Registered on Palomar (PALOMAR-2026-12-16-000057)" in a355_text
+        assert "10.5281/zenodo.25349437" in a355_text
+        assert "Submitted to Palomar" not in a355_text
         assert "12 comparator-audited declarations" in a355_text
         await page.locator(".proof-decls details summary").click()
         assert "OeisA355350.hanna_column_5_sigma1" in (await page.locator("main").inner_text())
@@ -599,8 +603,8 @@ async def run_checks(base_url: str):
         a289_text = await page.locator("main").inner_text()
         assert "@" not in a289_text
         assert "Peter Bala" in a289_text
-        assert "Mechanical preflight passed (Palomar submission pending)" in a289_text
-        assert "Submitted to Palomar" not in a289_text
+        assert "Submitted to Palomar (awaiting review)" in a289_text
+        assert "Mechanical preflight passed" not in a289_text
         assert "Registered on Palomar" not in a289_text
         assert "9 comparator-audited declarations" in a289_text
         await page.locator(".proof-decls details summary").click()

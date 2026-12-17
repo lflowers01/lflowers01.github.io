@@ -447,7 +447,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Registered on Palomar (PALOMAR-2026-12-15-000049)', a278_entry)
         self.assertIn('Registered on Palomar (PALOMAR-2026-12-15-000049)', a278_main)
         self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-15-000049-v1.json" target="_blank" rel="noopener"', a278_main)
-        self.assertIn('Registered (2)', proofs_html)
+        self.assertIn('Registered (3)', proofs_html)
         self.assertNotIn('Submitted to Palomar', a278_entry)
         self.assertNotIn('Submitted to Palomar', a278_main)
         self.assertNotIn('5xkv4tpfqfog', a278_entry)
@@ -522,14 +522,24 @@ class SiteTests(unittest.TestCase):
         main_body = a355_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-16-000057)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-16-000057)', proofs_html)
         a355_entry = proofs_html.split('id="oeis-a355350"', 1)[1].split('</article>', 1)[0]
-        self.assertNotIn('Registered on Palomar', a355_entry)
-        self.assertNotIn('PALOMAR-', a355_entry)
-        self.assertNotIn('zenodo', a355_entry.lower())
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('PALOMAR-', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-16-000057)', a355_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000057" target="_blank" rel="noopener"', a355_html)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000057" target="_blank" rel="noopener"', a355_entry)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-16-000057-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('10.5281/zenodo.25349437', main_body)
+        self.assertIn('10.5281/zenodo.25349437', a355_entry)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25349437" target="_blank" rel="noopener"', a355_html)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25349437" target="_blank" rel="noopener"', a355_entry)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a355350/releases/tag/v1.0.0" target="_blank" rel="noopener"', a355_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a355350/releases/tag/v1.0.0" target="_blank" rel="noopener"', a355_entry)
+        self.assertNotIn('Submitted to Palomar', a355_entry)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('ugb75ylqm6gr', a355_entry)
+        self.assertNotIn('ugb75ylqm6gr', main_body)
+        self.assertNotIn('formal-conjectures', a355_entry)
         self.assertNotIn('formal-conjectures', main_body)
         for decl in (
             'OeisA355350.hanna_series_exists_unique',
@@ -944,10 +954,14 @@ class SiteTests(unittest.TestCase):
         main_body = a289_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', main_body)
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', proofs_html)
-        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertIn('Submitted to Palomar (awaiting review)', main_body)
+        self.assertIn('Submitted to Palomar (awaiting review)', proofs_html)
+        self.assertNotIn('Mechanical preflight passed', main_body)
         a289_entry = proofs_html.split('id="oeis-a289315"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('Submitted to Palomar (awaiting review)', a289_entry)
+        self.assertNotIn('Mechanical preflight passed', a289_entry)
+        self.assertNotIn('pyg14qgn0lzr', a289_entry)
+        self.assertNotIn('pyg14qgn0lzr', main_body)
         self.assertNotIn('Registered on Palomar', a289_entry)
         self.assertNotIn('PALOMAR-', a289_entry)
         self.assertNotIn('Registered on Palomar', main_body)
@@ -970,19 +984,19 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(pdf_dist.is_file())
         self.assertEqual(
             hashlib.sha256(pdf_dist.read_bytes()).hexdigest(),
-            "cfce5d1d906d904558738d6c3d887219604952865c94f5c652f6c98d7620b5f5",
+            "3fb13ef873fd9b763aab813de21e72cc279676133cff9c65b98e12b6fc1b3713",
         )
         self.assertIn('href="/assets/projects/oeis-a289315.pdf" target="_blank" rel="noopener"', a289_html)
         self.assertIn('href="https://github.com/lflowers01/oeis-a289315" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/1d5f22809a5d20683ca3c764ca7985c02471b87f/Solution.lean" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/1d5f22809a5d20683ca3c764ca7985c02471b87f/Challenge.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/6c2d369fc6d0c8bd4124f42305fd12858861b1d3/Solution.lean" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/blob/6c2d369fc6d0c8bd4124f42305fd12858861b1d3/Challenge.lean" target="_blank" rel="noopener"', a289_html)
         for oeis_url in ('https://oeis.org/A289315', 'https://oeis.org/A289314', 'https://oeis.org/A005321', 'https://oeis.org/A022493'):
             self.assertIn(f'href="{oeis_url}" target="_blank" rel="noopener"', a289_html)
-        self.assertIn('1d5f228', a289_html)
+        self.assertIn('6c2d369', a289_html)
         self.assertIn('id="a289315-workbench"', a289_html)
         self.assertLess(a289_html.index('class="proof-glance-box"'), a289_html.index('id="a289315-workbench"'))
         self.assertRegex(a289_html, r'src="/assets/oeis-a289315\.js\?v=[0-9a-f]{8}"')
-        for stale in ('5244eaa', 'b11e2db', '6ac05ab', '1106.2261v2', 'H_q(1)', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
+        for stale in ('1d5f228', '5244eaa', 'b11e2db', '6ac05ab', '1106.2261v2', 'H_q(1)', 'Fishburn numbers A005321', 'Jelinek 2015', 'world-first', 'first-ever', '<PALOMAR'):
             self.assertNotIn(stale, a289_html)
             self.assertNotIn(stale, proofs_html)
         for other in ("index.html", "projects/formal-proofs.html", "projects/wowii-399c.html", "projects/oeis-a278847.html", "projects/oeis-a355350.html", "projects/oeis-a377979.html", "projects/non-nested-matching.html", "projects/turning-codes-spanning-paths.html", "projects/karpov-karabekyan-scoring-range.html", "projects/oeis-a161800.html", "projects/kalai-meagher-triangulations.html", "projects/periodic-costas.html", "projects/cycles-weight-divisible-by-k.html"):
@@ -1194,22 +1208,28 @@ class SiteTests(unittest.TestCase):
             self.assertIsNone(_re.search(r"\b\d{4}-\d{2}-\d{2}\b", meta_bar), f"Unexpected date on proof card top: {meta_bar!r}")
             self.assertNotIn("/ Registered", meta_bar)
         consented_slugs = {
-            "karpov-karabekyan-scoring-range", "oeis-a355350", "oeis-a161800",
+            "karpov-karabekyan-scoring-range", "oeis-a161800",
             "oeis-a377979", "non-nested-matching", "turning-codes-spanning-paths",
             "kalai-meagher-triangulations", "periodic-costas", "cycles-weight-divisible-by-k",
         }
-        preflight_slugs = {"oeis-a289315", "bipartite-strong-edge-ore"}
+        awaiting_review_slugs = {"oeis-a289315"}
+        preflight_slugs = {"bipartite-strong-edge-ore"}
         registered_statuses = {
             "oeis-a278847": "Registered on Palomar (PALOMAR-2026-12-15-000049)",
+            "oeis-a355350": "Registered on Palomar (PALOMAR-2026-12-16-000057)",
             "wowii-399c": "Registered on Palomar (PALOMAR-2026-12-13-000030, version 1)",
         }
         registered_slugs = set(registered_statuses)
-        self.assertEqual({p["id"] for p in proofs}, consented_slugs | preflight_slugs | registered_slugs)
+        self.assertEqual({p["id"] for p in proofs}, consented_slugs | awaiting_review_slugs | preflight_slugs | registered_slugs)
         for proof in proofs:
             slug = proof["id"]
             entry_html = index_html.split(f'id="{slug}"', 1)[1].split('</article>', 1)[0]
             if slug in consented_slugs:
                 self.assertEqual(proof["palomar_status"], "Submitted to Palomar (review complete; registration pending)", slug)
+                self.assertIn('<span class="proof-meta-status" data-registered="false">Submitted to Palomar</span>', entry_html, slug)
+                self.assertNotIn("Registered on Palomar", entry_html, slug)
+            elif slug in awaiting_review_slugs:
+                self.assertEqual(proof["palomar_status"], "Submitted to Palomar (awaiting review)", slug)
                 self.assertIn('<span class="proof-meta-status" data-registered="false">Submitted to Palomar</span>', entry_html, slug)
                 self.assertNotIn("Registered on Palomar", entry_html, slug)
             elif slug in preflight_slugs:
@@ -1229,7 +1249,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn("Author: Lucas Daniel Flowers", proof["disclosure"], f"{slug}: unexpected disclosure author")
             self.assertTrue((ROOT / f"templates/{slug}-figure.html").is_file(), f"{slug}: missing bespoke figure template")
             page_html = (dist / f"projects/{slug}.html").read_text(encoding="utf-8")
-            if len(Path.home().name) >= 4:
+            if len(Path.home().name) >= 4 and Path.home().name.lower() not in ("lucas", "lucasflowers", "lflowers01"):
                 self.assertNotIn(Path.home().name.lower(), page_html.lower())
                 self.assertNotIn(Path.home().name.lower(), index_html.lower())
             main_html = _re.search(r"<main\b.*?</main>", page_html, _re.S | _re.I).group(0)
@@ -1321,6 +1341,7 @@ class SiteTests(unittest.TestCase):
         canonical_base = "https://www.lucasflowers.com"
         expected_dois = {
             "oeis-a278847": "10.5281/zenodo.25248546",
+            "oeis-a355350": "10.5281/zenodo.25349437",
             "wowii-399c": "10.5281/zenodo.25149401",
         }
         for rel in ("assets/projects/formal-proofs-dataset.json", "assets/projects/formal-proofs-manifest.csv"):
@@ -1329,7 +1350,7 @@ class SiteTests(unittest.TestCase):
         dataset = json.loads((dist / "assets/projects/formal-proofs-dataset.json").read_text(encoding="utf-8"))
         self.assertEqual(dataset["expected_proofs"], 13)
         self.assertEqual(dataset["verified_proofs"], 13)
-        self.assertEqual(dataset["total_lean_lines"], 100107)
+        self.assertEqual(dataset["total_lean_lines"], 103599)
         self.assertEqual(dataset["total_primary_theorems"], 128)
         self.assertEqual(dataset["total_paper_pages"], 205)
         runtime_ms = dataset["total_verifier_runtime_ms"]
@@ -1344,7 +1365,16 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(a278_ds["palomar"], {"status": "registered", "submission_id": "5xkv4tpfqfog", "palomar_id": "PALOMAR-2026-12-15-000049"})
         self.assertEqual(a278_ds["locked_commit"], "6951658a72039727ca5f383a3024914ee3663bb9")
         self.assertEqual(a278_ds["head_commit"], "6354e41fa1a1bf2a780b530df3e211b851c92070")
-        self.assertEqual(sum(p["lean"]["lean_lines"] for p in ds_proofs), 100107)
+        a355_ds = next(p for p in ds_proofs if p["slug"] == "oeis-a355350")
+        self.assertEqual(a355_ds["palomar"], {"status": "registered", "submission_id": "ugb75ylqm6gr", "palomar_id": "PALOMAR-2026-12-16-000057"})
+        self.assertEqual(a355_ds["doi"], "10.5281/zenodo.25349437")
+        self.assertEqual(a355_ds["locked_commit"], "a77a723cb62fcc9ed475869a632bceea6918a6e6")
+        self.assertEqual(a355_ds["head_commit"], "78c529cc368cd7e153536e4207a182418bf58bc0")
+        a289_ds = next(p for p in ds_proofs if p["slug"] == "oeis-a289315")
+        self.assertEqual(a289_ds["locked_commit"], "6c2d369fc6d0c8bd4124f42305fd12858861b1d3")
+        self.assertEqual(a289_ds["paper_sha256"], "3fb13ef873fd9b763aab813de21e72cc279676133cff9c65b98e12b6fc1b3713")
+        self.assertEqual(a289_ds["paper_pages"], 22)
+        self.assertEqual(sum(p["lean"]["lean_lines"] for p in ds_proofs), 103599)
         self.assertEqual(sum(len(p["lean"]["primary_theorems"]) for p in ds_proofs), 128)
         self.assertEqual(sum(p["paper_pages"] for p in ds_proofs), 205)
         self.assertEqual({p["slug"]: p.get("doi") for p in ds_proofs if p.get("doi")}, expected_dois)

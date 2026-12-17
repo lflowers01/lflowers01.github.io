@@ -612,7 +612,8 @@ def build():
     def archive_entry(entry):
         slug, entry_title = entry["id"], entry["title"]
         shot = f'<figure class="project-shot">{responsive_img(f"/assets/archive/{slug}.jpg", f"Screenshot of {entry_title}", sizes="(max-width: 700px) 92vw, 638px")}</figure>' if (ROOT / f"assets/archive/{slug}.jpg").exists() else ""
-        links = " · ".join(f'<a href="{escape(l["url"], quote=True)}"{" target=\"_blank\" rel=\"noopener\"" if l["url"].startswith("https://") else ""}>{escape(l["label"])} ↗</a>' for l in entry["links"])
+        ext_attr = ' target="_blank" rel="noopener"'
+        links = " · ".join(f'<a href="{escape(l["url"], quote=True)}"{ext_attr if l["url"].startswith("https://") else ""}>{escape(l["label"])} ↗</a>' for l in entry["links"])
         return f'<section class="archive-entry" id="{entry["id"]}"><h2>{escape(entry["title"])}</h2><p class="archive-period">{escape(entry["period"])}</p>{shot}' + "".join(f"<p>{escape(t)}</p>" for t in entry["paragraphs"]) + (f"<p>{links}</p>" if links else "") + "</section>"
     page("projects/archive.html", "High school archive | Lucas Flowers", "Earlier projects from high school.", reading("High school archive", "Earlier projects from high school, kept for the record.", "".join(map(archive_entry, archive)), "/projects/", "All projects"))
     archive_list = f'<details class="archive-list"><summary><h2>High school archive</h2><span class="archive-count">{len(archive)} projects</span></summary><p>Earlier work, kept for the record. Select a project to read about it.</p><ol class="entry-list">' + "".join(f'<li><a href="/projects/archive.html#{e["id"]}"><time>{escape(e["period"])}</time><h3>{escape(e["title"])}</h3><p>{escape(e["summary"])}</p><span class="row-arrow" aria-hidden="true">→</span></a></li>' for e in archive) + "</ol></details>"
@@ -665,7 +666,8 @@ def build():
             .replace('<script src="/assets/plan/demo-art.js"', '<script src="/assets/home-study-objects.js" defer></script><script src="/assets/inquiry.js" defer></script><script src="/assets/plan/demo-art.js"')
             .replace('<body data-theme=', '<body data-home-study data-theme='))
     for project in site["projects"]:
-        meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''}</dl>'
+        tag_html = f'<div><dt>Tag</dt><dd>{escape(project["tag"])}</dd></div>' if project['tag'] else ''
+        meta = f'<dl class="report-meta"><div><dt>Status</dt><dd>{escape(project["status"])}</dd></div><div><dt>Updated</dt><dd>{project["date"]}</dd></div><div><dt>Role</dt><dd>{escape(project["role"])}</dd></div>{tag_html}</dl>'
         figure_tpl = ROOT / f"templates/{project['id']}-figure.html"
         shot = read(f"templates/{project['id']}-figure.html") if figure_tpl.is_file() else (f'<figure class="project-shot">{responsive_img(project["image"], project["imageAlt"], sizes="(max-width: 500px) 68vw, (max-width: 880px) 92vw, 838px", eager=True)}</figure>' if project.get("image") else "")
         extra_js = f'<script src="/assets/{project["id"]}.js" defer></script>' if (ROOT / f"assets/{project['id']}.js").is_file() else ""

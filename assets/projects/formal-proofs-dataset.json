@@ -5,9 +5,9 @@
   "expected_proofs": 13,
   "verified_proofs": 13,
   "total_paper_pages": 205,
-  "total_lean_lines": 100107,
+  "total_lean_lines": 103599,
   "total_primary_theorems": 128,
-  "total_verifier_runtime_ms": 1744.07,
+  "total_verifier_runtime_ms": 1081.65,
   "proofs": [
     {
       "slug": "wowii-399c",
@@ -8056,7 +8056,7 @@
     {
       "slug": "oeis-a289315",
       "campaign": "R3",
-      "title": "Stieltjes Continued Fractions and Hankel Determinants for Generalized q-Fishburn Generating Functions",
+      "title": "Stieltjes Continued Fractions, Weighted Motzkin Paths, and q-Meixner Polynomials for Generalized q-Fishburn Series",
       "area": "combinatorics",
       "problem_source": {
         "catalogue": "OEIS",
@@ -8065,10 +8065,10 @@
         "poser": "Peter Bala"
       },
       "repo_url": "https://github.com/lflowers01/oeis-a289315",
-      "locked_commit": "1d5f22809a5d20683ca3c764ca7985c02471b87f",
-      "head_commit": "1d5f22809a5d20683ca3c764ca7985c02471b87f",
+      "locked_commit": "6c2d369fc6d0c8bd4124f42305fd12858861b1d3",
+      "head_commit": "6c2d369fc6d0c8bd4124f42305fd12858861b1d3",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/oeis-a289315.pdf",
-      "paper_sha256": "cfce5d1d906d904558738d6c3d887219604952865c94f5c652f6c98d7620b5f5",
+      "paper_sha256": "3fb13ef873fd9b763aab813de21e72cc279676133cff9c65b98e12b6fc1b3713",
       "paper_pages": 22,
       "doi": null,
       "palomar": {
@@ -8089,8 +8089,8 @@
           "OeisA289315.bala_oeis_a005321_a289314_a289315",
           "OeisA289315.fishburn_initial_values_and_boundary_locks"
         ],
-        "lean_lines": 2730,
-        "declarations_checked": 148,
+        "lean_lines": 6222,
+        "declarations_checked": 356,
         "axioms": [
           "propext",
           "Classical.choice",
@@ -10072,28 +10072,32 @@
           "lean_module_summary": {
             "lines_by_file": {
               "Challenge.lean": 261,
-              "OeisA289315.lean": 31,
+              "OeisA289315.lean": 34,
               "OeisA289315/Defs.lean": 191,
               "OeisA289315/Catalytic.lean": 814,
               "OeisA289315/Convergents.lean": 877,
               "OeisA289315/Hankel.lean": 271,
+              "OeisA289315/FourParam.lean": 1869,
+              "OeisA289315/QMeixner.lean": 1533,
               "Solution.lean": 177,
-              "Audit.lean": 108
+              "Audit.lean": 195
             },
-            "total_lean_lines": 2730,
+            "total_lean_lines": 6222,
             "declarations_by_checked_file": {
               "Solution.lean": 9,
               "OeisA289315/Defs.lean": 24,
               "OeisA289315/Catalytic.lean": 56,
               "OeisA289315/Convergents.lean": 34,
               "OeisA289315/Hankel.lean": 19,
-              "Audit.lean": 6
+              "OeisA289315/FourParam.lean": 120,
+              "OeisA289315/QMeixner.lean": 83,
+              "Audit.lean": 11
             },
-            "declarations_checked_total": 148
+            "declarations_checked_total": 356
           }
         },
         "checks_verified": [
-          "SCHEMA.json structure, metadata locks, 9 primary Lean theorems, and 148 checked declarations across 6 proof and audit modules (2,730 total Lean lines across 8 files)",
+          "SCHEMA.json structure, metadata locks, 9 primary Lean theorems, and 356 checked declarations across 8 proof and audit modules (6,222 total Lean lines across 10 files)",
           "Dual [X^n] F_q(X) recomputation via rational-product unit series inversion and catalytic catTable recurrence across q in {-1, 0, 1, 2, 3, 4}, matching OEIS A289315 (n <= 12), A289314 (n <= 13), and A005321 (n <= 15, distinct from A022493)",
           "Row/column bitmask brute-force enumeration of all 6,024 upper-triangular matrices over {0, ..., q - 1} for (q = 2, n <= 4), (q = 3, n <= 3), and (q = 4, n <= 3)",
           "Symbolic Z[q] and Z[q][X] contraction, Gaussian q-binomial absorption, 3-term catalytic weight step, nested sFracTailEval continuant bridge, and exact +(prod c_j) / +(prod d_j) X^m-adic remainders",
@@ -10101,7 +10105,7 @@
           "Optimization-safe negative controls under python -O rejecting remainder sign flips, perturbed continued-fraction coefficients, altered OEIS terms, and corrupted Hankel entries"
         ]
       },
-      "plain_summary": "In July 2017, Peter Bala conjectured two infinite Stieltjes continued fractions (CF1 and headed CF2) on OEIS A289315 (q = 4), A289314 (q = 3), and A005321 (q = 2) for the ordinary generating function F_q(X) = sum_{n >= 0} X^n prod_{i=1}^n (q^i - 1) / (1 + (q^i - 1) X). Combinatorially, Greenough (1976) enumerated the q = 2 interval orders, Jovovic (2008) recorded the explicit q = 2 rational-product series on A005321 (counting n x n primitive (0, 1) Fishburn matrices by dimension n, distinct from the entry-sum Fishburn numbers A022493), and Jelinek (2012, arXiv:1106.2261v1) proved F_q(X) for n x n Fishburn matrices over {0, ..., q - 1} at all q >= 2; that combinatorial matrix bijection stays external to Lean, which takes the formal series fishburnGF q as input. Informally over Q(q), the contracted Jacobi parameters match a formal Q = q^-1, b = 1, c = -1 specialization of the q-Meixner polynomials in Koekoek and Swarttouw (1998, Section 3.13). Working directly over any commutative ring R without dividing by q or q - 1, I used a Gaussian q-binomial rational-basis expansion in Lean 4.36.0 (2,730 total Lean lines across 8 files, with 148 checked declarations across Solution, OeisA289315/*, and Audit, 9 comparator-checked theorems, and 0 sorry) to prove CF1, CF2, exact X^m-adic remainder leading coefficients, formal WithPiTopology convergence, the closed Hankel determinant q^(m(m - 1)(m - 2)/6) prod_{r=1}^{m - 1} (q^r - 1)^(3(m - r)), and all 6 of Bala's OEIS specializations."
+      "plain_summary": "In July 2017, Peter Bala conjectured two infinite Stieltjes continued fractions (CF1 and headed CF2) on OEIS A289315 (q = 4), A289314 (q = 3), and A005321 (q = 2) for the ordinary generating function F_q(X) = sum_{n >= 0} X^n prod_{i=1}^n (q^i - 1) / (1 + (q^i - 1) X). Combinatorially, Greenough (1976) enumerated the q = 2 interval orders, Jovovic (2008) recorded the explicit q = 2 rational-product series on A005321 (counting n x n primitive (0, 1) Fishburn matrices by dimension n, distinct from the entry-sum Fishburn numbers A022493), and Jelinek (2012, arXiv:1106.2261v1) proved F_q(X) for n x n Fishburn matrices over {0, ..., q - 1} at all q >= 2; that combinatorial matrix bijection stays external to Lean, which takes the formal series fishburnGF q as input. Working directly over any commutative ring R without dividing by q or q - 1, I used Newton-type Gaussian q-binomial rational-basis expansions in Lean 4.36.0 (6,222 total Lean lines across 10 files, with 356 checked declarations across Solution, OeisA289315/*, and Audit, 9 comparator-checked theorems, and 0 sorry) to prove a four-parameter Jelinek S-fraction, a (q, y)-Fubini S-fraction unifying Simion-Stanton octabasic Laguerre and Zeng q-Charlier series, CF1, CF2, exact X^m-adic remainder leading coefficients, formal WithPiTopology convergence, the closed Hankel determinant q^(m(m - 1)(m - 2)/6) prod_{r=1}^{m - 1} (q^r - 1)^(3(m - r)), all 6 of Bala's OEIS specializations, and division-free Favard orthogonality matching the Q = q^-1, b = 1, c = -1 specialization of the q-Meixner polynomials in Koekoek and Swarttouw (1998, Section 3.13) over Q(q)."
     },
     {
       "slug": "cycles-weight-divisible-by-k",
@@ -10945,7 +10949,7 @@
       "paper_pages": 18,
       "doi": null,
       "palomar": {
-        "status": "verifying",
+        "status": "review-ready",
         "submission_id": "r6rx8d64js4t",
         "palomar_id": null
       },
@@ -12369,15 +12373,15 @@
       },
       "repo_url": "https://github.com/lflowers01/oeis-a355350",
       "locked_commit": "a77a723cb62fcc9ed475869a632bceea6918a6e6",
-      "head_commit": "64042aef0b0cac7c0cdbc43a98189c874b8135b5",
+      "head_commit": "78c529cc368cd7e153536e4207a182418bf58bc0",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/oeis-a355350.pdf",
       "paper_sha256": "caeb206e63d6166504aa62215b5acdfbf1977edcff440f08901e32f9cecb3764",
       "paper_pages": 16,
-      "doi": null,
+      "doi": "10.5281/zenodo.25349437",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "ugb75ylqm6gr",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-16-000057"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
