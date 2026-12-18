@@ -33,7 +33,7 @@ def load_posts(directory, kind):
                         'repo', 'commit', 'pdf', 'author', 'ai_system', 'disclosure',
                         'source_label', 'source_url', 'image', 'image_alt',
                     } if kind == 'proofs'
-                    else {'status', 'role', 'repo', 'image', 'image_alt', 'tag'}
+                    else {'status', 'role', 'repo', 'image', 'image_alt', 'tag', 'listed'}
                 )
             )
             if set(meta) - allowed:
@@ -148,7 +148,9 @@ def load_posts(directory, kind):
                     if value and not (value.startswith('/assets/') and '..' not in value.split('/')):
                         raise ValueError(f'{key} must be an /assets/ path')
             else:
-                entry.update(status=meta.get('status', 'In progress'), role=meta.get('role', 'Design and development'), repo=meta.get('repo', ''), image=meta.get('image', ''), imageAlt=meta.get('image_alt', title), tag=meta.get('tag', ''))
+                if type(meta.get('listed', True)) is not bool:
+                    raise ValueError('listed must be true or false')
+                entry.update(status=meta.get('status', 'In progress'), role=meta.get('role', 'Design and development'), repo=meta.get('repo', ''), image=meta.get('image', ''), imageAlt=meta.get('image_alt', title), tag=meta.get('tag', ''), listed=meta.get('listed', True))
                 if not all(isinstance(entry[k], str) for k in ('status', 'role', 'repo', 'image', 'imageAlt', 'tag')):
                     raise ValueError('Project fields must be text')
                 for key in ('repo', 'image'):

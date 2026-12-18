@@ -331,15 +331,22 @@ class ArtField {
     if (!this.spins && !this.footer && !this.error) return;
     const canvasRect = this.canvas.getBoundingClientRect();
     this.textMask = null;
+    const regionsFrom = (selector, originX, originY) => [...document.querySelectorAll(selector)].flatMap(element => {
+      const range = document.createRange(); range.selectNodeContents(element);
+      return [...range.getClientRects()].filter(rect => rect.width && rect.height).map(rect => ({ left: rect.left - originX, right: rect.right - originX, top: rect.top - originY, bottom: rect.bottom - originY }));
+    });
+    const selector = this.error ? '.not-found a' : this.footer ? '.footer-content a,.footer-content p,.footer-bottom a,.visit-counter,#site-badge' : '.hero-copy h1,.hero-copy .location,.hero-copy .study-intro,.hero-copy .bio,.hero-copy .contact-button,.hero-copy .text-link,.profile-links a,.hero-webring a,.hero .art-hint';
+    this._textRegions = regionsFrom(selector, canvasRect.left, canvasRect.top);
     if (this.spins) {
       this.copyBottom = document.querySelector('.hero-copy').getBoundingClientRect().bottom - canvasRect.top;
-      this.navigationHeight = document.querySelector('.site-header')?.offsetHeight || 0;
+      const header = document.querySelector('.site-header');
+      this.navigationHeight = header?.offsetHeight || 0;
+      if (header) {
+        // Anchor sticky header clearance to its static top above .hero so scrolled refreshes never mask the torus.
+        const headerOriginY = header.getBoundingClientRect().top + canvasRect.top - (this.canvas.parentElement.getBoundingClientRect().top - this.navigationHeight);
+        this._textRegions.push(...regionsFrom('.site-header nav > a,.site-header .resume-nav-toggle', canvasRect.left, headerOriginY));
+      }
     }
-    const selector = this.error ? '.not-found a' : this.footer ? '.footer-content a,.footer-content p,.footer-bottom a,.visit-counter,#site-badge' : '.hero-copy h1,.hero-copy .location,.hero-copy .study-intro,.hero-copy .bio,.hero-copy .contact-button,.hero-copy .text-link,.profile-links a,.hero-webring a,.site-header nav > a,.site-header .resume-nav-toggle,.hero .art-hint';
-    this._textRegions = [...document.querySelectorAll(selector)].flatMap(element => {
-      const range = document.createRange(); range.selectNodeContents(element);
-      return [...range.getClientRects()].filter(rect => rect.width && rect.height).map(rect => ({ left: rect.left - canvasRect.left, right: rect.right - canvasRect.left, top: rect.top - canvasRect.top, bottom: rect.bottom - canvasRect.top }));
-    });
   }
   textOpacity(x, y) {
     let opacity = 1;

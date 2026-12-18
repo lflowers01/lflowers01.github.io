@@ -141,17 +141,44 @@ def external_links(html, host):
     return re.sub(r"<a\s[^>]*>", tag, html)
 
 
-def validate_tools(tools):
+ALLOWED_TOOL_KEYS = {
+    "id", "enabled", "name", "type", "summary", "features",
+    "works_with", "requires", "note", "repo", "report", "install_prompt", "status",
+}
+TOOL_STATUSES = {"Available", "In progress"}
+
+
+def project_file_slugs(directory=None):
+    target = (ROOT / "content/projects") if directory is None else Path(directory)
+    return {
+        re.sub(r"[^a-z0-9]+", "-", p.stem.lower()).strip("-")
+        for p in target.iterdir()
+        if p.is_file() and p.suffix.lower() == ".md" and not p.name.startswith("_")
+    }
+
+
+def validate_tools(tools, project_files=None):
     ids = set()
     for tool in tools:
-        slug = tool["id"]
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        if not isinstance(tool, dict):
+            raise ValueError("content/tools.json: each entry must be an object")
+        slug = tool.get("id", "")
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             raise ValueError(f"content/tools.json: invalid id {slug!r}")
         if slug in ids:
             raise ValueError(f"content/tools.json: duplicate id {slug!r}")
         ids.add(slug)
-        if tool["type"] not in dict(TOOL_FILTERS[1:]):
-            raise ValueError(f"content/tools.json: {slug}: unknown type {tool['type']!r}")
+        unknown = set(tool) - ALLOWED_TOOL_KEYS
+        if unknown:
+            raise ValueError(f"content/tools.json: {slug}: unknown fields: {', '.join(sorted(map(str, unknown)))}")
+        if "enabled" in tool and type(tool["enabled"]) is not bool:
+            raise ValueError(f"content/tools.json: {slug}: enabled must be true or false")
+        if tool.get("type") not in dict(TOOL_FILTERS[1:]):
+            raise ValueError(f"content/tools.json: {slug}: unknown type {tool.get('type')!r}")
+        if tool.get("status") not in TOOL_STATUSES:
+            raise ValueError(f"content/tools.json: {slug}: unknown status {tool.get('status')!r}")
+        if not isinstance(tool.get("install_prompt", ""), str):
+            raise ValueError(f"content/tools.json: {slug}: install_prompt must be text")
         if tool["status"] == "Available":
             try:
                 repo = urlsplit(tool.get("repo") or "")
@@ -161,11 +188,20 @@ def validate_tools(tools):
             if not valid_repo:
                 raise ValueError(f"content/tools.json: {slug}: Available tools need an HTTPS repo URL")
         report = tool.get("report", "")
-        if report and not re.fullmatch(r"/projects/[a-z0-9]+(?:-[a-z0-9]+)*", report):
+        if not isinstance(report, str) or (report and not re.fullmatch(r"/projects/[a-z0-9]+(?:-[a-z0-9]+)*", report)):
             raise ValueError(f"content/tools.json: {slug}: report must link to a project path")
+        if report and project_files is not None and report.removeprefix("/projects/") not in project_files:
+            raise ValueError(f"content/tools.json: {slug}: report target does not exist: {report}")
 
 
-def tool_entry(tool):
+def load_tools(path=None, project_files=None):
+    source = (ROOT / "content/tools.json") if path is None else Path(path)
+    raw_tools = json.loads(source.read_text(encoding="utf-8"))
+    validate_tools(raw_tools, project_files=project_files)
+    return [tool for tool in raw_tools if tool.get("enabled", True)]
+
+
+def tool_entry(tool, published_project_ids=None):
     slug, kind, status = (escape(tool[key]) for key in ("id", "type", "status"))
     features = "".join(f"<li>{escape(feature)}</li>" for feature in tool["features"])
     features = f'<ul class="tool-features">{features}</ul>' if features else ""
@@ -178,13 +214,16 @@ def tool_entry(tool):
     actions = ""
     if tool["status"] == "Available":
         repo = escape(tool["repo"])
-        report = f'<a href="{escape(tool["report"])}">Read the build notes</a>' if tool.get("report") else ""
+        report_slug = tool.get("report", "").removeprefix("/projects/")
+        show_report = bool(tool.get("report")) and (published_project_ids is None or report_slug in published_project_ids)
+        report = f'<a href="{escape(tool["report"])}">Read the build notes</a>' if show_report else ""
+        prompt_text = escape(tool.get("install_prompt") or f"Read the README at {tool['repo']} and set it up for me. Let me sign in myself.")
         actions = f'''<div class="tool-actions">
   <a href="{repo}">GitHub ↗</a>
   <button type="button" data-copy-install hidden>Copy install prompt</button>
   {report}
 </div>
-<pre class="tool-prompt" hidden>Read the README at {repo} and set it up for me. Let me sign in myself.</pre>'''
+<pre class="tool-prompt" hidden>{prompt_text}</pre>'''
     return f'''<article class="tool-entry" id="{slug}" data-tool-type="{kind}" data-tool-status="{status}">
   <div class="tool-meta"><span class="project-tag">{kind}</span>{status}</div>
   <h2>{escape(tool["name"])}</h2>
@@ -351,8 +390,7 @@ def build():
         for asset_key in ('image', 'pdf'):
             if proof[asset_key].startswith('/assets/') and not (ROOT / proof[asset_key].lstrip('/')).is_file():
                 raise ValueError(f"Proof {proof['id']}: {asset_key} does not exist: {proof[asset_key]}")
-    tools = json.loads(read("content/tools.json"))
-    validate_tools(tools)
+    tools = load_tools(project_files=project_file_slugs())
     for project in site['projects']:
         if project['image'].startswith('/assets/') and not (ROOT / project['image'].lstrip('/')).is_file():
             raise ValueError(f"Project {project['id']}: image does not exist: {project['image']}")
@@ -571,7 +609,7 @@ def build():
     }
     featured_tools = project_card(dict(tools_project, image="/assets/projects/ai-tools.webp"), "Browse the tools")
     featured_proofs = project_card(dict(proofs_project, image="/assets/projects/formal-proofs.webp"), "Browse the proofs")
-    standalone_projects = [project for project in site["projects"] if project["id"] != "academic-dashboard"]
+    standalone_projects = [project for project in site["projects"] if project["listed"]]
     featured_values = dict(home_values, projects=featured_tools + featured_proofs + "".join(map(project_card, standalone_projects[:1])))
     page('index.html', 'Lucas Flowers | Artificial Intelligence', 'Lucas Flowers is an AI major at Purdue University, minoring in electrical and computer engineering, in the John Martinson Honors College. Projects in AI, robotics, embedded systems and web development.', fill(read('templates/home.html'), featured_values), True)
     pages['index.html'] = (pages['index.html']
@@ -653,7 +691,7 @@ def build():
         for kind, label in TOOL_FILTERS
     )
     tools_content = fill(read("templates/ai-tools.html"), {
-        "filters": tool_filters, "entries": "".join(map(tool_entry, tools)), "email": CONTACT_EMAIL,
+        "filters": tool_filters, "entries": "".join(tool_entry(t, project_ids) for t in tools), "email": CONTACT_EMAIL,
     })
     page("projects/ai-tools.html", "AI tools | Lucas Flowers", tools_intro,
          reading("AI tools", tools_intro, tools_content, "/projects/", "All projects"))

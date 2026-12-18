@@ -1,10 +1,65 @@
 [
   {
+    "id": "always-on-t3-kit",
+    "name": "Always-On T3 Kit",
+    "type": "App",
+    "summary": "Run T3 Code 24/7 on a headless Windows machine or alongside the desktop app, with a Python control plane, watchdog tasks, 22 skills, and a live agent visualizer.",
+    "features": [
+      "Headless server mode (port 3773) and desktop app mode",
+      "Shadow-git checkpoints, RAM/disk watchdog, and idle UI retirement",
+      "Includes Agent Tree Visualizer, warm CDP browser, and PII leak scanner"
+    ],
+    "works_with": "T3 Code, Claude Code, Codex",
+    "requires": "Windows 10 or 11, PowerShell 7+, Python 3.11+, T3 Code",
+    "note": "Bring your own model provider or a local emulated-antigravity setup.",
+    "repo": "https://github.com/lflowers01/always-on-t3-kit",
+    "report": "/projects/always-on-t3-kit",
+    "status": "Available"
+  },
+  {
+    "id": "agent-tree-visualizer",
+    "name": "Agent Tree Visualizer",
+    "type": "App",
+    "summary": "Read-only live web dashboard for multi-agent T3 Code trees across machines, with Tree, force-directed Graph, and 2D pixel-art Office views.",
+    "features": [
+      "Top-down 2D pixel RPG Office View with desk monitors and aisle pathing",
+      "Live SSE updates across local and Tailscale-linked machines",
+      "Loopback and Tailscale-only bind guard, zero third-party Python packages"
+    ],
+    "works_with": "T3 Code",
+    "requires": "Python 3.11+, a local T3 Code state database",
+    "note": "Bundled inside always-on-t3-kit under visualizer/.",
+    "repo": "https://github.com/lflowers01/always-on-t3-kit/tree/main/visualizer",
+    "install_prompt": "Read the README at https://github.com/lflowers01/always-on-t3-kit and set up visualizer/ for me.",
+    "report": "/projects/agent-tree-visualizer",
+    "status": "Available"
+  },
+  {
+    "id": "zerg-relentless-god-mode",
+    "name": "ZERG + Relentless Goal",
+    "type": "Skill",
+    "summary": "Two paired agent skills and Python CLI gates for parallel subagent orchestration, persistent task ledgers, and verification checks before stopping.",
+    "features": [
+      "Picks scout, parallel-builder, or tournament waves from file coupling",
+      "Tracks instructions and atomic checkpoints in goal.json across long chats",
+      "Runs clean-room, prose, contrast, and skeptic verification passes"
+    ],
+    "works_with": "Claude Code, Codex, Google Antigravity, OpenCode",
+    "requires": "Python 3.10+ (standard library only)",
+    "note": "Pairs with Ponytail and Lauren Tan's pstack review skills in my skill pack.",
+    "repo": "https://github.com/lflowers01/zerg-relentless-god-mode",
+    "status": "Available"
+  },
+  {
     "id": "twitter-mcp",
     "name": "X MCP",
     "type": "MCP",
     "summary": "Search, read, draft and post on X from your AI agent. Runs on your own computer with your signed-in account. No X API key.",
-    "features": ["Search posts, profiles and the home feed", "Save drafts locally", "Posting, likes and deletes require explicit confirmation"],
+    "features": [
+      "Search posts, profiles and the home feed",
+      "Save drafts locally",
+      "Posting, likes and deletes require explicit confirmation"
+    ],
     "works_with": "Claude Code, Codex",
     "requires": "Git, Python 3.10+, an X account",
     "note": "Unofficial browser automation. X can change its site or restrict automation.",
@@ -16,7 +71,11 @@
     "name": "Study Skills",
     "type": "Skill",
     "summary": "Two agent skills that build an exam study site from your course materials and tutor you on your weakest question types.",
-    "features": ["Practice questions, timed mock exam and flashcards", "Step-by-step tutoring on missed questions", "Works with course files you provide, or a Brightspace MCP"],
+    "features": [
+      "Practice questions, timed mock exam and flashcards",
+      "Step-by-step tutoring on missed questions",
+      "Works with course files you provide, or a Brightspace MCP"
+    ],
     "works_with": "Claude Code, Codex",
     "requires": "Claude Code or Codex. Some extras need Node, Python or LaTeX.",
     "note": "The past-exam workflow is written around Purdue courses.",
@@ -28,13 +87,81 @@
     "name": "Academic Dashboard",
     "type": "App",
     "summary": "Everything due in your Purdue Brightspace courses: one calendar, one to-do list and a daily Windows notification.",
-    "features": ["Calendar and to-do list across courses", "Exam dates picked up from announcements", "Runs privately on your PC"],
+    "features": [
+      "Calendar and to-do list across courses",
+      "Exam dates picked up from announcements",
+      "Runs privately on your PC"
+    ],
     "works_with": "Set up by Claude Code or Codex",
     "requires": "Windows 10 or 11, a Purdue Brightspace account",
     "note": "Purdue students only",
     "repo": "https://github.com/lflowers01/academic-dashboard",
     "report": "/projects/academic-dashboard",
     "status": "Available"
+  },
+  {
+    "id": "remote-connector-relay",
+    "name": "Remote Connector Relay",
+    "type": "App",
+    "summary": "Local HTTP/1.1 and SSE gateway that keeps an authenticated model session on one Windows host while secondary PCs connect over Tailscale.",
+    "features": [
+      "Revocable per-client bearer tokens stored only as SHA-256 hashes",
+      "Per-client concurrency caps, sliding-window RPM limits, and 25s SSE keepalives",
+      "Thin-client PowerShell installer and Windows Firewall narrowing script"
+    ],
+    "works_with": "T3 Code, Google Antigravity CLI",
+    "requires": "Windows 10 or 11, Python 3.11+, Tailscale",
+    "note": "Running locally; public repo cleanup in progress.",
+    "repo": "",
+    "status": "In progress"
+  },
+  {
+    "id": "gmail-connector",
+    "name": "Gmail MCP",
+    "type": "MCP",
+    "summary": "Multi-account Gmail MCP server and CLI in TypeScript with local SQLite WAL caching, batched delta sync, and encrypted OAuth token leases.",
+    "features": [
+      "Search, unread digests, Markdown threads, and sandboxed attachment downloads",
+      "Batched Gmail API metadata sync and incremental historyId updates",
+      "Refresh tokens encrypted at rest; sending requires explicit confirmation"
+    ],
+    "works_with": "Claude Code, Codex, Google Antigravity",
+    "requires": "Windows, Node.js 24+, a Google Cloud Desktop OAuth client",
+    "note": "Running locally; public repo cleanup in progress.",
+    "repo": "",
+    "status": "In progress"
+  },
+  {
+    "id": "google-drive-connector",
+    "name": "Google Drive MCP",
+    "type": "MCP",
+    "summary": "Multi-account Google Drive v3 MCP server and PKCE OAuth CLI in TypeScript using native fetch and Windows DPAPI encrypted credentials.",
+    "features": [
+      "Cross-account search, Workspace doc export, and 256 KiB resumable uploads",
+      "Symlink-checked download sandbox inside a dedicated downloads folder",
+      "Dry-run previews before creating public share links or deleting files"
+    ],
+    "works_with": "Claude Code, Codex, Google Antigravity",
+    "requires": "Windows 10 or 11, Node.js 22.5+, a Google Cloud OAuth client",
+    "note": "Running locally; public repo cleanup in progress.",
+    "repo": "",
+    "status": "In progress"
+  },
+  {
+    "id": "outlook-connector",
+    "name": "Outlook MCP",
+    "type": "MCP",
+    "summary": "Multi-account Outlook mail and calendar MCP server for Windows supporting both Microsoft Graph OAuth and school M365 web sessions.",
+    "features": [
+      "18 tools for mail search, threads, attachments, triage, and calendar events",
+      "Wraps untrusted mail and calendar text in prompt-injection delimiters",
+      "Memory-only credential leases and dry-run previews before sending or replying"
+    ],
+    "works_with": "Claude Code, Codex, Google Antigravity",
+    "requires": "Windows 10 or 11, Node.js 20.19+",
+    "note": "Running locally; public repo cleanup in progress.",
+    "repo": "",
+    "status": "In progress"
   },
   {
     "id": "ugc-mcp",

@@ -153,7 +153,11 @@ class OfflineDomVisualTests(unittest.TestCase):
         sitemap = ET.parse(DIST / "sitemap.xml").getroot()
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         urls = sitemap.findall("sm:url", ns)
-        self.assertEqual(len(urls), 27)
+        expected_sitemap_urls = sum(
+            1 for p in self._site_html_files()
+            if p.relative_to(DIST).as_posix() not in {"404.html", "desk-demo.html", "classic.html", "home-study.html"}
+        )
+        self.assertEqual(len(urls), expected_sitemap_urls)
         for u in urls:
             self.assertTrue((u.findtext("sm:lastmod", default="", namespaces=ns)).strip())
 

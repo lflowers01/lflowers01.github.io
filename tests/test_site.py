@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT / "scripts"))
-from build import build, markdown, validate_tools
+from build import build, load_tools, markdown, validate_tools
 from posts import load_posts
 from serve import Counter, handler, ThreadingHTTPServer
 
@@ -53,7 +53,7 @@ class SiteTests(unittest.TestCase):
         html = (dist / "projects/ai-tools.html").read_text(encoding="utf-8")
         projects = (dist / "projects/index.html").read_text(encoding="utf-8")
         home = (dist / "index.html").read_text(encoding="utf-8")
-        tools = json.loads((ROOT / "content/tools.json").read_text(encoding="utf-8"))
+        tools = load_tools()
         self.assertIn('<h1>AI tools</h1>', html)
         self.assertIn('href="/projects/" aria-current="page"', html)
         skill_pack = 'href="https://github.com/lflowers01/skill-pack" target="_blank" rel="noopener"'
@@ -85,9 +85,15 @@ class SiteTests(unittest.TestCase):
             ([{key: value for key, value in tool.items() if key != "repo"}], "HTTPS repo"),
             ([dict(tool, repo="")], "HTTPS repo"),
             ([dict(tool, repo="http://github.com/example/repo")], "HTTPS repo"),
+            ([dict(tool, enabled="yes")], "enabled must be true or false"),
+            ([dict(tool, extra=True)], "unknown fields"),
+            ([dict(tool, status="Archived")], "unknown status"),
+            ([dict(tool, install_prompt=123)], "install_prompt must be text"),
         ):
             with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                 validate_tools(entries)
+        with self.assertRaisesRegex(ValueError, "report target does not exist"):
+            validate_tools([dict(tool, report="/projects/missing-project")], project_files={"existing-project"})
         with tempfile.TemporaryDirectory() as temp:
             (Path(temp) / "AI Tools.md").write_text("# Reserved\n\nBody", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "ai-tools is reserved"):
@@ -1468,7 +1474,12 @@ class SiteTests(unittest.TestCase):
             "robust", "cutting-edge", "paradigm", "game-changer", "supercharge", "unprecedented",
         )
         banned_voice_re = _re.compile(r"\b(?:" + "|".join(_re.escape(w) for w in banned_voice_words) + r")\b", _re.I)
-        voice_sources = [ROOT / "templates/formal-proofs.html", *sorted((ROOT / "content/proofs").glob("*.md"))]
+        voice_sources = [
+            ROOT / "templates/formal-proofs.html",
+            ROOT / "content/tools.json",
+            *sorted((ROOT / "content/projects").glob("*.md")),
+            *sorted((ROOT / "content/proofs").glob("*.md")),
+        ]
         self.assertGreaterEqual(len(voice_sources), 14)
         for src_path in voice_sources:
             src_rel = src_path.relative_to(ROOT).as_posix()
@@ -1489,12 +1500,14 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="about-links"', about_html)
         painted_html = (dist / "projects/painted-desktop.html").read_text(encoding="utf-8")
         self.assertIn('class="report-source-link"', painted_html)
-        for project in load_posts(ROOT / "content/projects", "projects"):
+        projects = load_posts(ROOT / "content/projects", "projects")
+        for project in projects:
             proj_html = (dist / f"projects/{project['id']}.html").read_text(encoding="utf-8")
             if project["repo"]:
                 self.assertIn('class="report-source-link"', proj_html, project["id"])
             else:
                 self.assertNotIn('class="report-source-link"', proj_html, project["id"])
+        notes = load_posts(ROOT / "content/notes", "notes")
         proofs = load_posts(ROOT / "content/proofs", "proofs")
         expected_non_redirect = {
             "index.html",
@@ -1507,16 +1520,13 @@ class SiteTests(unittest.TestCase):
             "projects/index.html",
             "projects/ai-tools.html",
             "projects/formal-proofs.html",
-            "projects/academic-dashboard.html",
-            "projects/painted-desktop.html",
-            "projects/team-epsilon.html",
             "projects/archive.html",
             "notes/index.html",
-            "notes/fifty-years-out.html",
-            "notes/meat-proxy.html",
+            *(f"projects/{p['id']}.html" for p in projects),
+            *(f"notes/{n['id']}.html" for n in notes),
             *(f"projects/{p['id']}.html" for p in proofs),
         }
-        self.assertEqual(len(expected_non_redirect), 30)
+        self.assertEqual(len(expected_non_redirect), 12 + len(projects) + len(notes) + len(proofs))
         actual_non_redirect = set()
         for html_path in dist.rglob("*.html"):
             rel = html_path.relative_to(dist).as_posix()
@@ -1541,6 +1551,80 @@ class SiteTests(unittest.TestCase):
             js_lower = js.lower()
             for hex_code in ("#c87d55", "#b08e70", "#d3ac85"):
                 self.assertNotIn(hex_code, js_lower, f"{label}: unexpected {hex_code}")
+            self.assertIn("headerOriginY", js, label)
+
+    def test_agent_projects_public_safety_and_toggle(self):
+        import hashlib
+        import re as _re
+        import shutil
+        from unittest.mock import patch
+        import build as builder
+        dist = ROOT / "dist"
+        home = (dist / "index.html").read_text(encoding="utf-8")
+        projects_index = (dist / "projects/index.html").read_text(encoding="utf-8")
+        ai_tools = (dist / "projects/ai-tools.html").read_text(encoding="utf-8")
+        published_projects = {p["id"]: p for p in load_posts(ROOT / "content/projects", "projects")}
+        enabled_tools = {t["id"]: t for t in load_tools()}
+        if "always-on-t3-kit" in published_projects and published_projects["always-on-t3-kit"]["listed"]:
+            self.assertIn('href="/projects/always-on-t3-kit"', home)
+        for slug in ("always-on-t3-kit", "agent-tree-visualizer"):
+            if slug in published_projects:
+                self.assertTrue((dist / f"projects/{slug}.html").is_file())
+                if published_projects[slug]["listed"]:
+                    self.assertIn(f'href="/projects/{slug}"', projects_index)
+            if slug in enabled_tools:
+                self.assertIn(f'id="{slug}"', ai_tools)
+        if "agent-tree-visualizer" in enabled_tools:
+            vis_article = ai_tools.split('id="agent-tree-visualizer"', 1)[1].split('</article>', 1)[0]
+            self.assertIn("Read the README at https://github.com/lflowers01/always-on-t3-kit and set up visualizer/ for me.", vis_article)
+        forbidden_sha256_16 = {
+            "66eafc7842f7ac6d", "6ddb7aeaed38ed3a", "33bf8233f1346823", "6619462c729cdd03",
+            "938a2a0ca34e9462", "af8022b480acefe4", "5bc456c4029a896f", "fc657ea1026c3c6a",
+            "2525a04b1a1c038f", "f5eade6eaeaab271",
+        }
+        forbidden_patterns = (
+            _re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b(?!/10)"),
+            _re.compile(r"\btail[0-9a-f]{5,}\b", _re.I),
+            _re.compile(r"\.ts\.net\b", _re.I),
+            _re.compile(r"@purdue\.edu\b", _re.I),
+            _re.compile(r"\b[a-z]:[/\\]users[/\\]", _re.I),
+            _re.compile(r"\bdesktop-(?=[a-z0-9]*[a-z])(?=[a-z0-9]*\d)(?!\d+w\b)[a-z0-9]{6,8}\b", _re.I),
+        )
+        token_re = _re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+        check_paths = [
+            dist / "index.html",
+            dist / "projects/index.html",
+            dist / "projects/ai-tools.html",
+            *(p for p in sorted((dist / "projects").glob("*.html"))),
+            ROOT / "content/tools.json",
+            Path(__file__),
+        ]
+        for check_path in check_paths:
+            text = check_path.read_text(encoding="utf-8")
+            for pat in forbidden_patterns:
+                self.assertIsNone(pat.search(text), f"{check_path.name}: matched forbidden pattern {pat.pattern}")
+            for tok in set(token_re.findall(text.lower())):
+                digest = hashlib.sha256(tok.encode("utf-8")).hexdigest()[:16]
+                self.assertNotIn(digest, forbidden_sha256_16, f"{check_path.name}: matched forbidden token digest {digest}")
+        with tempfile.TemporaryDirectory() as tmp:
+            temp_root = Path(tmp)
+            for name in ("content", "templates", "assets"):
+                shutil.copytree(ROOT / name, temp_root / name)
+            kit_md = temp_root / "content/projects/always-on-t3-kit.md"
+            kit_md.write_text(kit_md.read_text(encoding="utf-8").replace("draft: false", "draft: true", 1), encoding="utf-8")
+            tools_path = temp_root / "content/tools.json"
+            raw_tools = json.loads(tools_path.read_text(encoding="utf-8"))
+            raw_tools[0]["enabled"] = True
+            raw_tools[-1]["enabled"] = False
+            disabled_id = raw_tools[-1]["id"]
+            tools_path.write_text(json.dumps(raw_tools), encoding="utf-8")
+            with patch.object(builder, "ROOT", temp_root), patch.object(builder, "OUT", temp_root / "dist"):
+                builder.build()
+            self.assertFalse((temp_root / "dist/projects/always-on-t3-kit.html").exists())
+            temp_ai = (temp_root / "dist/projects/ai-tools.html").read_text(encoding="utf-8")
+            self.assertIn('id="always-on-t3-kit"', temp_ai)
+            self.assertNotIn('href="/projects/always-on-t3-kit">Read the build notes</a>', temp_ai)
+            self.assertNotIn(f'id="{disabled_id}"', temp_ai)
 
 
 class CounterTests(unittest.TestCase):

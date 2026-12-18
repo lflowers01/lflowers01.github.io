@@ -1,6 +1,6 @@
 # Lucas Flowers site
 
-The full website builds into `dist/` (30 HTML routes plus the `/desk-demo.html` redirect). The research, design plan (`build.html`), and interaction study (`design-demo.html`) remain separate and are not published by the build.
+The full website builds into `dist/` (32 HTML routes plus the `/desk-demo.html` redirect). The research, design plan (`build.html`), and interaction study (`design-demo.html`) remain separate and are not published by the build.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ The browser check requires the existing Playwright Python package and Chromium. 
 
 Follow the folder workflow and front matter examples in [README.md](README.md#edit-the-website). Notes are discovered from `content/notes/*.md`, and project reports from `content/projects/*.md`; `site.json` contains site/music configuration only. No registry entry is needed. Copy-ready draft templates are in `content/_templates/`.
 
-Notes and projects sort newest first. Currently the site publishes 2 live notes, 2 project collections (`ai-tools` and `formal-proofs`, covering 13 Lean 4 proofs), and 3 standalone project reports (including `team-epsilon`). The homepage shows the latest notes and features the `ai-tools` and `formal-proofs` collections alongside standalone project reports. The Projects index also leads with `ai-tools` (linking to the Academic Dashboard report) and `formal-proofs`. Every published note and project gets a reading page. Set `draft: true` or start a filename with `_` to keep work out of published HTML, RSS and the sitemap. The filename determines the stable URL. Rename an existing file only if its URL should change. Deleting a file removes its generated page on rebuild. All files are validated before the previous output is removed.
+Notes and projects sort newest first. Currently the site publishes 2 live notes, 2 project collections (`ai-tools` and `formal-proofs`, covering 13 Lean 4 proofs), and 5 standalone project reports (including `team-epsilon`). The homepage shows the latest notes and features the `ai-tools` and `formal-proofs` collections alongside standalone project reports. The Projects index also leads with `ai-tools` (linking to the Academic Dashboard report) and `formal-proofs`. Every published note and project gets a reading page. Set `draft: true` or start a filename with `_` to keep work out of published HTML, RSS and the sitemap. The filename determines the stable URL. Rename an existing file only if its URL should change. Deleting a file removes its generated page on rebuild. All files are validated before the previous output is removed.
 
 Markdown supports CommonMark paragraphs, headings, links, images, emphasis, lists, block quotes and fenced code. Raw HTML is escaped. Front matter uses YAML; quote titles with colons. Optional `x` and `y` fields (0–1) set a note's initial position in the classic layout; the main desk calculates non-overlapping defaults automatically. Browser-saved arrangements take precedence, and clearing ink leaves notes and positions intact. The default positions are spread across the board.
 
@@ -81,7 +81,7 @@ The visible link opens the Purdue Hackers directory. `ringNavigation` is now tru
 | Current project | This website, accurately labeled in progress |
 | Flower | Byte-identical to `main:favicon.png` at `8b8de30`, restored for the approved design study |
 
-Current published inventory is 2 live notes, 2 collections (`ai-tools` and `formal-proofs` with 13 Lean 4 proofs), and 3 standalone projects (including `team-epsilon`), across 30 HTML routes plus the `/desk-demo.html` redirect. Nine high-school projects are preserved separately in `content/archive.json` and `/projects/archive.html`, accessible through the projects index. Historical projects stay off the homepage. The site’s review copy and personal-interest wording can be edited before release.
+Current published inventory is 2 live notes, 2 collections (`ai-tools` and `formal-proofs` with 13 Lean 4 proofs), and 5 standalone projects (including `team-epsilon`), across 32 HTML routes plus the `/desk-demo.html` redirect. Nine high-school projects are preserved separately in `content/archive.json` and `/projects/archive.html`, accessible through the projects index. Historical projects stay off the homepage. The site’s review copy and personal-interest wording can be edited before release.
 
 ## Notes and music visuals
 

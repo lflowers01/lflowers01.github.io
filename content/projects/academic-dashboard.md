@@ -2,6 +2,7 @@
 title: Academic Dashboard
 date: '2026-10-09'
 status: Released v1.6.5
+listed: false
 summary: 'A private, local dashboard for Purdue Brightspace: one calendar, one to-do list, and a daily Windows notification.'
 role: Design and development
 repo: https://github.com/lflowers01/academic-dashboard
