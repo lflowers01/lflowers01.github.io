@@ -453,7 +453,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Registered on Palomar (PALOMAR-2026-12-15-000049)', a278_entry)
         self.assertIn('Registered on Palomar (PALOMAR-2026-12-15-000049)', a278_main)
         self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-15-000049-v1.json" target="_blank" rel="noopener"', a278_main)
-        self.assertIn('Registered (3)', proofs_html)
+        self.assertIn('Registered (13)', proofs_html)
         self.assertNotIn('Submitted to Palomar', a278_entry)
         self.assertNotIn('Submitted to Palomar', a278_main)
         self.assertNotIn('5xkv4tpfqfog', a278_entry)
@@ -596,14 +596,17 @@ class SiteTests(unittest.TestCase):
         main_body = nnm_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000001)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000001)', proofs_html)
         nnm_entry = proofs_html.split('id="non-nested-matching"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', nnm_entry)
-        self.assertNotIn('Registered on Palomar', nnm_entry)
-        self.assertNotIn('PALOMAR-', nnm_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('PALOMAR-', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000001)', nnm_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000001" target="_blank" rel="noopener"', nnm_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000001-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518655" target="_blank" rel="noopener"', nnm_html)
+        self.assertIn('href="https://github.com/lflowers01/non-nested-matching/releases/tag/v1.0.0" target="_blank" rel="noopener"', nnm_html)
+        self.assertNotIn('Submitted to Palomar', nnm_entry)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('xaao1hn25cto', main_body)
         for decl in (
             'NonNestedMatching.ramsey_non_nested.variants.three_mul_sub_one_le_five',
             'NonNestedMatching.ramsey_non_nested_offdiag_four',
@@ -649,16 +652,18 @@ class SiteTests(unittest.TestCase):
         main_body = sr_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
-        self.assertNotIn('Submitted to Palomar (intake in progress)', main_body)
-        self.assertNotIn('Submitted to Palomar (intake in progress)', proofs_html)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000008)', main_body)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('Submitted to Palomar', proofs_html)
         self.assertIn('Daniel Karabekyan', main_body)
         self.assertIn('PALOMAR-2026-11-06-000015-v1', main_body)
         sr_entry = proofs_html.split('id="karpov-karabekyan-scoring-range"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', sr_entry)
-        self.assertNotIn('Registered on Palomar', sr_entry)
-        self.assertNotIn('PALOMAR-', sr_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000008)', sr_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000008" target="_blank" rel="noopener"', sr_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000008-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518335" target="_blank" rel="noopener"', sr_html)
+        self.assertIn('href="https://github.com/lflowers01/karpov-karabekyan-scoring-range/releases/tag/v1.0.0" target="_blank" rel="noopener"', sr_html)
+        self.assertNotIn('14c14e6fa4f2', main_body)
         for decl in (
             'ScoringRange.kApproval_attainable_iff',
             'ScoringRange.twoValued_attainable_iff',
@@ -712,13 +717,15 @@ class SiteTests(unittest.TestCase):
         main_body = a161_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000013)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000013)', proofs_html)
         a161_entry = proofs_html.split('id="oeis-a161800"', 1)[1].split('</article>', 1)[0]
-        self.assertNotIn('Registered on Palomar', a161_entry)
-        self.assertNotIn('PALOMAR-', a161_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('PALOMAR-', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000013)', a161_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000013" target="_blank" rel="noopener"', a161_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000013-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518319" target="_blank" rel="noopener"', a161_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a161800/releases/tag/v1.0.0" target="_blank" rel="noopener"', a161_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
         for decl in (
             'OeisA161800.hanna_series_exists_unique',
             'OeisA161800.theta_and_base_series_exists_unique',
@@ -774,17 +781,19 @@ class SiteTests(unittest.TestCase):
         main_body = km_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000035)', main_body)
         self.assertNotIn('Palomar submission pending', main_body)
         self.assertIn('Aligned with formal-conjectures open PR #9817 (awaiting review)', main_body)
         self.assertIn('Aligned with formal-conjectures open PR #9817 (awaiting review)', proofs_html)
         self.assertIn('PALOMAR-2026-12-06-000008', main_body)
         km_entry = proofs_html.split('id="kalai-meagher-triangulations"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', km_entry)
-        self.assertNotIn('Palomar submission pending', km_entry)
-        self.assertNotIn('Registered on Palomar', km_entry)
-        self.assertNotIn('PALOMAR-', km_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000035)', km_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000035" target="_blank" rel="noopener"', km_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000035-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518680" target="_blank" rel="noopener"', km_html)
+        self.assertIn('href="https://github.com/lflowers01/kalai-meagher-triangulations/releases/tag/v1.0.0" target="_blank" rel="noopener"', km_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('mixzmovr3hsd', main_body)
         for decl in (
             'KalaiMeagher.ambientTriangulations_spec_and_card',
             'KalaiMeagher.kalai_triangulations_le_ten',
@@ -837,17 +846,18 @@ class SiteTests(unittest.TestCase):
         main_body = pc_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
-        self.assertNotIn('Submitted to Palomar (review pending)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000015)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000015)', proofs_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
         self.assertIn('Aligned with formal-conjectures PeriodicCostas.lean (PR #10378)', main_body)
         self.assertIn('Aligned with formal-conjectures PeriodicCostas.lean (PR #10378)', proofs_html)
         pc_entry = proofs_html.split('id="periodic-costas"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', pc_entry)
-        self.assertNotIn('Registered on Palomar', pc_entry)
-        self.assertNotIn('PALOMAR-', pc_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('PALOMAR-', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000015)', pc_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000015" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000015-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518687" target="_blank" rel="noopener"', pc_html)
+        self.assertIn('href="https://github.com/lflowers01/periodic-costas/releases/tag/v1.0.0" target="_blank" rel="noopener"', pc_html)
+        self.assertNotIn('tsusippv7ytm', main_body)
         for decl in (
             'PeriodicCostas.isWelch_imp_isSinglyPeriodic',
             'PeriodicCostas.not_isSinglyPeriodic_of_odd',
@@ -898,17 +908,19 @@ class SiteTests(unittest.TestCase):
         main_body = cw_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000100)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000100)', proofs_html)
         self.assertNotIn('verification in progress', main_body)
         self.assertIn('Aligned with formal-conjectures CyclesOfWeightDivisibleByK.lean (PR #10020)', main_body)
         self.assertIn('Aligned with formal-conjectures CyclesOfWeightDivisibleByK.lean (PR #10020)', proofs_html)
         cw_entry = proofs_html.split('id="cycles-weight-divisible-by-k"', 1)[1].split('</article>', 1)[0]
-        self.assertNotIn('verification in progress', cw_entry)
-        self.assertNotIn('Registered on Palomar', cw_entry)
-        self.assertNotIn('PALOMAR-', cw_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('PALOMAR-', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000100)', cw_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000100" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000100-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518532" target="_blank" rel="noopener"', cw_html)
+        self.assertIn('href="https://github.com/lflowers01/cycles-weight-divisible-by-k/releases/tag/v1.0.0" target="_blank" rel="noopener"', cw_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('wpirpz5ri5sl', main_body)
         for decl in (
             'Arxiv2407_01198.exists_cycle_weight_dvd_three',
             'Arxiv2407_01198.exists_cycle_weight_dvd_le_three',
@@ -960,18 +972,17 @@ class SiteTests(unittest.TestCase):
         main_body = a289_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (awaiting review)', main_body)
-        self.assertIn('Submitted to Palomar (awaiting review)', proofs_html)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-22-000040)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-22-000040)', proofs_html)
         self.assertNotIn('Mechanical preflight passed', main_body)
         a289_entry = proofs_html.split('id="oeis-a289315"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (awaiting review)', a289_entry)
-        self.assertNotIn('Mechanical preflight passed', a289_entry)
-        self.assertNotIn('pyg14qgn0lzr', a289_entry)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-22-000040)', a289_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000040" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-22-000040-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518660" target="_blank" rel="noopener"', a289_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a289315/releases/tag/v1.0.0" target="_blank" rel="noopener"', a289_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
         self.assertNotIn('pyg14qgn0lzr', main_body)
-        self.assertNotIn('Registered on Palomar', a289_entry)
-        self.assertNotIn('PALOMAR-', a289_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('PALOMAR-', main_body)
         self.assertNotIn('formal-conjectures', main_body)
         for decl in (
             'OeisA289315.fishburnGF_hasSum',
@@ -1025,18 +1036,20 @@ class SiteTests(unittest.TestCase):
         main_body = tc_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000062)', main_body)
         self.assertNotIn('Mechanical preflight passed', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', proofs_html)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000062)', proofs_html)
         self.assertIn('Mahmoud Elashmawi', main_body)
         self.assertIn('Jelena Gli\u0161i\u0107', main_body)
         self.assertIn('PALOMAR-2026-11-08-000007-v1', main_body)
         tc_entry = proofs_html.split('id="turning-codes-spanning-paths"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', tc_entry)
-        self.assertNotIn('Mechanical preflight passed', tc_entry)
-        self.assertNotIn('Registered on Palomar', tc_entry)
-        self.assertNotIn('PALOMAR-', tc_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000062)', tc_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000062" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000062-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518350" target="_blank" rel="noopener"', tc_html)
+        self.assertIn('href="https://github.com/lflowers01/turning-codes-spanning-paths/releases/tag/v1.0.0" target="_blank" rel="noopener"', tc_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('qw44gb2kkwsl', main_body)
         for decl in (
             'TurningCodes.gpCoveredBy_convex_n_log_n',
             'TurningCodes.convexCoveredBy_n_log_n',
@@ -1091,17 +1104,17 @@ class SiteTests(unittest.TestCase):
         main_body = a377_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000056)', main_body)
         self.assertNotIn('verification in progress', main_body)
         self.assertNotIn('Mechanical preflight passed', main_body)
         a377_entry = proofs_html.split('id="oeis-a377979"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Submitted to Palomar (review complete; registration pending)', a377_entry)
-        self.assertNotIn('verification in progress', a377_entry)
-        self.assertNotIn('Mechanical preflight passed', a377_entry)
-        self.assertNotIn('Registered on Palomar', a377_entry)
-        self.assertNotIn('PALOMAR-', a377_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('PALOMAR-', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-18-000056)', a377_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000056" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000056-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518321" target="_blank" rel="noopener"', a377_html)
+        self.assertIn('href="https://github.com/lflowers01/oeis-a377979/releases/tag/v1.0.0" target="_blank" rel="noopener"', a377_html)
+        self.assertNotIn('Submitted to Palomar', main_body)
+        self.assertNotIn('2g6awd7a2l0c', main_body)
         self.assertNotIn('formal-conjectures', main_body)
         for decl in (
             'OeisA377979.partial_euler_exists_unique',
@@ -1158,15 +1171,16 @@ class SiteTests(unittest.TestCase):
         main_body = bse_html.split('<main', 1)[1].split('</main>', 1)[0]
         self.assertNotIn('@', main_body)
         self.assertNotIn('mailto:', main_body)
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', main_body)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-19-000048)', main_body)
         bse_entry = proofs_html.split('id="bipartite-strong-edge-ore"', 1)[1].split('</article>', 1)[0]
-        self.assertIn('Mechanical preflight passed (Palomar submission pending)', bse_entry)
+        self.assertIn('Registered on Palomar (PALOMAR-2026-12-19-000048)', bse_entry)
+        self.assertIn('href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000048" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000048-v1.json" target="_blank" rel="noopener"', main_body)
+        self.assertIn('href="https://doi.org/10.5281/zenodo.25518545" target="_blank" rel="noopener"', bse_html)
+        self.assertIn('href="https://github.com/lflowers01/bipartite-strong-edge-ore/releases/tag/v1.0.0" target="_blank" rel="noopener"', bse_html)
+        self.assertNotIn('Mechanical preflight passed', main_body)
         self.assertNotIn('Submitted to Palomar', main_body)
-        self.assertNotIn('Submitted to Palomar', bse_entry)
-        self.assertNotIn('Registered on Palomar', main_body)
-        self.assertNotIn('Registered on Palomar', bse_entry)
-        self.assertNotIn('PALOMAR-', main_body)
-        self.assertNotIn('PALOMAR-', bse_entry)
+        self.assertNotIn('r6rx8d64js4t', main_body)
         for decl in (
             'BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_two',
             'BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_three_main',
@@ -1213,38 +1227,29 @@ class SiteTests(unittest.TestCase):
         for meta_bar in _re.findall(r'<div class="tool-meta">(.*?)</div>', index_html, _re.S):
             self.assertIsNone(_re.search(r"\b\d{4}-\d{2}-\d{2}\b", meta_bar), f"Unexpected date on proof card top: {meta_bar!r}")
             self.assertNotIn("/ Registered", meta_bar)
-        consented_slugs = {
-            "karpov-karabekyan-scoring-range", "oeis-a161800",
-            "oeis-a377979", "non-nested-matching", "turning-codes-spanning-paths",
-            "kalai-meagher-triangulations", "periodic-costas", "cycles-weight-divisible-by-k",
-        }
-        awaiting_review_slugs = {"oeis-a289315"}
-        preflight_slugs = {"bipartite-strong-edge-ore"}
         registered_statuses = {
+            "cycles-weight-divisible-by-k": "Registered on Palomar (PALOMAR-2026-12-18-000100)",
             "oeis-a278847": "Registered on Palomar (PALOMAR-2026-12-15-000049)",
+            "karpov-karabekyan-scoring-range": "Registered on Palomar (PALOMAR-2026-12-18-000008)",
             "oeis-a355350": "Registered on Palomar (PALOMAR-2026-12-16-000057)",
+            "oeis-a161800": "Registered on Palomar (PALOMAR-2026-12-18-000013)",
+            "oeis-a377979": "Registered on Palomar (PALOMAR-2026-12-18-000056)",
+            "oeis-a289315": "Registered on Palomar (PALOMAR-2026-12-22-000040)",
+            "non-nested-matching": "Registered on Palomar (PALOMAR-2026-12-18-000001)",
+            "bipartite-strong-edge-ore": "Registered on Palomar (PALOMAR-2026-12-19-000048)",
+            "turning-codes-spanning-paths": "Registered on Palomar (PALOMAR-2026-12-18-000062)",
+            "kalai-meagher-triangulations": "Registered on Palomar (PALOMAR-2026-12-18-000035)",
+            "periodic-costas": "Registered on Palomar (PALOMAR-2026-12-18-000015)",
             "wowii-399c": "Registered on Palomar (PALOMAR-2026-12-13-000030, version 1)",
         }
-        registered_slugs = set(registered_statuses)
-        self.assertEqual({p["id"] for p in proofs}, consented_slugs | awaiting_review_slugs | preflight_slugs | registered_slugs)
+        self.assertEqual({p["id"] for p in proofs}, set(registered_statuses))
         for proof in proofs:
             slug = proof["id"]
             entry_html = index_html.split(f'id="{slug}"', 1)[1].split('</article>', 1)[0]
-            if slug in consented_slugs:
-                self.assertEqual(proof["palomar_status"], "Submitted to Palomar (review complete; registration pending)", slug)
-                self.assertIn('<span class="proof-meta-status" data-registered="false">Submitted to Palomar</span>', entry_html, slug)
-                self.assertNotIn("Registered on Palomar", entry_html, slug)
-            elif slug in awaiting_review_slugs:
-                self.assertEqual(proof["palomar_status"], "Submitted to Palomar (awaiting review)", slug)
-                self.assertIn('<span class="proof-meta-status" data-registered="false">Submitted to Palomar</span>', entry_html, slug)
-                self.assertNotIn("Registered on Palomar", entry_html, slug)
-            elif slug in preflight_slugs:
-                self.assertEqual(proof["palomar_status"], "Mechanical preflight passed (Palomar submission pending)", slug)
-                self.assertIn('<span class="proof-meta-status" data-registered="false">Preflight passed</span>', entry_html, slug)
-                self.assertNotIn("Registered on Palomar", entry_html, slug)
-            else:
-                self.assertEqual(proof["palomar_status"], registered_statuses[slug], slug)
-                self.assertIn('<span class="proof-meta-status" data-registered="true">Registered on Palomar</span>', entry_html, slug)
+            self.assertEqual(proof["palomar_status"], registered_statuses[slug], slug)
+            self.assertEqual(proof["release_tag"], "v1.0.0", slug)
+            self.assertTrue(proof["palomar_url"].startswith("https://palomar-registry.org/entry.html?id=PALOMAR-"), slug)
+            self.assertIn('<span class="proof-meta-status" data-registered="true">Registered on Palomar</span>', entry_html, slug)
             for req_key in (
                 "title", "date", "area", "summary", "problem", "posed_by", "result",
                 "verification", "toolchain", "palomar_status", "repo", "commit", "pdf",
@@ -1345,11 +1350,22 @@ class SiteTests(unittest.TestCase):
         import re as _re
         dist = ROOT / "dist"
         canonical_base = "https://www.lucasflowers.com"
-        expected_dois = {
-            "oeis-a278847": "10.5281/zenodo.25248546",
-            "oeis-a355350": "10.5281/zenodo.25349437",
-            "wowii-399c": "10.5281/zenodo.25149401",
+        expected_registry = {
+            "wowii-399c": ("PALOMAR-2026-12-13-000030", "10.5281/zenodo.25149401", "96a841ed3ceae3c4ec9c400d0ada11f866f512b8", "2e0e683d2f498a9a32f0b401ad87fe73e0b6b9eb"),
+            "oeis-a278847": ("PALOMAR-2026-12-15-000049", "10.5281/zenodo.25248546", "6951658a72039727ca5f383a3024914ee3663bb9", "6354e41fa1a1bf2a780b530df3e211b851c92070"),
+            "non-nested-matching": ("PALOMAR-2026-12-18-000001", "10.5281/zenodo.25518655", "396056f4fa277c73f3d45e2f1d2a0366bffa60a4", "d2add049e52904c7c8f0a3c816272ad9dd8fa488"),
+            "oeis-a289315": ("PALOMAR-2026-12-22-000040", "10.5281/zenodo.25518660", "6c2d369fc6d0c8bd4124f42305fd12858861b1d3", "bc642d5cc31ca02abb0c83beaca3e6f8b1981270"),
+            "cycles-weight-divisible-by-k": ("PALOMAR-2026-12-18-000100", "10.5281/zenodo.25518532", "773e6c906b131b36ee17c635c7cdf516c23e1d8c", "e316afb5cc142919a2313d49c4d304a22e2bc391"),
+            "bipartite-strong-edge-ore": ("PALOMAR-2026-12-19-000048", "10.5281/zenodo.25518545", "bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887", "fb1a6f0f71469f319dc62c47e46dc01701912e0f"),
+            "oeis-a355350": ("PALOMAR-2026-12-16-000057", "10.5281/zenodo.25349437", "a77a723cb62fcc9ed475869a632bceea6918a6e6", "78c529cc368cd7e153536e4207a182418bf58bc0"),
+            "oeis-a161800": ("PALOMAR-2026-12-18-000013", "10.5281/zenodo.25518319", "2140768bb0a940f7af9a59ebfa479eaca3e15f0b", "e3cfadbcefa37d48808433f684a9a8ec1c51c549"),
+            "oeis-a377979": ("PALOMAR-2026-12-18-000056", "10.5281/zenodo.25518321", "72119ab9dbb8210d71640b222050964b597d24d2", "093d1c77e7f5b6e864cb93e9fd8e7c7c8cc55a62"),
+            "kalai-meagher-triangulations": ("PALOMAR-2026-12-18-000035", "10.5281/zenodo.25518680", "def180418ff6c503c11754c00918f84e0d460180", "539640eb2d5ffacfd47a9b9f0d081dd5a8607d76"),
+            "periodic-costas": ("PALOMAR-2026-12-18-000015", "10.5281/zenodo.25518687", "b6df3beafaf3dfecae857ca45ede98182c10a948", "bc03270cb253e76694957de02b4b188679a8facd"),
+            "karpov-karabekyan-scoring-range": ("PALOMAR-2026-12-18-000008", "10.5281/zenodo.25518335", "b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1", "5eec18a3f162d918f9c998d7f7103d2f9a58a221"),
+            "turning-codes-spanning-paths": ("PALOMAR-2026-12-18-000062", "10.5281/zenodo.25518350", "c6ec4a90187c7e601e9029e07dd04dd605cdada5", "be2c945f65d35f3a7da114592bfdfe2e53e893b5"),
         }
+        expected_dois = {slug: vals[1] for slug, vals in expected_registry.items()}
         for rel in ("assets/projects/formal-proofs-dataset.json", "assets/projects/formal-proofs-manifest.csv"):
             self.assertTrue((dist / rel).is_file(), rel)
             self.assertEqual((dist / rel).read_bytes(), (ROOT / rel).read_bytes(), rel)
@@ -1365,21 +1381,14 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(0 < runtime_ms <= 5000.0, f"verifier runtime {runtime_ms} ms out of (0, 5000] ms")
         ds_proofs = dataset["proofs"]
         self.assertEqual(len(ds_proofs), 13)
-        cw_ds = next(p for p in ds_proofs if p["slug"] == "cycles-weight-divisible-by-k")
-        self.assertEqual(cw_ds["palomar"], {"status": "registration-consented", "submission_id": "wpirpz5ri5sl", "palomar_id": None})
-        a278_ds = next(p for p in ds_proofs if p["slug"] == "oeis-a278847")
-        self.assertEqual(a278_ds["palomar"], {"status": "registered", "submission_id": "5xkv4tpfqfog", "palomar_id": "PALOMAR-2026-12-15-000049"})
-        self.assertEqual(a278_ds["locked_commit"], "6951658a72039727ca5f383a3024914ee3663bb9")
-        self.assertEqual(a278_ds["head_commit"], "6354e41fa1a1bf2a780b530df3e211b851c92070")
-        a355_ds = next(p for p in ds_proofs if p["slug"] == "oeis-a355350")
-        self.assertEqual(a355_ds["palomar"], {"status": "registered", "submission_id": "ugb75ylqm6gr", "palomar_id": "PALOMAR-2026-12-16-000057"})
-        self.assertEqual(a355_ds["doi"], "10.5281/zenodo.25349437")
-        self.assertEqual(a355_ds["locked_commit"], "a77a723cb62fcc9ed475869a632bceea6918a6e6")
-        self.assertEqual(a355_ds["head_commit"], "78c529cc368cd7e153536e4207a182418bf58bc0")
-        a289_ds = next(p for p in ds_proofs if p["slug"] == "oeis-a289315")
-        self.assertEqual(a289_ds["locked_commit"], "6c2d369fc6d0c8bd4124f42305fd12858861b1d3")
-        self.assertEqual(a289_ds["paper_sha256"], "3fb13ef873fd9b763aab813de21e72cc279676133cff9c65b98e12b6fc1b3713")
-        self.assertEqual(a289_ds["paper_pages"], 22)
+        for dp in ds_proofs:
+            exp_pid, exp_doi, exp_locked, exp_head = expected_registry[dp["slug"]]
+            self.assertEqual(dp["palomar"]["status"], "registered", dp["slug"])
+            self.assertEqual(dp["palomar"]["palomar_id"], exp_pid, dp["slug"])
+            self.assertTrue(dp["palomar"]["submission_id"], dp["slug"])
+            self.assertEqual(dp["doi"], exp_doi, dp["slug"])
+            self.assertEqual(dp["locked_commit"], exp_locked, dp["slug"])
+            self.assertEqual(dp["head_commit"], exp_head, dp["slug"])
         self.assertEqual(sum(p["lean"]["lean_lines"] for p in ds_proofs), 103599)
         self.assertEqual(sum(len(p["lean"]["primary_theorems"]) for p in ds_proofs), 128)
         self.assertEqual(sum(p["paper_pages"] for p in ds_proofs), 205)

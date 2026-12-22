@@ -79,10 +79,14 @@ async def run_checks(base_url: str):
         assert f"{nt_visible} of {total_entries} shown" == (await page.locator("[data-proofs-count]").inner_text())
         await page.locator('[data-proof-filter="registered"]').click()
         reg_visible = await page.locator(".proof-entry:visible").count()
-        assert reg_visible >= 3
-        assert await page.locator("#oeis-a278847").is_visible()
-        assert await page.locator("#oeis-a355350").is_visible()
-        assert await page.locator("#wowii-399c").is_visible()
+        assert reg_visible == 13, reg_visible
+        for reg_slug in (
+            "cycles-weight-divisible-by-k", "oeis-a278847", "karpov-karabekyan-scoring-range",
+            "oeis-a355350", "oeis-a161800", "oeis-a377979", "oeis-a289315", "non-nested-matching",
+            "bipartite-strong-edge-ore", "turning-codes-spanning-paths",
+            "kalai-meagher-triangulations", "periodic-costas", "wowii-399c",
+        ):
+            assert await page.locator(f"#{reg_slug}").is_visible(), reg_slug
 
         # 1d. Quick-jump <select> resets active filter if needed, scrolls, opens drawer, and focuses summary
         await page.locator("#proofs-jump").select_option("oeis-a377979")
@@ -108,10 +112,9 @@ async def run_checks(base_url: str):
         assert "OEIS A161800" in catalog_text
         assert "OEIS A377979" in catalog_text
         assert "OEIS A289315" in catalog_text
-        assert "Mechanical preflight passed (Palomar submission pending)" in catalog_text
-        assert "Submitted to Palomar (review complete; registration pending)" in catalog_text
-        assert "Submitted to Palomar (registration pending)" not in catalog_text
-        assert "Submitted to Palomar (intake in progress)" not in catalog_text
+        assert "Mechanical preflight passed" not in catalog_text
+        assert "Submitted to Palomar" not in catalog_text
+        assert "Palomar submission pending" not in catalog_text
         assert "OEIS A278847" in catalog_text
         assert "WOWII Conjecture 399c" in catalog_text
         assert "Kalai\u2013Meagher Polygon Triangulations" in catalog_text
@@ -121,15 +124,25 @@ async def run_checks(base_url: str):
         assert "automated multi-agent research and verification pipeline" in catalog_text
         for meta_txt in await page.locator(".proof-entry .tool-meta").all_inner_texts():
             assert "2026-" not in meta_txt, meta_txt
-        assert "Palomar submission pending" in catalog_text
         assert "Verified in Lean 4 (kernel-checked, comparator-audited)" in catalog_text
         assert "Registered on Palomar" in catalog_text
-        assert "PALOMAR-2026-12-15-000049" in catalog_text
-        assert "10.5281/zenodo.25248546" in catalog_text
-        assert "PALOMAR-2026-12-16-000057" in catalog_text
-        assert "10.5281/zenodo.25349437" in catalog_text
-        assert "PALOMAR-2026-12-13-000030" in catalog_text
-        assert "10.5281/zenodo.25149401" in catalog_text
+        for pid, doi in (
+            ("PALOMAR-2026-12-13-000030", "10.5281/zenodo.25149401"),
+            ("PALOMAR-2026-12-15-000049", "10.5281/zenodo.25248546"),
+            ("PALOMAR-2026-12-16-000057", "10.5281/zenodo.25349437"),
+            ("PALOMAR-2026-12-18-000001", "10.5281/zenodo.25518655"),
+            ("PALOMAR-2026-12-18-000008", "10.5281/zenodo.25518335"),
+            ("PALOMAR-2026-12-18-000013", "10.5281/zenodo.25518319"),
+            ("PALOMAR-2026-12-18-000015", "10.5281/zenodo.25518687"),
+            ("PALOMAR-2026-12-18-000035", "10.5281/zenodo.25518680"),
+            ("PALOMAR-2026-12-18-000056", "10.5281/zenodo.25518321"),
+            ("PALOMAR-2026-12-18-000062", "10.5281/zenodo.25518350"),
+            ("PALOMAR-2026-12-18-000100", "10.5281/zenodo.25518532"),
+            ("PALOMAR-2026-12-19-000048", "10.5281/zenodo.25518545"),
+            ("PALOMAR-2026-12-22-000040", "10.5281/zenodo.25518660"),
+        ):
+            assert pid in catalog_text, pid
+            assert doi in catalog_text, doi
         assert "PR #10437 open (under review)" in catalog_text
         assert "Registration pending" not in catalog_text
 
@@ -355,8 +368,9 @@ async def run_checks(base_url: str):
         nnm_text = await page.locator("main").inner_text()
         assert "@" not in nnm_text
         assert "J\u00e1nos Bar\u00e1t" in nnm_text
-        assert "Submitted to Palomar (review complete; registration pending)" in nnm_text
-        assert "Registered on Palomar" not in nnm_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000001)" in nnm_text
+        assert "10.5281/zenodo.25518655" in nnm_text
+        assert "Submitted to Palomar" not in nnm_text
         assert "6 comparator-audited declarations" in nnm_text
         await page.locator(".proof-decls details summary").click()
         assert "NonNestedMatching.ramsey_non_nested_offdiag_five" in (await page.locator("main").inner_text())
@@ -393,9 +407,9 @@ async def run_checks(base_url: str):
         assert "Alexander Karpov" in sr_text
         assert "Daniel Karabekyan" in sr_text
         assert "Ruben Karabekyan" not in sr_text
-        assert "Submitted to Palomar (review complete; registration pending)" in sr_text
-        assert "Submitted to Palomar (intake in progress)" not in sr_text
-        assert "Registered on Palomar" not in sr_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000008)" in sr_text
+        assert "10.5281/zenodo.25518335" in sr_text
+        assert "Submitted to Palomar" not in sr_text
         assert "14 comparator-audited declarations" in sr_text
         await page.locator(".proof-decls details summary").click()
         assert "ScoringRange.pluralityWithVeto_attainable_iff" in (await page.locator("main").inner_text())
@@ -434,8 +448,9 @@ async def run_checks(base_url: str):
         a161_text = await page.locator("main").inner_text()
         assert "@" not in a161_text
         assert "Paul D. Hanna" in a161_text
-        assert "Submitted to Palomar (review complete; registration pending)" in a161_text
-        assert "Registered on Palomar" not in a161_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000013)" in a161_text
+        assert "10.5281/zenodo.25518319" in a161_text
+        assert "Submitted to Palomar" not in a161_text
         assert "14 comparator-audited declarations" in a161_text
         await page.locator(".proof-decls details summary").click()
         assert "OeisA161800.universal_p_adic_hanna_transform" in (await page.locator("main").inner_text())
@@ -474,9 +489,10 @@ async def run_checks(base_url: str):
         assert "@" not in km_text
         assert "Gil Kalai" in km_text
         assert "Karen Meagher" in km_text
-        assert "Submitted to Palomar (review complete; registration pending)" in km_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000035)" in km_text
+        assert "10.5281/zenodo.25518680" in km_text
         assert "Palomar submission pending" not in km_text
-        assert "Registered on Palomar" not in km_text
+        assert "Submitted to Palomar" not in km_text
         assert "6 comparator-audited declarations" in km_text
         await page.locator(".proof-decls details summary").click()
         assert "KalaiMeagher.kalai_triangulations_le_ten" in (await page.locator("main").inner_text())
@@ -523,8 +539,9 @@ async def run_checks(base_url: str):
         assert "@" not in pc_text
         assert "Solomon W. Golomb" in pc_text
         assert "Herbert Taylor" in pc_text
-        assert "Submitted to Palomar (review complete; registration pending)" in pc_text
-        assert "Registered on Palomar" not in pc_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000015)" in pc_text
+        assert "10.5281/zenodo.25518687" in pc_text
+        assert "Submitted to Palomar" not in pc_text
         assert "7 comparator-audited declarations" in pc_text
         await page.locator(".proof-decls details summary").click()
         assert "PeriodicCostas.golomb_taylor_upto_fifteen" in (await page.locator("main").inner_text())
@@ -564,9 +581,10 @@ async def run_checks(base_url: str):
         cw_text = await page.locator("main").inner_text()
         assert "@" not in cw_text
         assert "Ajit A. Diwan" in cw_text
-        assert "Submitted to Palomar (review complete; registration pending)" in cw_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000100)" in cw_text
+        assert "10.5281/zenodo.25518532" in cw_text
         assert "verification in progress" not in cw_text
-        assert "Registered on Palomar" not in cw_text
+        assert "Submitted to Palomar" not in cw_text
         assert "6 comparator-audited declarations" in cw_text
         await page.locator(".proof-decls details summary").click()
         assert "Arxiv2407_01198.exists_cycle_weight_dvd_three" in (await page.locator("main").inner_text())
@@ -603,9 +621,10 @@ async def run_checks(base_url: str):
         a289_text = await page.locator("main").inner_text()
         assert "@" not in a289_text
         assert "Peter Bala" in a289_text
-        assert "Submitted to Palomar (awaiting review)" in a289_text
+        assert "Registered on Palomar (PALOMAR-2026-12-22-000040)" in a289_text
+        assert "10.5281/zenodo.25518660" in a289_text
         assert "Mechanical preflight passed" not in a289_text
-        assert "Registered on Palomar" not in a289_text
+        assert "Submitted to Palomar" not in a289_text
         assert "9 comparator-audited declarations" in a289_text
         await page.locator(".proof-decls details summary").click()
         assert "OeisA289315.fishburn_hankel_det" in (await page.locator("main").inner_text())
@@ -645,9 +664,10 @@ async def run_checks(base_url: str):
         assert "@" not in tc_text
         assert "Mahmoud Elashmawi" in tc_text
         assert "Jelena Gli\u0161i\u0107" in tc_text
-        assert "Submitted to Palomar (review complete; registration pending)" in tc_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000062)" in tc_text
+        assert "10.5281/zenodo.25518350" in tc_text
         assert "Mechanical preflight passed" not in tc_text
-        assert "Registered on Palomar" not in tc_text
+        assert "Submitted to Palomar" not in tc_text
         assert "33 comparator-audited declarations" in tc_text
         await page.locator(".proof-decls details summary").click()
         assert "TurningCodes.gpCoveredBy_convex_n_log_n" in (await page.locator("main").inner_text())
@@ -684,10 +704,11 @@ async def run_checks(base_url: str):
         a377_text = await page.locator("main").inner_text()
         assert "@" not in a377_text
         assert "Peter Bala" in a377_text
-        assert "Submitted to Palomar (review complete; registration pending)" in a377_text
+        assert "Registered on Palomar (PALOMAR-2026-12-18-000056)" in a377_text
+        assert "10.5281/zenodo.25518321" in a377_text
         assert "verification in progress" not in a377_text
         assert "Mechanical preflight passed" not in a377_text
-        assert "Registered on Palomar" not in a377_text
+        assert "Submitted to Palomar" not in a377_text
         assert "12 comparator-audited declarations" in a377_text
         await page.locator(".proof-decls details summary").click()
         assert "OeisA377979.parametric_odd_false_theta_dichotomy" in (await page.locator("main").inner_text())
@@ -727,9 +748,10 @@ async def run_checks(base_url: str):
         bse_text = await page.locator("main").inner_text()
         assert "@" not in bse_text
         assert "Eshal Adnan" in bse_text and "I-Wei Tseng" in bse_text
-        assert "Mechanical preflight passed (Palomar submission pending)" in bse_text
+        assert "Registered on Palomar (PALOMAR-2026-12-19-000048)" in bse_text
+        assert "10.5281/zenodo.25518545" in bse_text
+        assert "Mechanical preflight passed" not in bse_text
         assert "Submitted to Palomar" not in bse_text
-        assert "Registered on Palomar" not in bse_text
         assert "BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_three_main" in bse_text
 
         assert await page.locator("#bseVerdictOut").get_attribute("data-valid") == "true"

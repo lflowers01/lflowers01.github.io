@@ -7,7 +7,7 @@
   "total_paper_pages": 205,
   "total_lean_lines": 103599,
   "total_primary_theorems": 128,
-  "total_verifier_runtime_ms": 1081.65,
+  "total_verifier_runtime_ms": 1568.0,
   "proofs": [
     {
       "slug": "wowii-399c",
@@ -1816,15 +1816,15 @@
       },
       "repo_url": "https://github.com/lflowers01/non-nested-matching",
       "locked_commit": "396056f4fa277c73f3d45e2f1d2a0366bffa60a4",
-      "head_commit": "b540604d624095bff79a188c2e9c2e994bda1572",
+      "head_commit": "d2add049e52904c7c8f0a3c816272ad9dd8fa488",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/non-nested-matching.pdf",
       "paper_sha256": "1e8df772512a93150cf099c04a5e2efe8c7d4145916f6f6b077e3ecdcf04867b",
       "paper_pages": 17,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518655",
       "palomar": {
-        "status": "registration-consented-awaiting-id",
+        "status": "registered",
         "submission_id": "xaao1hn25cto",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000001"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -8066,15 +8066,15 @@
       },
       "repo_url": "https://github.com/lflowers01/oeis-a289315",
       "locked_commit": "6c2d369fc6d0c8bd4124f42305fd12858861b1d3",
-      "head_commit": "6c2d369fc6d0c8bd4124f42305fd12858861b1d3",
+      "head_commit": "bc642d5cc31ca02abb0c83beaca3e6f8b1981270",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/oeis-a289315.pdf",
       "paper_sha256": "3fb13ef873fd9b763aab813de21e72cc279676133cff9c65b98e12b6fc1b3713",
       "paper_pages": 22,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518660",
       "palomar": {
-        "status": "q1-approved-cooldown-queued",
-        "submission_id": null,
-        "palomar_id": null
+        "status": "registered",
+        "submission_id": "pyg14qgn0lzr",
+        "palomar_id": "PALOMAR-2026-12-22-000040"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -10120,15 +10120,15 @@
       },
       "repo_url": "https://github.com/lflowers01/cycles-weight-divisible-by-k",
       "locked_commit": "773e6c906b131b36ee17c635c7cdf516c23e1d8c",
-      "head_commit": "773e6c906b131b36ee17c635c7cdf516c23e1d8c",
+      "head_commit": "e316afb5cc142919a2313d49c4d304a22e2bc391",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/cycles-weight-divisible-by-3.pdf",
       "paper_sha256": "50b8f98eb6a844492746ae706cec5a721bd1fbda349d2b997778e2d064dc08dd",
       "paper_pages": 15,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518532",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "wpirpz5ri5sl",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000100"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -10943,15 +10943,15 @@
       },
       "repo_url": "https://github.com/lflowers01/bipartite-strong-edge-ore",
       "locked_commit": "bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887",
-      "head_commit": "bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887",
+      "head_commit": "fb1a6f0f71469f319dc62c47e46dc01701912e0f",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/bipartite-strong-edge-ore.pdf",
       "paper_sha256": "7a49b6ea28609eb352ec2aad96188e9a9d325570b4425ff7739ef255a630da73",
       "paper_pages": 18,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518545",
       "palomar": {
-        "status": "review-ready",
+        "status": "registered",
         "submission_id": "r6rx8d64js4t",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-19-000048"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -13207,15 +13207,15 @@
       },
       "repo_url": "https://github.com/lflowers01/oeis-a161800",
       "locked_commit": "2140768bb0a940f7af9a59ebfa479eaca3e15f0b",
-      "head_commit": "100d0812d10ea09116780a9301be3248eb332c6a",
+      "head_commit": "e3cfadbcefa37d48808433f684a9a8ec1c51c549",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/oeis-a161800.pdf",
       "paper_sha256": "86572ac1df49a8d4e324f5d1ca6308191e06cd4cd12f4b7f729bddf445038682",
       "paper_pages": 21,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518319",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "sm37qt8c2nw2",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000013"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -13768,15 +13768,15 @@
       },
       "repo_url": "https://github.com/lflowers01/oeis-a377979",
       "locked_commit": "72119ab9dbb8210d71640b222050964b597d24d2",
-      "head_commit": "a129ace3a411f161feedbf127e9707c4c6a12f4a",
+      "head_commit": "093d1c77e7f5b6e864cb93e9fd8e7c7c8cc55a62",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/oeis-a377979.pdf",
       "paper_sha256": "f51856f457a6b5f7e419ab80d2b0e291c95f347f9527b828cdf6c5835baa3e1a",
       "paper_pages": 19,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518321",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "2g6awd7a2l0c",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000056"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -14430,15 +14430,15 @@
       },
       "repo_url": "https://github.com/lflowers01/kalai-meagher-triangulations",
       "locked_commit": "def180418ff6c503c11754c00918f84e0d460180",
-      "head_commit": "85b32e377bd1b48f8f9752be250b72e877e5f0af",
+      "head_commit": "539640eb2d5ffacfd47a9b9f0d081dd5a8607d76",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/kalai-meagher-triangulations.pdf",
       "paper_sha256": "39925cfe0548794d0d445b1cdf8d6a5c9cda601858b51906355760682639adb2",
       "paper_pages": 16,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518680",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "mixzmovr3hsd",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000035"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -27295,7 +27295,7 @@
           ]
         },
         "checks_verified": [
-          "Strict-type metadata, zero-sorry and zero-native_decide Lean invariants, standard foundational axioms, Palomar review-ready fields, and per-order summary_by_n consistency across 4 <= n <= 10",
+          "Strict-type metadata, zero-sorry and zero-native_decide Lean invariants, standard foundational axioms, Palomar registered fields, and per-order summary_by_n consistency across 4 <= n <= 10",
           "Canonical interior chords, ear counts (2 at n = 4 and n for 5 <= n <= 10), computed D_n dihedral orbit counts (1, 1, 3, 4, 12, 27, 82), independent C_{n-2} triangulation enumeration through n = 10 (up to 1,430 decagon triangulations), and exact Star_n((0, 2)) completeness across all 625 ear-star triangulations",
           "Valid non-crossing triangulations, pairwise chord intersection, empty common intersection, and exact set equality for HM(6) = 4, HM(7) = 11, the n = 8 single-ear near-star of size 32, the n = 8 2-of-3 ear-majority family of size 32, and the 9-gon near-star W_9 of size 107",
           "Exact integer-scaled primal and dual LP weak and strong duality across all 3, 10, 50, 392, 5044 disjoint sets for 4 <= n <= 8, degree spans, D_n orbit weight tables, full Q-column-rank deletion-irreducibility on all dual covers (1, 5, 6, 31, 63), and omega_f(G_4..G_8) = 1, 5/2, 6, 63/4, 133/3",
@@ -27317,15 +27317,15 @@
       },
       "repo_url": "https://github.com/lflowers01/periodic-costas",
       "locked_commit": "b6df3beafaf3dfecae857ca45ede98182c10a948",
-      "head_commit": "42db4c981377091411b5957770ac367ccb6d2fa7",
+      "head_commit": "bc03270cb253e76694957de02b4b188679a8facd",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/periodic-costas.pdf",
       "paper_sha256": "ccb188f87bb3c15f375f1af5781e90da9707abd94495c97b81a1fdbddddf8eb4",
       "paper_pages": 15,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518687",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "tsusippv7ytm",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000015"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -29765,15 +29765,15 @@
       },
       "repo_url": "https://github.com/lflowers01/karpov-karabekyan-scoring-range",
       "locked_commit": "b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1",
-      "head_commit": "b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1",
+      "head_commit": "5eec18a3f162d918f9c998d7f7103d2f9a58a221",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/karpov-karabekyan-scoring-range.pdf",
       "paper_sha256": "47f7d1d39bf310209c568233d4b779c43cebc902ba91517d7e3cac776b85fa3c",
       "paper_pages": 13,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518335",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "14c14e6fa4f2",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000008"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -30425,15 +30425,15 @@
       },
       "repo_url": "https://github.com/lflowers01/turning-codes-spanning-paths",
       "locked_commit": "c6ec4a90187c7e601e9029e07dd04dd605cdada5",
-      "head_commit": "c6ec4a90187c7e601e9029e07dd04dd605cdada5",
+      "head_commit": "be2c945f65d35f3a7da114592bfdfe2e53e893b5",
       "paper_pdf_url": "https://www.lucasflowers.com/assets/projects/turning-codes-spanning-paths.pdf",
       "paper_sha256": "0a50775dde7dba8bdc4fdcbd180f57ce19ebaeb141bb1af7746a798de506a8f9",
       "paper_pages": 17,
-      "doi": null,
+      "doi": "10.5281/zenodo.25518350",
       "palomar": {
-        "status": "registration-consented",
+        "status": "registered",
         "submission_id": "qw44gb2kkwsl",
-        "palomar_id": null
+        "palomar_id": "PALOMAR-2026-12-18-000062"
       },
       "lean": {
         "toolchain": "leanprover/lean4:v4.36.0",
