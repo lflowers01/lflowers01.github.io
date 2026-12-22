@@ -269,15 +269,31 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("project-template.html", home)
         self.assertIn('href="/projects/archive"', home)
         self.assertNotIn("<iframe", home)  # Remote audio connects only after explicit play.
+        from html import escape as _escape
         notes = load_posts(ROOT / "content/notes", "notes")
+        self.assertGreaterEqual({n["id"] for n in notes}, {"fifty-years-out", "gray-areas-in-arguments", "meat-proxy"})
         notes_index = (ROOT / "dist/notes/index.html").read_text(encoding="utf-8")
+        sitemap_xml = (ROOT / "dist/sitemap.xml").read_text(encoding="utf-8")
+        feed_xml = (ROOT / "dist/feed.xml").read_text(encoding="utf-8")
         feed = ET.parse(ROOT / "dist/feed.xml")
         self.assertEqual(len(feed.findall("./channel/item")), len(notes))
         for note in notes[:3]:
             self.assertIn(f'/notes/{note["id"]}"', home)
+        index_positions = [notes_index.index(f'href="/notes/{n["id"]}"') for n in notes]
+        self.assertEqual(index_positions, sorted(index_positions))
         for note in notes:
-            self.assertIn(f'/notes/{note["id"]}"', notes_index)
-            self.assertTrue((ROOT / 'dist/notes' / (note['id'] + '.html')).is_file())
+            slug = note["id"]
+            note_path = ROOT / "dist/notes" / f"{slug}.html"
+            self.assertTrue(note_path.is_file(), slug)
+            note_html = note_path.read_text(encoding="utf-8")
+            self.assertIn(f"<h1>{_escape(note['title'])}</h1>", note_html, slug)
+            self.assertIn(f'<time datetime="{note["date"]}">{note["date"]}</time>', note_html, slug)
+            self.assertIn('href="/notes/" aria-current="page"', note_html, slug)
+            self.assertIn('property="og:type" content="article"', note_html, slug)
+            self.assertIn('"@type": "BlogPosting"', note_html, slug)
+            self.assertIn(f'"datePublished": "{note["date"]}"', note_html, slug)
+            self.assertIn(f"/notes/{slug}</loc>", sitemap_xml, slug)
+            self.assertIn(f"https://www.lucasflowers.com/notes/{slug}", feed_xml, slug)
         self.assertNotIn("/notes/a-place-to-leave-things", home)
         ET.parse(ROOT / "dist/sitemap.xml")
         self.assertEqual(markdown('<script>alert(1)</script>'), '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>')
@@ -337,10 +353,16 @@ class SiteTests(unittest.TestCase):
             self.assertNotEqual(first.get("loading"), "lazy", lead_page)
             self.assertEqual(first.get("fetchpriority"), "high", lead_page)
             self.assertRegex(first.get("srcset", ""), r"-800w\.webp\?v=[0-9a-f]{8} 800w", lead_page)
-        for non_desk in ("about.html", "websites.html", "ai.html", "projects/ai-tools.html", "notes/meat-proxy.html"):
-            self.assertNotIn("/assets/notebook.js", (dist / non_desk).read_text(encoding="utf-8"), non_desk)
-        for desk_page in ("index.html", "home-study.html", "classic.html"):
-            self.assertIn("/assets/notebook.js", (dist / desk_page).read_text(encoding="utf-8"), desk_page)
+        desk_pages = {"index.html", "home-study.html", "classic.html"}
+        for html_path in sorted(dist.rglob("*.html")):
+            rel = html_path.relative_to(dist).as_posix()
+            if rel.startswith("assets/archive/"):
+                continue
+            html = html_path.read_text(encoding="utf-8")
+            if rel in desk_pages:
+                self.assertIn("/assets/notebook.js", html, rel)
+            else:
+                self.assertNotIn("/assets/notebook.js", html, rel)
 
     def test_versioned_assets_and_cache_headers(self):
         import re
@@ -1340,36 +1362,13 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'"year": {yr}', data_js)
         self.assertRegex(note_html, r'src="/assets/fifty-years-out-data\.js\?v=[0-9a-f]{8}"')
         self.assertRegex(note_html, r'src="/assets/fifty-years-out\.js\?v=[0-9a-f]{8}"')
-        for other in ("index.html", "about.html", "notes/index.html", "notes/meat-proxy.html", "notes/gray-areas-in-arguments.html", "projects/wowii-399c.html"):
-            other_html = (dist / other).read_text(encoding="utf-8")
-            self.assertNotIn("/assets/fifty-years-out.js", other_html)
-            self.assertNotIn("/assets/fifty-years-out-data.js", other_html)
-
-    def test_gray_areas_in_arguments_note(self):
-        dist = ROOT / "dist"
-        home = (dist / "index.html").read_text(encoding="utf-8")
-        notes_index = (dist / "notes/index.html").read_text(encoding="utf-8")
-        note_path = dist / "notes/gray-areas-in-arguments.html"
-        self.assertTrue(note_path.is_file())
-        note_html = note_path.read_text(encoding="utf-8")
-        self.assertIn("<h1>Gray areas in arguments</h1>", note_html)
-        self.assertIn('<time datetime="2026-12-22">2026-12-22</time>', note_html)
-        self.assertIn('href="/notes/" aria-current="page"', note_html)
-        self.assertIn('property="og:type" content="article"', note_html)
-        self.assertIn('"@type": "BlogPosting"', note_html)
-        self.assertIn('"datePublished": "2026-12-22"', note_html)
-        self.assertIn('href="/notes/gray-areas-in-arguments"', home)
-        self.assertIn('href="/notes/gray-areas-in-arguments"', notes_index)
-        self.assertLess(
-            notes_index.index('href="/notes/gray-areas-in-arguments"'),
-            notes_index.index('href="/notes/fifty-years-out"'),
-        )
-        self.assertIn('/notes/gray-areas-in-arguments</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
-        self.assertIn("https://www.lucasflowers.com/notes/gray-areas-in-arguments", (dist / "feed.xml").read_text(encoding="utf-8"))
-        for expected in ("nuanced", "gray areas", "thought experiments", "positive ROI or positive EV"):
-            self.assertIn(expected, note_html)
-        for forbidden in ("[Speaker 1]", "[Speaker 2]", "\u2014", "nuised", "great areas", "/assets/notebook.js"):
-            self.assertNotIn(forbidden, note_html)
+        for html_path in sorted(dist.rglob("*.html")):
+            rel = html_path.relative_to(dist).as_posix()
+            if rel == "notes/fifty-years-out.html" or rel.startswith("assets/archive/"):
+                continue
+            other_html = html_path.read_text(encoding="utf-8")
+            self.assertNotIn("/assets/fifty-years-out.js", other_html, rel)
+            self.assertNotIn("/assets/fifty-years-out-data.js", other_html, rel)
 
     def test_scholar_metadata_dataset_assets_and_pipeline_note(self):
         import html as _html
@@ -1512,6 +1511,7 @@ class SiteTests(unittest.TestCase):
         voice_sources = [
             ROOT / "templates/formal-proofs.html",
             ROOT / "content/tools.json",
+            *sorted((ROOT / "content/notes").glob("*.md")),
             *sorted((ROOT / "content/projects").glob("*.md")),
             *sorted((ROOT / "content/proofs").glob("*.md")),
         ]
@@ -1631,6 +1631,7 @@ class SiteTests(unittest.TestCase):
             dist / "projects/index.html",
             dist / "projects/ai-tools.html",
             *(p for p in sorted((dist / "projects").glob("*.html"))),
+            *(p for p in sorted((dist / "notes").glob("*.html"))),
             ROOT / "content/tools.json",
             Path(__file__),
         ]
