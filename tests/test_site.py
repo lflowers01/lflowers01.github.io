@@ -1340,10 +1340,36 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'"year": {yr}', data_js)
         self.assertRegex(note_html, r'src="/assets/fifty-years-out-data\.js\?v=[0-9a-f]{8}"')
         self.assertRegex(note_html, r'src="/assets/fifty-years-out\.js\?v=[0-9a-f]{8}"')
-        for other in ("index.html", "about.html", "notes/index.html", "notes/meat-proxy.html", "projects/wowii-399c.html"):
+        for other in ("index.html", "about.html", "notes/index.html", "notes/meat-proxy.html", "notes/gray-areas-in-arguments.html", "projects/wowii-399c.html"):
             other_html = (dist / other).read_text(encoding="utf-8")
             self.assertNotIn("/assets/fifty-years-out.js", other_html)
             self.assertNotIn("/assets/fifty-years-out-data.js", other_html)
+
+    def test_gray_areas_in_arguments_note(self):
+        dist = ROOT / "dist"
+        home = (dist / "index.html").read_text(encoding="utf-8")
+        notes_index = (dist / "notes/index.html").read_text(encoding="utf-8")
+        note_path = dist / "notes/gray-areas-in-arguments.html"
+        self.assertTrue(note_path.is_file())
+        note_html = note_path.read_text(encoding="utf-8")
+        self.assertIn("<h1>Gray areas in arguments</h1>", note_html)
+        self.assertIn('<time datetime="2026-12-22">2026-12-22</time>', note_html)
+        self.assertIn('href="/notes/" aria-current="page"', note_html)
+        self.assertIn('property="og:type" content="article"', note_html)
+        self.assertIn('"@type": "BlogPosting"', note_html)
+        self.assertIn('"datePublished": "2026-12-22"', note_html)
+        self.assertIn('href="/notes/gray-areas-in-arguments"', home)
+        self.assertIn('href="/notes/gray-areas-in-arguments"', notes_index)
+        self.assertLess(
+            notes_index.index('href="/notes/gray-areas-in-arguments"'),
+            notes_index.index('href="/notes/fifty-years-out"'),
+        )
+        self.assertIn('/notes/gray-areas-in-arguments</loc>', (dist / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("https://www.lucasflowers.com/notes/gray-areas-in-arguments", (dist / "feed.xml").read_text(encoding="utf-8"))
+        for expected in ("nuanced", "gray areas", "thought experiments", "positive ROI or positive EV"):
+            self.assertIn(expected, note_html)
+        for forbidden in ("[Speaker 1]", "[Speaker 2]", "\u2014", "nuised", "great areas", "/assets/notebook.js"):
+            self.assertNotIn(forbidden, note_html)
 
     def test_scholar_metadata_dataset_assets_and_pipeline_note(self):
         import html as _html
